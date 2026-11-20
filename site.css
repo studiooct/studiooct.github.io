@@ -365,7 +365,7 @@ html:lang(zh-Hant) { --so-cute-w: 800; }
 @media (min-width: 800px) { .so-crewstrip { justify-content: space-between; gap: 0 8px; } .so-crewstrip img { height: min(68px, 5.4vw); } }
 @media (max-width: 799px) { .so-crewstrip img { height: 42px; } }
 @media (min-width: 800px) {
-  .so-crewstrip img { flex: 0 1 auto; min-width: 0; max-width: 9.2%; height: auto; max-height: 68px; object-fit: contain; }
+  .so-crewstrip img { flex: 0 1 auto; min-width: 0; max-width: 7.2%; height: auto; max-height: 68px; object-fit: contain; }
   .so-news { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
 .so-news b, .so-news span, .so-shots span { word-break: keep-all; overflow-wrap: anywhere; }

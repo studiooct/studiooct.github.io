@@ -489,7 +489,7 @@ def nyang_play(lang, r, t, music=True):
 
 
 def build_home_nyang(lang, d, r, here):
-    """맨 위 페이지의 냥아치 칸들: 숫자 네 칸, 게임 화면 네 장, 소식 두 칸 + 쿠폰, 공식 채널, 동료 열 마리 띠.
+    """맨 위 페이지의 냥아치 칸들: 숫자 네 칸, 게임 화면 네 장, 소식 두 칸 + 쿠폰, 공식 채널, 동료 열세 마리 띠.
     글은 tools/home_nyang.py (소식은 거기서 갈아 끼운다)."""
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -509,7 +509,7 @@ def build_home_nyang(lang, d, r, here):
     news += card("gift", "nyangachi/coupon.html", cp["title"], cp["intro"], "so-news-coupon")
     chans = "".join(f'<li><a href="{u}" rel="me noopener"><span class="so-chan-ic" aria-hidden="true">{e(g)}</span>{e(names[lang])}<i aria-hidden="true">›</i></a></li>'
                     for g, u, names in CHANNELS if u)
-    crew = "".join(f'<img src="{r("img/nyang/pal-crew%d.webp" % n)}" alt="" loading="lazy">' for n in range(1, 11))
+    crew = "".join(f'<img src="{r("img/nyang/pal-crew%d.webp" % n)}" alt="" loading="lazy">' for n in range(1, 14))
     return f'''
   <section class="so-gap so-home-nyang"><div class="so-wrap">
     <ul class="so-stats">{stats}</ul>
@@ -553,11 +553,12 @@ def build_nyang(lang):
                                        (f'<div><h3>{e(h)}</h3>' if h else '<div>') + f'{body}</div></div>')
     chips = lambda ns: "".join(f"<li>{e(n)}</li>" for n in ns)
     regions = (f"<p class='so-mini'>{e(x['land'][0])}</p><ul class='so-chips'>{chips(x['regions'])}</ul>"
-               f"<p class='so-mini'>{e(x['land'][1])}</p><ul class='so-chips'>{chips(x['tw_regions'])}</ul>")
+               f"<p class='so-mini'>{e(x['land'][1])}</p><ul class='so-chips'>{chips(x['tw_regions'])}</ul>"
+               f"<p class='so-mini'>{e(x['land'][2])}</p><ul class='so-chips'>{chips(x['jp_regions'])}</ul>")
     tw_p = f"<p>{e(x['tw_p'])}</p>"
     # 대만 편(1.1.0): 번체 쪽은 대만 첫 장면 그림과 함께 따로, 다른 언어는 지역 칸 안에 한 문단으로
     tw_alone = lang == "zh-tw"
-    tw_in_region = "" if tw_alone else f"<h3>{e(x['tw_h'])}</h3>{tw_p}"
+    tw_in_region = ("" if tw_alone else f"<h3>{e(x['tw_h'])}</h3>{tw_p}") + f"<h3>{e(x['jp_h'])}</h3><p>{e(x['jp_p'])}</p>"  # 일본 편(1.2.5)
     bosses = "".join(f"<li>{e(n)}</li>" for n in x["bosses"])
     vids = "".join(f'<li><video controls playsinline preload="none" width="1080" height="1920" poster="{r("nyangachi/press/files/thumb/" + k + ".webp")}" src="{r("nyangachi/press/files/video/" + k + ".mp4")}"></video><span>{e(c)}</span></li>' for k, c in x["videos"])
     more = f'''
@@ -758,7 +759,7 @@ def build_nyang_press():
     F = "files/"
     mb = lambda p: "%.0fMB" % (os.path.getsize(os.path.join(ROOT, page, p)) / 1e6) if os.path.getsize(os.path.join(ROOT, page, p)) >= 1e6 else "%.1fMB" % (os.path.getsize(os.path.join(ROOT, page, p)) / 1e6)
     title = "냥아치 키우기 보도자료 — Studio Oct"
-    desc = "냥아치 키우기 보도자료와 그림·영상 내려받기. 서울 골목의 턱시도 고양이가 한국 여덟 지역을 접수하고, 상자에서 자다 깼더니 대만에 와 있는 세로 화면 방치형 RPG예요."
+    desc = "냥아치 키우기 보도자료와 그림·영상 내려받기. 서울 골목의 턱시도 고양이가 한국 여덟 지역을 접수하고, 상자에서 자다 깼더니 대만, 그리고 일본까지 와 버린 세로 화면 방치형 RPG예요."
     out = page_head(lang, page, d, title, desc, "img/nyang/feature.webp", "#FFFDF8")
     out = re.sub(r"<!-- i18n:hreflang -->.*?<!-- /i18n:hreflang -->\n", "", out, flags=re.S)  # 한국어판만 있다
     head = head_html(lang, "nyangachi/", d).replace('href="../../nyangachi/" hreflang="ko"', 'href="./" hreflang="ko"')
@@ -766,20 +767,20 @@ def build_nyang_press():
         ("이름", "냥아치 키우기"),
         ("장르", "세로 화면 방치형 RPG"),
         ("만든 곳", "Studio Oct (서울)"),
-        ("출시", "iOS 2026년 11월 13일 (한국·일본·대만·미국). 1.1.0 업데이트로 대만 편이 더해졌어요. 안드로이드는 준비 중이에요."),
+        ("출시", "iOS 2026년 11월 13일 (한국·일본·대만·미국). 1.1.0 업데이트로 대만 편, 1.2.5 업데이트로 일본 편이 더해졌어요. 안드로이드는 준비 중이에요."),
         ("값", "무료. 인앱 구매와 보상형 광고(누를 때만 나와요, 배너·전면 광고 없음). 확률형 아이템이 있어요."),
         ("앱스토어", '<a href="%s">앱스토어에서 보기</a>' % e(APPSTORE_CT % "press")),
         ("문의", f'<a href="mailto:{MAIL}">{MAIL}</a>'),
     ]
     points = [
-        ("동네 짐승은 패서 이겨요.", "비둘기·들개부터 반달곰까지, 한국과 대만에 실제로 사는 동물 약 90종이 상대와 대장으로 나와요. 대장은 직접 두들겨 패서 이겨야 그 구역을 접수해요."),
-        ("한국 골목에서 대만까지.", "서울·경기·충청·전라·경상·부산·강원·태백 여덟 지역 240스테이지를 다 접수하면 상자 속에서 잠든 채 배에 실려 대만으로 가요. 타이베이·타이중·시뤄·타이난·가오슝 다섯 곳 150스테이지(1.1.0). 곳마다 그 땅의 동물과 대장이 나오고, 가오슝까지 끝내면 시뤄의 매 사부가 새 기술 \"비껴치기\"를 가르쳐 줘요."),
+        ("동네 짐승은 패서 이겨요.", "비둘기·들개부터 반달곰까지, 한국·대만·일본의 동물 100종 넘게 상대와 대장으로 나와요. 대장은 직접 두들겨 패서 이겨야 그 구역을 접수해요."),
+        ("한국 골목에서 대만, 일본까지.", "서울·경기·충청·전라·경상·부산·강원·태백 여덟 지역 240스테이지를 다 접수하면 상자 속에서 잠든 채 배에 실려 대만으로 가요. 타이베이·타이중·시뤄·타이난·가오슝 다섯 곳 150스테이지(1.1.0). 곳마다 그 땅의 동물과 대장이 나오고, 가오슝까지 끝내면 시뤄의 매 사부가 새 기술 \"비껴치기\"를 가르쳐 줘요. 다음은 후쿠오카·오사카·교토·나고야·도쿄 다섯 곳 150스테이지(1.2.5). 일본에 도착하면 이틀마다 새 동네가 하나씩 열리고, 두꺼비 요코즈나를 꺾으면 산길에서 만난 원숭이 노사가 네코다마시를 가르쳐 줘요."),
         ("광고는 원할 때만.", "보상형 광고만 있고 화면을 덮는 광고는 없어요. 뽑기 확률은 게임 안에서 바로 볼 수 있어요. 배경음악은 소리 파일 없이 악보를 계산해 만들어요."),
     ]
     more = [
         "가만히 둬도 알아서 싸우고, 화면을 누르면 냥펀치가 더 나가요. 상대는 무리로 몰려오고 큰 기술 한 방에 여러 마리가 날아가요.",
         "접수한 동네에서 자릿세가 쌓여요. 꺼 둔 동안에도 8시간치까지 모여요.",
-        "동료 열. 한국의 치즈, 짹이, 도토리, 콩이, 삼색이와 대만의 란란, 루루, 뉴뉴, 스후, 허우. 셋은 데리고 다니고 나머지는 파견을 보내요.",
+        "동료 열셋. 한국의 치즈, 짹이, 도토리, 콩이, 삼색이, 대만의 란란, 루루, 뉴뉴, 스후, 허우와 일본의 콘, 산쇼, 모모. 셋은 데리고 다니고 나머지는 파견을 보내요.",
         "주간 레이드: 쓰러지지 않는 거대 보스 \"집채 황소\"를 때려 넣은 피해로 한 주 순위를 겨뤄요.",
         "스킨: 턱시도, 치즈, 봄베이, 노르웨이숲, 페르시안.",
     ]
@@ -796,8 +797,8 @@ def build_nyang_press():
 <main id="main"><div class="so-wrap so-doc so-press">
     <p class="so-doc-back"><a href="../">← {e(t["nyang"])}</a></p>
     <h1>냥아치 키우기 보도자료</h1>
-    <p class="so-doc-date">자료 기준: 1.1.0 대만 편</p>
-    <p>서울 골목의 턱시도 고양이 "냥아치"가 동네 짐승들을 제압하며 한국 여덟 지역을 접수하고, 상자에서 자다 깼더니 대만에 와 있는 방치형 RPG예요.</p>
+    <p class="so-doc-date">글 기준: 1.2.5 일본 편 (그림·영상은 1.1.0 화면)</p>
+    <p>서울 골목의 턱시도 고양이 "냥아치"가 동네 짐승들을 제압하며 한국 여덟 지역을 접수하고, 상자에서 자다 깼더니 대만, 그리고 일본까지 와 버린 방치형 RPG예요.</p>
     <p class="so-press-all"><a class="so-press-btn" href="{F}nyangachi-press-ko.zip" download>한 번에 내려받기 (zip, {mb(F + "nyangachi-press-ko.zip")})</a></p>
     <p class="so-doc-note">아이콘, 가로 대표 그림, 한국어 스크린샷 8장, 13초·17초 영상, 이 쪽의 글이 들어 있어요. 60초 영상은 아래에서 따로 받아 주세요. 기사와 소개 글에 자유롭게 쓰셔도 돼요.</p>
 
