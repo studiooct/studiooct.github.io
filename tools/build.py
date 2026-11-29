@@ -747,6 +747,8 @@ def build_nyang_privacy(lang):
 
 PRESS_SHOTS = [("1-map", "서울에서 도쿄까지, 영역 지도"), ("2-aura", "장비 등급 오오라"), ("3-gacha", "장비 뽑기 30+3"),
                ("4-raid", "주간 레이드"), ("5-away", "자리 비운 동안 모인 자릿세")]
+PRESS_SHOTS_131 = [("t1-tower-fight", "무한 캣타워 15층"), ("t2-tower", "무한 캣타워: 층과 처음 깬 보상"), ("t3-clone", "새 무술 분신술"),
+                   ("t4-palmblast", "새 무술 장풍"), ("t5-raid", "주간 레이드 반달곰"), ("t6-alley", "새 무술 뇌전 발톱")]
 PRESS_VIDEOS = [("auto-26s", "켜 두면 알아서 동네 접수", 26), ("arts-17s", "고양이 무술 방치형", 17), ("build-22s", "추천 무술", 22)]
 PLAY_NYANG_CT = "https://play.google.com/store/apps/details?id=com.studiooct.nyangachi&referrer=utm_source%%3D%s"
 NYANG_PLAY_DATE = "2026년 12월 ○일"   # 구글 플레이에 켜진 날로 바꾼 뒤에만 게시한다(○가 남아 있으면 빌드가 알려 준다)
@@ -808,6 +810,9 @@ def build_nyang_press():
     shots = "".join(
         f'\n      <li><a href="{F}ko/{k}.png"><img src="{F}thumb/{k}.webp" width="360" height="780" loading="lazy" alt="{e(c)} 화면"></a><span>{e(c)}</span></li>'
         for k, c in PRESS_SHOTS)
+    shots131 = "".join(
+        f'\n      <li><a href="{F}ko131/{k}.png"><img src="{F}thumb/{k}.webp" width="360" height="780" loading="lazy" alt="{e(c)} 화면"></a><span>{e(c)}</span></li>'
+        for k, c in PRESS_SHOTS_131)
     vids = "".join(
         f'\n      <li><video controls playsinline preload="none" width="1080" height="1920" poster="{F}thumb/{k}.webp" src="{F}video/{k}.mp4"></video>'
         f'<span>{e(c)} · {s}초 · <a href="{F}video/{k}.mp4" download>내려받기 ({mb(F + "video/" + k + ".mp4")})</a></span></li>'
@@ -821,7 +826,7 @@ def build_nyang_press():
     <p class="so-doc-date">자료 기준: {NYANG_PRESS_VER} · 구글 플레이 출시</p>
     <p>서울 골목의 턱시도 고양이 "냥아치"가 동네 대장들을 하나씩 패고 한국·대만·일본 열여덟 곳을 접수하는 세로 화면 방치형 RPG예요.</p>
     <p class="so-press-all"><a class="so-press-btn" href="{F}nyangachi-press-ko.zip" download>한 번에 내려받기 (zip, {mb(F + "nyangachi-press-ko.zip")})</a></p>
-    <p class="so-doc-note">아이콘, 가로 대표 그림, 세 칸 대표 그림, 한국어 스크린샷 {len(PRESS_SHOTS)}장, 영상 세 편, 이 쪽의 글이 들어 있어요. 기사와 소개 글에 자유롭게 쓰셔도 돼요.</p>
+    <p class="so-doc-note">아이콘, 가로 대표 그림, 세 칸 대표 그림, 1.3.1 게임 화면 {len(PRESS_SHOTS_131)}장, 스토어 스크린샷 {len(PRESS_SHOTS)}장, 영상 세 편, 이 쪽의 글이 들어 있어요. 기사와 소개 글에 자유롭게 쓰셔도 돼요.</p>
 
     <h2>새 소식 ({NYANG_PRESS_VER})</h2>
     <ul>{"".join(f"<li>{e(x)}</li>" for x in news)}</ul>
@@ -845,7 +850,12 @@ def build_nyang_press():
       <li class="so-press-wide"><a href="{F}keyart-3870x2796.png"><img src="{F}thumb/keyart.webp" width="1200" height="867" loading="lazy" alt="세 칸 대표 그림"></a><span>세 칸 대표 그림 3870×2796 · <a href="{F}keyart-3870x2796.png" download>PNG ({mb(F + "keyart-3870x2796.png")})</a></span></li>
     </ul>
 
-    <h2>스크린샷 (한국어, 1290×2796)</h2>
+    <h2>{NYANG_PRESS_VER} 게임 화면 (한국어, 868×1882)</h2>
+    <p class="so-doc-note">글자를 얹지 않은 게임 화면 그대로예요. 그림을 누르면 원본 PNG가 열려요.</p>
+    <ol class="so-press-shots">{shots131}
+    </ol>
+
+    <h2>스토어 스크린샷 (한국어, 1290×2796)</h2>
     <p class="so-doc-note">그림을 누르면 원본 PNG가 열려요.</p>
     <ol class="so-press-shots">{shots}
     </ol>
