@@ -745,44 +745,65 @@ def build_nyang_privacy(lang):
         print("added notice to", v[0] + "privacy.html")
 
 
-PRESS_SHOTS = [("1-fight", "골목 싸움"), ("2-boss", "지역 대장"), ("4-turf", "한국·대만 지도"),
-               ("5-crew", "동료"), ("6-gacha", "장비·기술 뽑기"), ("7-raid", "주간 레이드"), ("8-away", "자리 비운 동안 모인 자릿세"), ("3-human", "골목 사람들")]
-PRESS_VIDEOS = [("idea2-skills-ko", "기술 모음", 13), ("idea3-oneminute-ko", "1분 플레이", 60), ("hook-charm-ko", "골목 사람들", 17)]
+PRESS_SHOTS = [("1-map", "서울에서 도쿄까지, 영역 지도"), ("2-aura", "장비 등급 오오라"), ("3-gacha", "장비 뽑기 30+3"),
+               ("4-raid", "주간 레이드"), ("5-away", "자리 비운 동안 모인 자릿세")]
+PRESS_VIDEOS = [("auto-26s", "켜 두면 알아서 동네 접수", 26), ("arts-17s", "고양이 무술 방치형", 17), ("build-22s", "추천 무술", 22)]
+PLAY_NYANG_CT = "https://play.google.com/store/apps/details?id=com.studiooct.nyangachi&referrer=utm_source%%3D%s"
+NYANG_PLAY_DATE = "2026년 12월 ○일"   # 구글 플레이에 켜진 날로 바꾼 뒤에만 게시한다(○가 남아 있으면 빌드가 알려 준다)
+NYANG_PRESS_VER = "1.3.1"
 
 
 def build_nyang_press():
     """냥아치 키우기 보도자료 쪽(한국어만). 파일은 nyangachi/press/files/ 에 있다.
-    zip 은 손으로 만든다: nyangachi-press-ko.zip(아이콘·가로 그림·한국어 스크린샷·13·17초 영상·README-ko.txt),
-    nyangachi-screens-{en,ja,zh-tw}.zip(언어별 스크린샷)."""
+    zip 은 손으로 만든다: nyangachi-press-ko.zip(아이콘·가로 그림·세 칸 대표 그림·한국어 스크린샷·영상 셋·README-ko.txt),
+    nyangachi-screens-{en,ja,zh-tw}.zip(언어별 스크린샷).
+    2026-11-29 마케팅: 1.3.1·구글 플레이 출시 기준으로 다시 씀(사실은 총괄이 빌드 코드와 대조). 사람 애교 장면·영상은 내림."""
     lang, d, page = "ko", 2, "nyangachi/press/"
     t = T[lang]
     F = "files/"
+    if "○" in NYANG_PLAY_DATE:
+        print("주의: NYANG_PLAY_DATE 가 아직 정해지지 않았다. 보도자료 쪽을 게시하지 말 것")
     mb = lambda p: "%.0fMB" % (os.path.getsize(os.path.join(ROOT, page, p)) / 1e6) if os.path.getsize(os.path.join(ROOT, page, p)) >= 1e6 else "%.1fMB" % (os.path.getsize(os.path.join(ROOT, page, p)) / 1e6)
     title = "냥아치 키우기 보도자료 — Studio Oct"
-    desc = "냥아치 키우기 보도자료와 그림·영상 내려받기. 서울 골목의 턱시도 고양이가 한국 여덟 지역을 접수하고, 상자에서 자다 깼더니 대만, 그리고 일본까지 와 버린 세로 화면 방치형 RPG예요."
+    desc = "냥아치 키우기 보도자료와 그림·영상 내려받기. 서울 골목의 턱시도 고양이가 동네 대장들을 하나씩 패고 한국·대만·일본 열여덟 곳을 접수하는 세로 화면 방치형 RPG예요."
     out = page_head(lang, page, d, title, desc, "img/nyang/feature.webp", "#FFFDF8")
     out = re.sub(r"<!-- i18n:hreflang -->.*?<!-- /i18n:hreflang -->\n", "", out, flags=re.S)  # 한국어판만 있다
     head = head_html(lang, "nyangachi/", d).replace('href="../../nyangachi/" hreflang="ko"', 'href="./" hreflang="ko"')
+    news = [
+        f"구글 플레이 출시({NYANG_PLAY_DATE}). 앱스토어에는 2026년 11월 13일에 먼저 나왔어요.",
+        "무한 캣타워: 끝없이 오르는 탑이 열렸어요. 층마다 권장 전투력이 있고, 처음 깬 층에는 보상이 있어요. 가장 높이 오른 층으로 순위를 겨뤄요. 한국·대만·일본 문에는 그 나라 동료만 데려갈 수 있어요.",
+        "새 무술 일곱 가지: 경공, 그림자 걸음, 빙장, 분신술, 뇌전 발톱, 장풍, 점혈. 새 패시브 세 가지도 함께 뽑기에 나와요.",
+        "무술과 버프 이펙트를 전부 새로 그렸어요.",
+        "주간 레이드 개편: 집채 황소, 반달곰, 쑹장전 패거리, 두꺼비 요코즈나가 주마다 하나씩 나오고, 보스마다 싸우는 법이 달라요.",
+    ]
     glance = [
         ("이름", "냥아치 키우기"),
         ("장르", "세로 화면 방치형 RPG"),
         ("만든 곳", "Studio Oct (서울)"),
-        ("출시", "iOS 2026년 11월 13일 (한국·일본·대만·미국). 1.1.0 업데이트로 대만 편, 1.2.5 업데이트로 일본 편이 더해졌어요. 안드로이드는 준비 중이에요."),
+        ("출시", f"앱스토어 2026년 11월 13일, 구글 플레이 {NYANG_PLAY_DATE}"),
+        ("지금 판", f"{NYANG_PRESS_VER} (한국 여덟 지역 · 대만 다섯 곳 · 일본 다섯 곳, 모두 540스테이지)"),
+        ("언어", "한국어, 영어, 일본어, 번체 중국어"),
         ("값", "무료. 인앱 구매와 보상형 광고(누를 때만 나와요, 배너·전면 광고 없음). 확률형 아이템이 있어요."),
-        ("앱스토어", '<a href="%s">앱스토어에서 보기</a>' % e(APPSTORE_CT % "press")),
+        ("받는 곳", '<a href="%s">구글 플레이</a> · <a href="%s">앱스토어</a>' % (e(PLAY_NYANG_CT % "press"), e(APPSTORE_CT % "press"))),
         ("문의", f'<a href="mailto:{MAIL}">{MAIL}</a>'),
     ]
+    history = [
+        ("2026년 11월 13일", "앱스토어 출시. 서울에서 태백까지 한국 여덟 지역."),
+        ("2026년 11월", "대만 편. 타이베이, 타이중, 시뤄, 타이난, 가오슝."),
+        ("2026년 11월", "일본 편. 후쿠오카, 오사카, 교토, 나고야, 도쿄."),
+        (NYANG_PLAY_DATE, f"구글 플레이 출시. {NYANG_PRESS_VER}에서 무한 캣타워와 새 무술 일곱 가지."),
+    ]
     points = [
-        ("동네 짐승은 패서 이겨요.", "비둘기·들개부터 반달곰까지, 한국·대만·일본의 동물 100종 넘게 상대와 대장으로 나와요. 대장은 직접 두들겨 패서 이겨야 그 구역을 접수해요."),
-        ("한국 골목에서 대만, 일본까지.", "서울·경기·충청·전라·경상·부산·강원·태백 여덟 지역 240스테이지를 다 접수하면 상자 속에서 잠든 채 배에 실려 대만으로 가요. 타이베이·타이중·시뤄·타이난·가오슝 다섯 곳 150스테이지(1.1.0). 곳마다 그 땅의 동물과 대장이 나오고, 가오슝까지 끝내면 시뤄의 매 사부가 새 기술 \"비껴치기\"를 가르쳐 줘요. 다음은 후쿠오카·오사카·교토·나고야·도쿄 다섯 곳 150스테이지(1.2.5). 일본에 도착하면 이틀마다 새 동네가 하나씩 열리고, 두꺼비 요코즈나를 꺾으면 산길에서 만난 원숭이 노사가 네코다마시를 가르쳐 줘요."),
-        ("광고는 원할 때만.", "보상형 광고만 있고 화면을 덮는 광고는 없어요. 뽑기 확률은 게임 안에서 바로 볼 수 있어요. 배경음악은 소리 파일 없이 악보를 계산해 만들어요."),
+        ("동네 대장은 패서 이겨요.", "비둘기·들개부터 반달곰, 두꺼비 요코즈나까지, 그 땅에 실제로 사는 동물들이 상대와 대장으로 나와요. 대장은 직접 두들겨 패서 이겨야 그 구역을 접수해요. 기술은 원투 스트레이트, 플라잉 니킥, 돌개차기, 취권처럼 진짜 무술 이름이에요."),
+        ("서울 골목에서 도쿄까지.", "서울·경기·충청·전라·경상·부산·강원·태백 240스테이지를 다 접수하면, 상자에서 자다 깼더니 대만이에요. 타이베이부터 가오슝까지 150스테이지, 이어서 후쿠오카부터 도쿄까지 150스테이지. 곳마다 그 땅의 풍경과 동물, 대장이 나오고, 나라의 끝에서는 고수가 새 기술을 가르쳐 줘요(호랑이 산군의 돌개차기, 매 사부의 비껴치기, 원숭이 노사의 네코다마시)."),
+        ("광고는 원할 때만.", "보상형 광고만 있고 화면을 덮는 광고는 없어요. 뽑기 확률은 게임 안에서 바로 볼 수 있어요."),
     ]
     more = [
         "가만히 둬도 알아서 싸우고, 화면을 누르면 냥펀치가 더 나가요. 상대는 무리로 몰려오고 큰 기술 한 방에 여러 마리가 날아가요.",
         "접수한 동네에서 자릿세가 쌓여요. 꺼 둔 동안에도 8시간치까지 모여요.",
-        "동료 열셋. 한국의 치즈, 짹이, 도토리, 콩이, 삼색이, 대만의 란란, 루루, 뉴뉴, 스후, 허우와 일본의 콘, 산쇼, 모모. 셋은 데리고 다니고 나머지는 파견을 보내요.",
-        "주간 레이드: 쓰러지지 않는 거대 보스 \"집채 황소\"를 때려 넣은 피해로 한 주 순위를 겨뤄요.",
-        "스킨: 턱시도, 치즈, 봄베이, 노르웨이숲, 페르시안.",
+        "동료 열셋. 한국의 치즈, 짹이, 도토리, 콩이, 삼색이, 대만의 란란, 루루, 뉴뉴, 스후, 허우, 일본의 콘, 산쇼, 모모. 셋은 데리고 다니고 나머지는 파견을 보내요.",
+        "장비는 겹치면 합쳐져 강해지고, 등급에 따라 오오라가 생겨요.",
+        "스테이지 순위, 주간 레이드 순위, 무한 캣타워 순위를 겨뤄요.",
     ]
     shots = "".join(
         f'\n      <li><a href="{F}ko/{k}.png"><img src="{F}thumb/{k}.webp" width="360" height="780" loading="lazy" alt="{e(c)} 화면"></a><span>{e(c)}</span></li>'
@@ -797,13 +818,16 @@ def build_nyang_press():
 <main id="main"><div class="so-wrap so-doc so-press">
     <p class="so-doc-back"><a href="../">← {e(t["nyang"])}</a></p>
     <h1>냥아치 키우기 보도자료</h1>
-    <p class="so-doc-date">글 기준: 1.2.5 일본 편 (그림·영상은 1.1.0 화면)</p>
-    <p>서울 골목의 턱시도 고양이 "냥아치"가 동네 짐승들을 제압하며 한국 여덟 지역을 접수하고, 상자에서 자다 깼더니 대만, 그리고 일본까지 와 버린 방치형 RPG예요.</p>
+    <p class="so-doc-date">자료 기준: {NYANG_PRESS_VER} · 구글 플레이 출시</p>
+    <p>서울 골목의 턱시도 고양이 "냥아치"가 동네 대장들을 하나씩 패고 한국·대만·일본 열여덟 곳을 접수하는 세로 화면 방치형 RPG예요.</p>
     <p class="so-press-all"><a class="so-press-btn" href="{F}nyangachi-press-ko.zip" download>한 번에 내려받기 (zip, {mb(F + "nyangachi-press-ko.zip")})</a></p>
-    <p class="so-doc-note">아이콘, 가로 대표 그림, 한국어 스크린샷 8장, 13초·17초 영상, 이 쪽의 글이 들어 있어요. 60초 영상은 아래에서 따로 받아 주세요. 기사와 소개 글에 자유롭게 쓰셔도 돼요.</p>
+    <p class="so-doc-note">아이콘, 가로 대표 그림, 세 칸 대표 그림, 한국어 스크린샷 {len(PRESS_SHOTS)}장, 영상 세 편, 이 쪽의 글이 들어 있어요. 기사와 소개 글에 자유롭게 쓰셔도 돼요.</p>
+
+    <h2>새 소식 ({NYANG_PRESS_VER})</h2>
+    <ul>{"".join(f"<li>{e(x)}</li>" for x in news)}</ul>
 
     <h2>한눈에</h2>
-    <dl class="so-rows so-note-card">{"".join(f"<div><dt>{e(k)}</dt><dd>{v if k in ('앱스토어', '문의') else e(v)}</dd></div>" for k, v in glance)}</dl>
+    <dl class="so-rows so-note-card">{"".join(f"<div><dt>{e(k)}</dt><dd>{v if k in ('받는 곳', '문의') else e(v)}</dd></div>" for k, v in glance)}</dl>
 
     <h2>기자가 쓸 만한 점 세 가지</h2>
     <ol>{"".join(f"<li><b>{e(h)}</b> {e(p)}</li>" for h, p in points)}</ol>
@@ -811,10 +835,14 @@ def build_nyang_press():
     <h2>그 밖의 내용</h2>
     <ul>{"".join(f"<li>{e(x)}</li>" for x in more)}</ul>
 
+    <h2>걸어온 길</h2>
+    <dl class="so-rows so-note-card">{"".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in history)}</dl>
+
     <h2>그림</h2>
     <ul class="so-press-art">
       <li><a href="{F}icon-1024.png"><img src="{F}thumb/icon.webp" width="256" height="256" alt="앱 아이콘"></a><span>앱 아이콘 1024×1024 · <a href="{F}icon-1024.png" download>PNG ({mb(F + "icon-1024.png")})</a></span></li>
       <li class="so-press-wide"><a href="{F}header-3840x1646.png"><img src="{F}thumb/header.webp" width="1200" height="514" loading="lazy" alt="가로 대표 그림"></a><span>가로 대표 그림 3840×1646 · <a href="{F}header-3840x1646.png" download>PNG ({mb(F + "header-3840x1646.png")})</a></span></li>
+      <li class="so-press-wide"><a href="{F}keyart-3870x2796.png"><img src="{F}thumb/keyart.webp" width="1200" height="867" loading="lazy" alt="세 칸 대표 그림"></a><span>세 칸 대표 그림 3870×2796 · <a href="{F}keyart-3870x2796.png" download>PNG ({mb(F + "keyart-3870x2796.png")})</a></span></li>
     </ul>
 
     <h2>스크린샷 (한국어, 1290×2796)</h2>
@@ -822,12 +850,6 @@ def build_nyang_press():
     <ol class="so-press-shots">{shots}
     </ol>
     <p>다른 언어 스크린샷 묶음: {others}</p>
-
-    <h2>대만 편 (1.1.0)</h2>
-    <ul class="so-press-art so-press-tw">
-      <li><a href="{F}tw/shot1-tw-1290x2796.png"><img src="{F}thumb/tw-1.webp" width="360" height="780" loading="lazy" alt="대만 편 번체 첫 스크린샷"></a><span>번체 첫 스크린샷 1290×2796 · <a href="{F}tw/shot1-tw-1290x2796.png" download>PNG ({mb(F + "tw/shot1-tw-1290x2796.png")})</a></span></li>
-      <li><video controls playsinline preload="none" width="1920" height="1280" poster="{F}thumb/search-tw.webp" src="{F}tw/search-tw-1920x1280-zh-TW.mp4"></video><span>대만 앱스토어 검색 결과 영상 1920×1280 · <a href="{F}tw/search-tw-1920x1280-zh-TW.mp4" download>MP4 ({mb(F + "tw/search-tw-1920x1280-zh-TW.mp4")})</a></span></li>
-    </ul>
 
     <h2>영상 (세로 1080×1920)</h2>
     <ul class="so-press-vids">{vids}
