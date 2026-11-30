@@ -62,7 +62,7 @@ T = {
         f_privacy="개인정보처리방침", f_support="문의", f_faq="자주 묻는 질문", f_press="보도자료실", f_prob="확률 안내",
         biz="스튜디오옥트(Studio Oct) · 대표 홍은총 · 사업자등록번호 844-57-01010<br>서울특별시 중구 동호로14길 19, 3층 368호(신당동, 고마운빌딩) · " + MAIL,
         n_title="냥아치 키우기 — 골목부터 세계까지, 길고양이 방치형 게임",
-        n_desc="냥아치 키우기는 귀여운 턱시도 길고양이가 동네를 한 구역씩 접수하는 방치형 모바일 게임이에요. 앱스토어에서 무료로 받을 수 있고, Google Play 출시도 준비하고 있어요.",
+        n_desc="냥아치 키우기는 귀여운 턱시도 길고양이가 동네를 한 구역씩 접수하는 방치형 모바일 게임이에요. 앱스토어와 Google Play에서 무료로 받을 수 있어요.",
         n_tag="골목부터 세계까지",
         n_feat_k="게임 소개", n_feat_h="우리 동네는 내가 접수한다옹",
         n_feats=[("seoul", "싸워서 벌고, 보스를 꺾어요", "골목 동물들과 싸워 돈을 벌어요. 충분히 강해지면 보스에게 도전해 다음 스테이지로 가요."),
@@ -70,7 +70,7 @@ T = {
                  ("crew", "동료를 모아 자릿세를 받아요", "접수한 구역에서는 자릿세가 쌓여요. 동료를 파견하면 자리를 비운 동안에도 더 많이 모여요."),
                  ("taebaek", "서울 골목에서 태백 산골까지", "도심 골목에서 시작해 시골 들판을 지나 산골까지 가요. 지역마다 이름 있는 보스가 기다려요.")],
         music_on="음악 켜기", music_off="음악 끄기", n_shots_h="게임 화면", n_shots_note="화면은 업데이트로 달라질 수 있어요.",
-        n_news_h="출시 소식", n_news_p="2026년 11월 13일 앱스토어에 나왔어요. Google Play 출시는 준비하고 있어요. 궁금한 점은 메일로 보내 주세요.",
+        n_news_h="출시 소식", n_news_p="2026년 11월 13일 앱스토어에, 11월 30일 Google Play에 나왔어요. 궁금한 점은 메일로 보내 주세요.",
         s_title_suffix="",
     ),
     "en": dict(
@@ -103,7 +103,7 @@ T = {
         f_privacy="Privacy policy", f_support="Support", f_faq="FAQ", f_press="Press kit", f_prob="Probabilities",
         biz="Studio Oct (스튜디오옥트) · Representative: Eunchong Hong · Business registration no. 844-57-01010<br>3F #368, 19 Dongho-ro 14-gil, Jung-gu, Seoul, Republic of Korea · " + MAIL,
         n_title="Kitty Kingpin: Idle Alley Cat — From the back alleys to the whole world",
-        n_desc="Kitty Kingpin: Idle Alley Cat is an idle mobile game where a cute tuxedo street cat takes over the neighborhood one block at a time. Free on the App Store, with Google Play coming soon.",
+        n_desc="Kitty Kingpin: Idle Alley Cat is an idle mobile game where a cute tuxedo street cat takes over the neighborhood one block at a time. Free on the App Store and Google Play.",
         n_tag="From the back alleys to the whole world",
         n_feat_k="About the game", n_feat_h="This neighborhood is mine now!",
         n_feats=[("seoul", "Fight, earn, beat the boss", "Fight the local animals to earn coins. Once you are strong enough, challenge the boss and move to the next stage."),
@@ -111,7 +111,7 @@ T = {
                  ("crew", "Build your crew, collect turf dues", "The neighborhoods you take over earn you dues. Send out your crew to collect even more while you're away."),
                  ("taebaek", "From city alleys to the mountains", "Start in a downtown alley, cross the countryside and climb into the mountains. A named boss waits in every region.")],
         music_on="Music on", music_off="Music off", n_shots_h="Screens", n_shots_note="Screens may change with updates. Shown in Korean.",
-        n_news_h="Launch news", n_news_p="Out on the App Store since November 13, 2026. A Google Play version is on the way. Questions are welcome by email.",
+        n_news_h="Launch news", n_news_p="Out on the App Store since November 13, 2026, and on Google Play since November 30. Questions are welcome by email.",
     ),
     "ja": dict(
         skip="本文へスキップ", lang_label="言語", nav_contact="お問い合わせ",
@@ -143,7 +143,7 @@ T = {
         f_privacy="プライバシーポリシー", f_support="お問い合わせ", f_faq="よくある質問", f_press="プレスキット", f_prob="確率表記",
         biz="Studio Oct（스튜디오옥트）· 代表：Eunchong Hong · 事業者登録番号 844-57-01010<br>3F #368, 19 Dongho-ro 14-gil, Jung-gu, Seoul, Republic of Korea · " + MAIL,
         n_title="にゃんピラ育成 — 路地裏から世界へ！野良猫の放置系ゲーム",
-        n_desc="にゃんピラ育成は、かわいいタキシード柄の野良猫が町をひと区画ずつ縄張りにしていく放置系スマホゲームです。App Storeで無料配信中です。Google Play版も準備中です。",
+        n_desc="にゃんピラ育成は、かわいいタキシード柄の野良猫が町をひと区画ずつ縄張りにしていく放置系スマホゲームです。App StoreとGoogle Playで無料配信中です。",
         n_tag="路地裏から世界へ！",
         n_feat_k="ゲーム紹介", n_feat_h="この町はもらったニャ",
         n_feats=[("seoul", "戦って稼いで、ボスを倒す", "路地裏の動物たちと戦ってお金を稼ぎます。十分に強くなったらボスに挑み、次のステージへ進みましょう。"),
@@ -151,7 +151,7 @@ T = {
                  ("crew", "仲間を集めてショバ代を稼ぐ", "縄張りにした区画にはショバ代が貯まります。仲間を派遣すれば、離れている間も効率よく集められます。"),
                  ("taebaek", "都会の路地裏から山奥まで", "都会の路地裏から始まり、田舎の野原を抜けて山奥へと進みます。各地域には、それぞれ名前のあるボスが待ち受けています。")],
         music_on="音楽オン", music_off="音楽オフ", n_shots_h="ゲーム画面", n_shots_note="画面はアップデートで変わる場合があります。画面は韓国語版です。",
-        n_news_h="配信のお知らせ", n_news_p="2026年11月13日にApp Storeで配信を開始しました。Google Play版は準備中です。お問い合わせはメールでお送りください。",
+        n_news_h="配信のお知らせ", n_news_p="2026年11月13日にApp Store、11月30日にGoogle Playで配信を開始しました。お問い合わせはメールでお送りください。",
     ),
     "zh-tw": dict(
         skip="跳到主要內容", lang_label="語言", nav_contact="聯絡我們",
@@ -183,7 +183,7 @@ T = {
         f_privacy="隱私權政策", f_support="聯絡我們", f_faq="常見問題", f_press="媒體資料", f_prob="機率公告",
         biz="Studio Oct（스튜디오옥트）· 負責人：Eunchong Hong · 營業登記號碼 844-57-01010<br>3F #368, 19 Dongho-ro 14-gil, Jung-gu, Seoul, Republic of Korea · " + MAIL,
         n_title="喵混混養成記 — 從巷口到全世界的街貓放置型 RPG",
-        n_desc="喵混混養成記是一款直式放置型手機遊戲，玩家將帶領可愛的賓士街貓，一區一區搶下地盤。現已在 App Store 免費上架，Google Play 版本也正在準備中。",
+        n_desc="喵混混養成記是一款直式放置型手機遊戲，玩家將帶領可愛的賓士街貓，一區一區搶下地盤。現已在 App Store 與 Google Play 免費上架。",
         n_tag="從巷口到全世界",
         n_feat_k="遊戲介紹", n_feat_h="這條街歸我了喵",
         n_feats=[("seoul", "打架賺錢，打倒頭目", "和巷子裡的動物打架賺錢。變強之後就挑戰頭目，前往下一關。"),
@@ -191,7 +191,7 @@ T = {
                  ("crew", "召集夥伴，收地盤費", "搶下的地區會持續累積地盤費。派出夥伴，就算離線也能收取更多地盤費。"),
                  ("taebaek", "從都市巷弄到深山", "從市區巷弄出發，穿過鄉間田野，一路深入深山。每個地區都有各自的頭目等著你。")],
         music_on="開啟音樂", music_off="關閉音樂", n_shots_h="遊戲畫面", n_shots_note="畫面可能隨更新而有所不同。畫面為韓文版。",
-        n_news_h="上架消息", n_news_p="已於 2026 年 11 月 13 日在 App Store 上架。Google Play 版本正在準備中。有任何問題都歡迎來信詢問。",
+        n_news_h="上架消息", n_news_p="已於 2026 年 11 月 13 日在 App Store、11 月 30 日在 Google Play 上架。有任何問題都歡迎來信詢問。",
     ),
 }
 
@@ -284,7 +284,7 @@ GAMES = [
     dict(id="startup", path="startup/", cover="img/v3/hero-building.webp", cover_size=(872, 1200), cover_class=" so-cover-startup",
          platform="Android", live=True, store=("Google Play", "play")),
     dict(id="nyang", path="nyangachi/", cover="img/nyang/icon.webp", cover_size=(512, 512), cover_class="",
-         platform="iOS", live=True, store=("App Store", "appstore")),
+         platform="iOS · Android", live=True, store=("App Store", "appstore")),
 ]
 
 e = html.escape
@@ -439,7 +439,7 @@ def build_home(lang):
       <h1>{e(t["nyang"])}</h1>
       <p class="so-tag">{e(t["n_tag"])}</p>
       <p class="so-sub">{e(t["nyang_lead"])}</p>
-      <p>{state_html(t, nyg)} <a class="so-store" href="{appstore(lang)}">App Store ↗</a> <span class="so-store so-store-soon">Google Play · {e(t["soon"])}</span> <a class="so-store so-store-light" href="{here(nyg["path"])}">{e(t["more"])} →</a></p>
+      <p>{state_html(t, nyg)} <a class="so-store" href="{appstore(lang)}">App Store ↗</a> <a class="so-store" href="{e(PLAY_NYANG_CT % "web")}">Google Play ↗</a> <a class="so-store so-store-light" href="{here(nyg["path"])}">{e(t["more"])} →</a></p>
     </div>
   </div></section>
 {home_more}
@@ -532,7 +532,7 @@ def build_nyang(lang):
     here = lambda p: rel(d, v[0] + p)
     g = GAMES[1]
     ld = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":%s,"url":"%s","operatingSystem":"iOS","gamePlatform":"iOS","applicationCategory":"GameApplication","installUrl":"%s","author":{"@type":"Organization","name":"Studio Oct","url":"https://studiooct.github.io/"},"publisher":{"@type":"Organization","name":"Studio Oct","url":"https://studiooct.github.io/"},"description":%s}
+{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":%s,"url":"%s","operatingSystem":"iOS, Android","gamePlatform":["iOS","Android"],"applicationCategory":"GameApplication","installUrl":"%s","author":{"@type":"Organization","name":"Studio Oct","url":"https://studiooct.github.io/"},"publisher":{"@type":"Organization","name":"Studio Oct","url":"https://studiooct.github.io/"},"description":%s}
 </script>
 ''' % (jstr(t["nyang"]), SITE + v[0] + "nyangachi/", appstore(lang), jstr(t["n_desc"]))
     if lang == "ko":
@@ -554,11 +554,12 @@ def build_nyang(lang):
     chips = lambda ns: "".join(f"<li>{e(n)}</li>" for n in ns)
     regions = (f"<p class='so-mini'>{e(x['land'][0])}</p><ul class='so-chips'>{chips(x['regions'])}</ul>"
                f"<p class='so-mini'>{e(x['land'][1])}</p><ul class='so-chips'>{chips(x['tw_regions'])}</ul>"
-               f"<p class='so-mini'>{e(x['land'][2])}</p><ul class='so-chips'>{chips(x['jp_regions'])}</ul>")
+               f"<p class='so-mini'>{e(x['land'][2])}</p><ul class='so-chips'>{chips(x['jp_regions'])}</ul>"
+               f"<p class='so-mini'>{e(x['land'][3])}</p><ul class='so-chips'>{chips(x['us_regions'])}</ul>")
     tw_p = f"<p>{e(x['tw_p'])}</p>"
     # 대만 편(1.1.0): 번체 쪽은 대만 첫 장면 그림과 함께 따로, 다른 언어는 지역 칸 안에 한 문단으로
     tw_alone = lang == "zh-tw"
-    tw_in_region = ("" if tw_alone else f"<h3>{e(x['tw_h'])}</h3>{tw_p}") + f"<h3>{e(x['jp_h'])}</h3><p>{e(x['jp_p'])}</p>"  # 일본 편(1.2.5)
+    tw_in_region = ("" if tw_alone else f"<h3>{e(x['tw_h'])}</h3>{tw_p}") + f"<h3>{e(x['jp_h'])}</h3><p>{e(x['jp_p'])}</p>" + f"<h3>{e(x['us_h'])}</h3><p>{e(x['us_p'])}</p>"  # 일본 편(1.2.5), 미국 편(1.3.1)
     bosses = "".join(f"<li>{e(n)}</li>" for n in x["bosses"])
     vids = "".join(f'<li><video controls playsinline preload="none" width="1080" height="1920" poster="{r("nyangachi/press/files/thumb/" + k + ".webp")}" src="{r("nyangachi/press/files/video/" + k + ".mp4")}"></video><span>{e(c)}</span></li>' for k, c in x["videos"])
     more = f'''
@@ -603,7 +604,7 @@ def build_nyang(lang):
       <h1>{e(t["nyang"])}</h1>
       <p class="so-tag">{e(t["n_tag"])}</p>
       <p class="so-sub">{e(t["nyang_lead"])} {e(t["nyang_sub"])}</p>
-      <p>{state_html(t, g)} <a class="so-store" href="{appstore(lang)}">App Store ↗</a> <a class="so-store so-store-light" href="{r("nyangachi/press/")}">{e(x["press"])}{e(x["press_note"])} →</a></p>
+      <p>{state_html(t, g)} <a class="so-store" href="{appstore(lang)}">App Store ↗</a> <a class="so-store" href="{e(PLAY_NYANG_CT % "web")}">Google Play ↗</a> <a class="so-store so-store-light" href="{r("nyangachi/press/")}">{e(x["press"])}{e(x["press_note"])} →</a></p>
     </div>
   </div></section>
 
@@ -751,7 +752,7 @@ PRESS_SHOTS_131 = [("t1-tower-fight", "무한 캣타워 15층"), ("t2-tower", "�
                    ("t4-palmblast", "새 무술 장풍"), ("t5-raid", "주간 레이드 반달곰"), ("t6-alley", "새 무술 뇌전 발톱")]
 PRESS_VIDEOS = [("auto-26s", "켜 두면 알아서 동네 접수", 26), ("arts-17s", "고양이 무술 방치형", 17), ("build-22s", "추천 무술", 22)]
 PLAY_NYANG_CT = "https://play.google.com/store/apps/details?id=com.studiooct.nyangachi&referrer=utm_source%%3D%s"
-NYANG_PLAY_DATE = "2026년 12월 ○일"   # 구글 플레이에 켜진 날로 바꾼 뒤에만 게시한다(○가 남아 있으면 빌드가 알려 준다)
+NYANG_PLAY_DATE = "2026년 11월 30일"   # 구글 플레이에 켜진 날로 바꾼 뒤에만 게시한다(○가 남아 있으면 빌드가 알려 준다)
 NYANG_PRESS_VER = "1.3.1"
 
 
@@ -767,12 +768,13 @@ def build_nyang_press():
         print("주의: NYANG_PLAY_DATE 가 아직 정해지지 않았다. 보도자료 쪽을 게시하지 말 것")
     mb = lambda p: "%.0fMB" % (os.path.getsize(os.path.join(ROOT, page, p)) / 1e6) if os.path.getsize(os.path.join(ROOT, page, p)) >= 1e6 else "%.1fMB" % (os.path.getsize(os.path.join(ROOT, page, p)) / 1e6)
     title = "냥아치 키우기 보도자료 — Studio Oct"
-    desc = "냥아치 키우기 보도자료와 그림·영상 내려받기. 서울 골목의 턱시도 고양이가 동네 대장들을 하나씩 패고 한국·대만·일본 열여덟 곳을 접수하는 세로 화면 방치형 RPG예요."
+    desc = "냥아치 키우기 보도자료와 그림·영상 내려받기. 서울 골목의 턱시도 고양이가 동네 대장들을 하나씩 패고 한국에서 대만, 일본을 지나 미국까지 스물네 곳에서 싸우는 세로 화면 방치형 RPG예요."
     out = page_head(lang, page, d, title, desc, "img/nyang/feature.webp", "#FFFDF8")
     out = re.sub(r"<!-- i18n:hreflang -->.*?<!-- /i18n:hreflang -->\n", "", out, flags=re.S)  # 한국어판만 있다
     head = head_html(lang, "nyangachi/", d).replace('href="../../nyangachi/" hreflang="ko"', 'href="./" hreflang="ko"')
     news = [
         f"구글 플레이 출시({NYANG_PLAY_DATE}). 앱스토어에는 2026년 11월 13일에 먼저 나왔어요.",
+        "미국 편: 뉴욕부터 알래스카까지 여섯 곳이 11월 30일부터 하루에 한 곳씩 열려요. 새 동료 셋과 새 스승도 나와요.",
         "무한 캣타워: 끝없이 오르는 탑이 열렸어요. 층마다 권장 전투력이 있고, 처음 깬 층에는 보상이 있어요. 가장 높이 오른 층으로 순위를 겨뤄요. 한국·대만·일본 문에는 그 나라 동료만 데려갈 수 있어요.",
         "새 무술 일곱 가지: 경공, 그림자 걸음, 빙장, 분신술, 뇌전 발톱, 장풍, 점혈. 새 패시브 세 가지도 함께 뽑기에 나와요.",
         "무술과 버프 이펙트를 전부 새로 그렸어요.",
@@ -783,7 +785,7 @@ def build_nyang_press():
         ("장르", "세로 화면 방치형 RPG"),
         ("만든 곳", "Studio Oct (서울)"),
         ("출시", f"앱스토어 2026년 11월 13일, 구글 플레이 {NYANG_PLAY_DATE}"),
-        ("지금 판", f"{NYANG_PRESS_VER} (한국 여덟 지역 · 대만 다섯 곳 · 일본 다섯 곳, 모두 540스테이지)"),
+        ("지금 판", f"{NYANG_PRESS_VER} (한국 여덟 지역 · 대만 다섯 곳 · 일본 다섯 곳 · 미국 여섯 곳, 모두 720스테이지)"),
         ("언어", "한국어, 영어, 일본어, 번체 중국어"),
         ("값", "무료. 인앱 구매와 보상형 광고(누를 때만 나와요, 배너·전면 광고 없음). 확률형 아이템이 있어요."),
         ("받는 곳", '<a href="%s">구글 플레이</a> · <a href="%s">앱스토어</a>' % (e(PLAY_NYANG_CT % "press"), e(APPSTORE_CT % "press"))),
@@ -793,17 +795,17 @@ def build_nyang_press():
         ("2026년 11월 13일", "앱스토어 출시. 서울에서 태백까지 한국 여덟 지역."),
         ("2026년 11월", "대만 편. 타이베이, 타이중, 시뤄, 타이난, 가오슝."),
         ("2026년 11월", "일본 편. 후쿠오카, 오사카, 교토, 나고야, 도쿄."),
-        (NYANG_PLAY_DATE, f"구글 플레이 출시. {NYANG_PRESS_VER}에서 무한 캣타워와 새 무술 일곱 가지."),
+        (NYANG_PLAY_DATE, f"구글 플레이 출시. {NYANG_PRESS_VER}에서 미국 편, 무한 캣타워, 새 무술 일곱 가지."),
     ]
     points = [
         ("동네 대장은 패서 이겨요.", "비둘기·들개부터 반달곰, 두꺼비 요코즈나까지, 그 땅에 실제로 사는 동물들이 상대와 대장으로 나와요. 대장은 직접 두들겨 패서 이겨야 그 구역을 접수해요. 기술은 원투 스트레이트, 플라잉 니킥, 돌개차기, 취권처럼 진짜 무술 이름이에요."),
-        ("서울 골목에서 도쿄까지.", "서울·경기·충청·전라·경상·부산·강원·태백 240스테이지를 다 접수하면, 상자에서 자다 깼더니 대만이에요. 타이베이부터 가오슝까지 150스테이지, 이어서 후쿠오카부터 도쿄까지 150스테이지. 곳마다 그 땅의 풍경과 동물, 대장이 나오고, 나라의 끝에서는 고수가 새 기술을 가르쳐 줘요(호랑이 산군의 돌개차기, 매 사부의 비껴치기, 원숭이 노사의 네코다마시)."),
+        ("서울 골목에서 알래스카까지.", "서울·경기·충청·전라·경상·부산·강원·태백 240스테이지를 다 접수하면, 상자에서 자다 깼더니 대만이에요. 타이베이부터 가오슝까지 150스테이지, 이어서 후쿠오카부터 도쿄까지 150스테이지, 뉴욕부터 알래스카까지 180스테이지. 곳마다 그 땅의 풍경과 동물, 대장이 나오고, 나라의 끝에서는 고수가 새 기술을 가르쳐 줘요(호랑이 산군의 돌개차기, 매 사부의 비껴치기, 원숭이 노사의 네코다마시)."),
         ("광고는 원할 때만.", "보상형 광고만 있고 화면을 덮는 광고는 없어요. 뽑기 확률은 게임 안에서 바로 볼 수 있어요."),
     ]
     more = [
         "가만히 둬도 알아서 싸우고, 화면을 누르면 냥펀치가 더 나가요. 상대는 무리로 몰려오고 큰 기술 한 방에 여러 마리가 날아가요.",
         "접수한 동네에서 자릿세가 쌓여요. 꺼 둔 동안에도 8시간치까지 모여요.",
-        "동료 열셋. 한국의 치즈, 짹이, 도토리, 콩이, 삼색이, 대만의 란란, 루루, 뉴뉴, 스후, 허우, 일본의 콘, 산쇼, 모모. 셋은 데리고 다니고 나머지는 파견을 보내요.",
+        "동료 열여섯. 한국의 치즈, 짹이, 도토리, 콩이, 삼색이, 대만의 란란, 루루, 뉴뉴, 스후, 허우, 일본의 콘, 산쇼, 모모, 그리고 미국에서 만나는 새 얼굴 셋. 셋은 데리고 다니고 나머지는 파견을 보내요.",
         "장비는 겹치면 합쳐져 강해지고, 등급에 따라 오오라가 생겨요.",
         "스테이지 순위, 주간 레이드 순위, 무한 캣타워 순위를 겨뤄요.",
     ]
@@ -824,7 +826,7 @@ def build_nyang_press():
     <p class="so-doc-back"><a href="../">← {e(t["nyang"])}</a></p>
     <h1>냥아치 키우기 보도자료</h1>
     <p class="so-doc-date">자료 기준: {NYANG_PRESS_VER} · 구글 플레이 출시</p>
-    <p>서울 골목의 턱시도 고양이 "냥아치"가 동네 대장들을 하나씩 패고 한국·대만·일본 열여덟 곳을 접수하는 세로 화면 방치형 RPG예요.</p>
+    <p>서울 골목의 턱시도 고양이 "냥아치"가 동네 대장들을 하나씩 패고 한국에서 대만, 일본을 지나 미국까지 스물네 곳에서 싸우는 세로 화면 방치형 RPG예요.</p>
     <p class="so-press-all"><a class="so-press-btn" href="{F}nyangachi-press-ko.zip" download>한 번에 내려받기 (zip, {mb(F + "nyangachi-press-ko.zip")})</a></p>
     <p class="so-doc-note">아이콘, 가로 대표 그림, 세 칸 대표 그림, 1.3.1 게임 화면 {len(PRESS_SHOTS_131)}장, 스토어 스크린샷 {len(PRESS_SHOTS)}장, 영상 세 편, 이 쪽의 글이 들어 있어요. 기사와 소개 글에 자유롭게 쓰셔도 돼요.</p>
 
