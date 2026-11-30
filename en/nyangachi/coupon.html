@@ -58,6 +58,18 @@
       out = document.getElementById("cp-msg"), btn = f.querySelector("button");
   try { idIn.value = localStorage.getItem("nyang_member") || ""; } catch (x) {}
   function say(text, kind) { out.textContent = text; out.className = "so-coupon-msg" + (kind ? " is-" + kind : ""); }
+  // 쿠폰 기록은 로그인한 기기만 쓸 수 있다(2026-11-30 서버 규칙). 이 페이지만의 익명 계정을 만들어(게임과 같은 공개 앱 키) 그 토큰으로 쓴다. 토큰은 이 브라우저에만 둔다.
+  var KEY = "AIzaSyCmH2Sy-LduQb9lPggP7zFG1bKt9DkR2kw", AUTH = "nyang_web_auth";
+  function keep(id, rt, sec) { try { localStorage.setItem(AUTH, JSON.stringify({ id: id, rt: rt, exp: Date.now() + (Number(sec) || 3600) * 1000 })); } catch (x) {} return id; }
+  function post(url, type, data) { return fetch(url, { method: "POST", headers: { "Content-Type": type }, body: data }).then(function (r) { if (!r.ok) throw new Error("auth " + r.status); return r.json(); }); }
+  function signUp() { return post("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + KEY, "application/json", JSON.stringify({ returnSecureToken: true })).then(function (j) { return keep(j.idToken, j.refreshToken, j.expiresIn); }); }
+  function token() {
+    var s = null; try { s = JSON.parse(localStorage.getItem(AUTH) || "null"); } catch (x) {}
+    if (s && s.id && s.exp > Date.now() + 60000) return Promise.resolve(s.id);
+    if (s && s.rt) return post("https://securetoken.googleapis.com/v1/token?key=" + KEY, "application/x-www-form-urlencoded", "grant_type=refresh_token&refresh_token=" + encodeURIComponent(s.rt))
+      .then(function (j) { return keep(j.id_token, j.refresh_token, j.expires_in); }, signUp);
+    return signUp();
+  }
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var id = idIn.value.replace(/\s+/g, ""), code = codeIn.value.replace(/\s+/g, "").toUpperCase();
@@ -69,7 +81,7 @@
     var body = { writes: [{ update: { name: name, fields: {} }, currentDocument: { exists: false },
       updateTransforms: [{ fieldPath: "t", setToServerValue: "REQUEST_TIME" }] }] };
     btn.disabled = true; btn.textContent = M.busy; say("");
-    fetch(DB + ":commit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    token().then(function (tk) { return fetch(DB + ":commit", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tk }, body: JSON.stringify(body) }); })
       .then(function (r) {
         if (r.ok) { say(M.ok, "ok"); codeIn.value = ""; return; }
         return r.json().catch(function () { return {}; }).then(function (j) {
