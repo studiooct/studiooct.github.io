@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>냥아치 키우기 받기</title>
+<link rel="icon" type="image/png" href="../../img/cat.png">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #FFFDF8; color: #2b2320;
+         font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; text-align: center; }
+  @media (prefers-color-scheme: dark) { body { background: #1f1a17; color: #f3ece6; } }
+  main { padding: 24px 16px; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 20px; margin: 14px 0 6px; }
+  p { margin: 0 0 18px; font-size: 14px; opacity: .75; }
+  a.b { display: block; width: 240px; margin: 8px auto; padding: 12px 0; border-radius: 12px; background: #2b2320; color: #fff; text-decoration: none; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { a.b { background: #f3ece6; color: #1f1a17; } }
+</style>
+</head>
+<body>
+<main>
+  <img src="../../img/nyang/icon-192.png" alt="" onerror="this.style.display='none'">
+  <h1>냥아치 키우기</h1>
+  <p>스토어로 이동하고 있어요</p>
+  <a class="b" id="play" href="https://play.google.com/store/apps/details?id=com.studiooct.nyangachi">구글 플레이</a>
+  <a class="b" id="ios" href="https://apps.apple.com/app/apple-store/id6833861408?pt=129781558&amp;mt=8">앱스토어</a>
+</main>
+<script>
+// 기기에 맞는 스토어로 보낸다. ?src=lounge 처럼 출처 꼬리표를 받아
+// 플레이는 utm_source, 앱스토어는 ct 로 붙인다(유입 경로 집계용). PC는 홈페이지로.
+(function () {
+  var m = /[?&]src=([a-z0-9_-]{1,24})/i.exec(location.search);
+  var src = m ? m[1].toLowerCase() : "go";
+  var play = "https://play.google.com/store/apps/details?id=com.studiooct.nyangachi&referrer=" +
+             encodeURIComponent("utm_source=" + src + "&utm_medium=link&utm_campaign=go");
+  var ios = "https://apps.apple.com/app/apple-store/id6833861408?pt=129781558&ct=" + src + "&mt=8";
+  document.getElementById("play").href = play;
+  document.getElementById("ios").href = ios;
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (/Android/i.test(ua)) location.replace(play);
+  else if (isIOS) location.replace(ios);
+  else location.replace("../");
+})();
+</script>
+</body>
+</html>
