@@ -60,16 +60,13 @@ T = {
         c_sup_h="고객 지원", c_sup_p="결제, 계정, 오류 문의 방법을 안내해요.", c_sup_a="문의 안내 보기",
         c_pol_h="개인정보처리방침", c_pol_p="게임이 다루는 정보와 지우는 방법을 설명해요.", c_pol_a="방침 보기",
         f_privacy="개인정보처리방침", f_support="문의", f_faq="자주 묻는 질문", f_press="보도자료실", f_prob="확률 안내",
+        f_terms="이용약관", f_nprob="확률 안내",
         biz="스튜디오옥트(Studio Oct) · 대표 홍은총 · 사업자등록번호 844-57-01010<br>서울특별시 중구 동호로14길 19, 3층 368호(신당동, 고마운빌딩) · " + MAIL,
-        n_title="냥아치 키우기 — 골목부터 세계까지, 길고양이 방치형 게임",
-        n_desc="냥아치 키우기는 귀여운 턱시도 길고양이가 동네를 한 구역씩 접수하는 방치형 모바일 게임이에요. 앱스토어와 Google Play에서 무료로 받을 수 있어요.",
+        n_title="냥아치 키우기 — 서울 골목에서 태국·호주까지, 길고양이 방치형 RPG",
+        n_desc="냥아치 키우기는 귀여운 턱시도 길고양이가 동네 대장들을 패고 서울 골목에서 세계로 나가는 방치형 RPG예요. 대만, 일본, 미국을 거쳐 이번엔 태국과 호주까지, 지금은 여섯 나라를 돌아요. 앱스토어와 Google Play에서 무료로 받을 수 있어요.",
         n_tag="골목부터 세계까지",
         n_feat_k="게임 소개", n_feat_h="우리 동네는 내가 접수한다옹",
-        n_feats=[("seoul", "싸워서 벌고, 보스를 꺾어요", "골목 동물들과 싸워 돈을 벌어요. 충분히 강해지면 보스에게 도전해 다음 스테이지로 가요."),
-                 ("shop", "까마귀 상점에서 강해져요", "반짝이는 건 다 받는 까마귀 상점에서 발톱과 체력, 장비를 키워요."),
-                 ("crew", "동료를 모아 자릿세를 받아요", "접수한 구역에서는 자릿세가 쌓여요. 동료를 파견하면 자리를 비운 동안에도 더 많이 모여요."),
-                 ("taebaek", "서울 골목에서 태백 산골까지", "도심 골목에서 시작해 시골 들판을 지나 산골까지 가요. 지역마다 이름 있는 보스가 기다려요.")],
-        music_on="음악 켜기", music_off="음악 끄기", n_shots_h="게임 화면", n_shots_note="화면은 업데이트로 달라질 수 있어요.",
+        music_on="음악 켜기", music_off="음악 끄기", n_shots_note="화면은 업데이트로 달라질 수 있어요.",
         n_news_h="출시 소식", n_news_p="2026년 11월 13일 앱스토어에, 11월 30일 Google Play에 나왔어요. 궁금한 점은 메일로 보내 주세요.",
         s_title_suffix="",
     ),
@@ -101,16 +98,13 @@ T = {
         c_sup_h="Support", c_sup_p="How to reach us about purchases, accounts and bugs.", c_sup_a="Support page",
         c_pol_h="Privacy policy", c_pol_p="What data the game handles and how to delete it.", c_pol_a="Read the policy",
         f_privacy="Privacy policy", f_support="Support", f_faq="FAQ", f_press="Press kit", f_prob="Probabilities",
+        f_terms="Terms of service", f_nprob="Probabilities",
         biz="Studio Oct (스튜디오옥트) · Representative: Eunchong Hong · Business registration no. 844-57-01010<br>3F #368, 19 Dongho-ro 14-gil, Jung-gu, Seoul, Republic of Korea · " + MAIL,
-        n_title="Kitty Kingpin: Idle Alley Cat — From the back alleys to the whole world",
-        n_desc="Kitty Kingpin: Idle Alley Cat is an idle mobile game where a cute tuxedo street cat takes over the neighborhood one block at a time. Free on the App Store and Google Play.",
+        n_title="Kitty Kingpin: Idle Alley Cat — From Seoul to Thailand and Australia",
+        n_desc="Kitty Kingpin: Idle Alley Cat is an idle RPG where a cute tuxedo alley cat beats up neighborhood bosses from Seoul to the world: Korea, Taiwan, Japan, the USA, and now Thailand and Australia. Free on the App Store and Google Play.",
         n_tag="From the back alleys to the whole world",
         n_feat_k="About the game", n_feat_h="This neighborhood is mine now!",
-        n_feats=[("seoul", "Fight, earn, beat the boss", "Fight the local animals to earn coins. Once you are strong enough, challenge the boss and move to the next stage."),
-                 ("shop", "Power up at the Crow Shop", "The Crow Shop takes anything shiny. Trade your coins for sharper claws, more health, and better gear."),
-                 ("crew", "Build your crew, collect turf dues", "The neighborhoods you take over earn you dues. Send out your crew to collect even more while you're away."),
-                 ("taebaek", "From city alleys to the mountains", "Start in a downtown alley, cross the countryside and climb into the mountains. A named boss waits in every region.")],
-        music_on="Music on", music_off="Music off", n_shots_h="Screens", n_shots_note="Screens may change with updates. Shown in Korean.",
+        music_on="Music on", music_off="Music off", n_shots_note="Screens may change with updates.",
         n_news_h="Launch news", n_news_p="Out on the App Store since November 13, 2026, and on Google Play since November 30. Questions are welcome by email.",
     ),
     "ja": dict(
@@ -141,16 +135,13 @@ T = {
         c_sup_h="サポート", c_sup_p="購入・アカウント・不具合のお問い合わせ方法をご案内します。", c_sup_a="お問い合わせ案内",
         c_pol_h="プライバシーポリシー", c_pol_p="ゲームが扱う情報と削除方法を説明します。", c_pol_a="ポリシーを読む",
         f_privacy="プライバシーポリシー", f_support="お問い合わせ", f_faq="よくある質問", f_press="プレスキット", f_prob="確率表記",
+        f_terms="利用規約", f_nprob="提供割合",
         biz="Studio Oct（스튜디오옥트）· 代表：Eunchong Hong · 事業者登録番号 844-57-01010<br>3F #368, 19 Dongho-ro 14-gil, Jung-gu, Seoul, Republic of Korea · " + MAIL,
-        n_title="にゃんピラ育成 — 路地裏から世界へ！野良猫の放置系ゲーム",
-        n_desc="にゃんピラ育成は、かわいいタキシード柄の野良猫が町をひと区画ずつ縄張りにしていく放置系スマホゲームです。App StoreとGoogle Playで無料配信中です。",
+        n_title="にゃんピラ育成 — ソウルの路地裏からタイ・オーストラリアへ！野良猫の放置RPG",
+        n_desc="にゃんピラ育成は、かわいいタキシード猫が各地のボスをぶっ飛ばし、ソウルから世界へ飛び出す放置RPGです。韓国、台湾、日本、アメリカを経て、今度はタイとオーストラリアまで。App StoreとGoogle Playで無料配信中です。",
         n_tag="路地裏から世界へ！",
         n_feat_k="ゲーム紹介", n_feat_h="この町はもらったニャ",
-        n_feats=[("seoul", "戦って稼いで、ボスを倒す", "路地裏の動物たちと戦ってお金を稼ぎます。十分に強くなったらボスに挑み、次のステージへ進みましょう。"),
-                 ("shop", "カラスの店で強くなる", "光るものなら何でも引き取るカラスの店で、ツメや体力、装備を強化できます。"),
-                 ("crew", "仲間を集めてショバ代を稼ぐ", "縄張りにした区画にはショバ代が貯まります。仲間を派遣すれば、離れている間も効率よく集められます。"),
-                 ("taebaek", "都会の路地裏から山奥まで", "都会の路地裏から始まり、田舎の野原を抜けて山奥へと進みます。各地域には、それぞれ名前のあるボスが待ち受けています。")],
-        music_on="音楽オン", music_off="音楽オフ", n_shots_h="ゲーム画面", n_shots_note="画面はアップデートで変わる場合があります。画面は韓国語版です。",
+        music_on="音楽オン", music_off="音楽オフ", n_shots_note="画面はアップデートで変わる場合があります。",
         n_news_h="配信のお知らせ", n_news_p="2026年11月13日にApp Store、11月30日にGoogle Playで配信を開始しました。お問い合わせはメールでお送りください。",
     ),
     "zh-tw": dict(
@@ -181,16 +172,13 @@ T = {
         c_sup_h="客服支援", c_sup_p="說明付款、帳號與錯誤回報的聯絡方式。", c_sup_a="查看聯絡說明",
         c_pol_h="隱私權政策", c_pol_p="說明遊戲處理的資料與刪除方式。", c_pol_a="查看政策",
         f_privacy="隱私權政策", f_support="聯絡我們", f_faq="常見問題", f_press="媒體資料", f_prob="機率公告",
+        f_terms="使用條款", f_nprob="機率公告",
         biz="Studio Oct（스튜디오옥트）· 負責人：Eunchong Hong · 營業登記號碼 844-57-01010<br>3F #368, 19 Dongho-ro 14-gil, Jung-gu, Seoul, Republic of Korea · " + MAIL,
-        n_title="喵混混養成記 — 從巷口到全世界的街貓放置型 RPG",
-        n_desc="喵混混養成記是一款直式放置型手機遊戲，玩家將帶領可愛的賓士街貓，一區一區搶下地盤。現已在 App Store 與 Google Play 免費上架。",
+        n_title="喵混混養成記 — 從首爾巷口走到泰國、澳洲的街貓放置型 RPG",
+        n_desc="喵混混養成記是一款直式放置型 RPG。可愛的賓士街貓痛扁各地老大，從首爾一路闖向世界：走遍韓國、台灣、日本、美國，這次還來到泰國和澳洲。現已在 App Store 與 Google Play 免費上架。",
         n_tag="從巷口到全世界",
         n_feat_k="遊戲介紹", n_feat_h="這條街歸我了喵",
-        n_feats=[("seoul", "打架賺錢，打倒頭目", "和巷子裡的動物打架賺錢。變強之後就挑戰頭目，前往下一關。"),
-                 ("shop", "到烏鴉商店變強", "烏鴉什麼亮晶晶的東西都收。在烏鴉商店強化爪子、體力和裝備，讓自己變得更強。"),
-                 ("crew", "召集夥伴，收地盤費", "搶下的地區會持續累積地盤費。派出夥伴，就算離線也能收取更多地盤費。"),
-                 ("taebaek", "從都市巷弄到深山", "從市區巷弄出發，穿過鄉間田野，一路深入深山。每個地區都有各自的頭目等著你。")],
-        music_on="開啟音樂", music_off="關閉音樂", n_shots_h="遊戲畫面", n_shots_note="畫面可能隨更新而有所不同。畫面為韓文版。",
+        music_on="開啟音樂", music_off="關閉音樂", n_shots_note="畫面可能隨更新而有所不同。",
         n_news_h="上架消息", n_news_p="已於 2026 年 11 月 13 日在 App Store、11 月 30 日在 Google Play 上架。有任何問題都歡迎來信詢問。",
     ),
 }
@@ -219,7 +207,7 @@ T2 = {
         l_name="Name", v_name="Studio Oct (스튜디오 옥트)", l_base="Based in", v_base="Seoul, Korea", l_team="Team", v_team="One person", l_contact="Contact",
         l_platform="Platform", l_genre="Genre", l_status="Status",
         startup_genre="Idle business sim", nyang_genre="Idle RPG",
-        startup_state="Out now", nyang_state="Out now", l_policy="Privacy",
+        startup_state="Out now", nyang_state="Out now", l_policy="Policies",
     ),
     "ja": dict(
         nav_games="ゲーム", nav_studio="スタジオ", lang_short="JA",
@@ -326,7 +314,8 @@ def foot_html(lang, depth):
     if lang == "ko":  # 보도자료는 아직 한국어판만 있다
         nyang.append('<a href="%s">%s</a>' % (rel(depth, "nyangachi/press/"), e(t["f_press"])))
     from coupon_nyang import C as CP
-    nyang += [a("nyangachi/coupon.html", CP[lang]["f_coupon"]), a("nyangachi/privacy.html", t["f_privacy"]), '<a href="mailto:%s">%s</a>' % (MAIL, e(t["f_support"]))]
+    nyang += [a("nyangachi/coupon.html", CP[lang]["f_coupon"]), a("nyangachi/privacy.html", t["f_privacy"]), a("nyangachi/terms.html", t["f_terms"]),
+              a("nyangachi/probability.html", t["f_nprob"]), '<a href="mailto:%s">%s</a>' % (MAIL, e(t["f_support"]))]
     row = lambda name, links: '  <nav aria-label="%s"><b>%s</b>%s</nav>\n' % (e(name), e(name), "".join(links))
     return (
         '<footer class="so-foot"><div class="so-parade" aria-hidden="true"><div class="so-wrap">%s</div></div><div class="so-wrap">\n'
@@ -544,38 +533,57 @@ def build_nyang(lang):
         art = nyang_play(lang, r, t)
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from nyang_more import NX, CREW_ART
+    from nyang_more import NX, CREW_ART, XMAS, XMAS_ENDS
     x = NX[lang]
-    shot = lambda k: r("img/nyang/store/%s/%s.webp" % (lang, k))
     stats = "".join(f'<li><b>{n}</b><span>{e(l)}</span></li>' for n, l in x["stats"])
     crew = "".join(f'<li><img src="{r("img/nyang/pal-crew%d.webp" % n)}" alt="" loading="lazy"><b>{e(x["crew"][cid][0])}</b><span>{e(x["crew"][cid][1])}</span></li>' for cid, n in CREW_ART)
-    duo = lambda k, h, body, flip="": (f'<div class="so-duo{flip}"><img src="{shot(k)}" width="360" height="780" loading="lazy" alt="">' +
-                                       (f'<div><h3>{e(h)}</h3>' if h else '<div>') + f'{body}</div></div>')
-    chips = lambda ns: "".join(f"<li>{e(n)}</li>" for n in ns)
-    regions = (f"<p class='so-mini'>{e(x['land'][0])}</p><ul class='so-chips'>{chips(x['regions'])}</ul>"
-               f"<p class='so-mini'>{e(x['land'][1])}</p><ul class='so-chips'>{chips(x['tw_regions'])}</ul>"
-               f"<p class='so-mini'>{e(x['land'][2])}</p><ul class='so-chips'>{chips(x['jp_regions'])}</ul>"
-               f"<p class='so-mini'>{e(x['land'][3])}</p><ul class='so-chips'>{chips(x['us_regions'])}</ul>")
-    tw_p = f"<p>{e(x['tw_p'])}</p>"
-    # 대만 편(1.1.0): 번체 쪽은 대만 첫 장면 그림과 함께 따로, 다른 언어는 지역 칸 안에 한 문단으로
-    tw_alone = lang == "zh-tw"
-    tw_in_region = ("" if tw_alone else f"<h3>{e(x['tw_h'])}</h3>{tw_p}") + f"<h3>{e(x['jp_h'])}</h3><p>{e(x['jp_p'])}</p>" + f"<h3>{e(x['us_h'])}</h3><p>{e(x['us_p'])}</p>"  # 일본 편(1.2.5), 미국 편(1.3.1)
-    bosses = "".join(f"<li>{e(n)}</li>" for n in x["bosses"])
+
+    def duo(n, h, body, flip=""):
+        """스토어 소개 그림 n번(img/nyang/store/{언어}/na-n.webp, 1290x2293을 600x1067로 줄인 것)과 글 한 칸."""
+        return (f'<div class="so-duo{flip}"><img src="{r("img/nyang/store/%s/na-%d.webp" % (lang, n))}" width="600" height="1067" loading="lazy" alt="{e(x["shot_alt"][n - 1])}">'
+                f'<div><h3>{e(h)}</h3>{body}</div></div>')
+    p = lambda k: f"<p>{e(x[k])}</p>"
+    chips = lambda ns, cls="so-chips": f"<ul class='{cls}'>" + "".join(f"<li>{e(n)}</li>" for n in ns) + "</ul>"
+    regions = "".join(f"<p class='so-mini'>{e(land)}</p>{chips(names)}" for land, names in zip(x["land"], x["regions"]))
+    # 나라를 건너가는 이야기: 대만(1.1.0) · 일본(1.2.5) · 미국(1.3.1) · 태국과 호주(1.4.0)
+    story = "".join(f"<h3>{e(x[k + '_h'])}</h3>{p(k + '_p')}" for k in ("tw", "jp", "us", "th"))
     vids = "".join(f'<li><video controls playsinline preload="none" width="1080" height="1920" poster="{r("nyangachi/press/files/thumb/" + k + ".webp")}" src="{r("nyangachi/press/files/video/" + k + ".mp4")}"></video><span>{e(c)}</span></li>' for k, c in x["videos"])
+    xmas = ""
+    if __import__("datetime").date.today() < XMAS_ENDS:  # 끝난 뒤에 다시 만들면 저절로 빠진다
+        xm = XMAS[lang]
+        xmas = f'''
+  <!-- 크리스마스 이벤트: 01-04 이후 이 section 통째로 지우기 -->
+  <section class="so-gap so-event" data-ends="{XMAS_ENDS.isoformat()}"><div class="so-wrap">
+    <div class="so-presscard">
+      <img src="{r("img/nyang/pal-crew5.webp")}" width="139" height="120" alt="">
+      <div><h2>{e(xm["h"])}</h2><p><b>{e(xm["when"])}</b><br>{e(xm["p"])}</p></div>
+    </div>
+  </div></section>
+  <!-- /크리스마스 이벤트 -->
+'''
     more = f'''
   <section class="so-gap"><div class="so-wrap">
     <div class="so-bar"><h2>{ic(d, "stat_cute")}{e(x["stats_h"])}</h2></div>
     <ul class="so-stats">{stats}</ul>
-    {duo("1-fight", x["human_h"], f"<p>{e(x['human_p'])}</p>")}
-    {duo("4-turf", x["region_h"], f"<p>{e(x['region_p'])}</p>{regions}<p class='so-mini'>{e(x['bosses_l'])}</p><ul class='so-chips so-chips-boss'>{bosses}</ul>{tw_in_region}", " so-duo-flip")}
-    {duo("tw-1", x["tw_h"], tw_p) if tw_alone else ""}
+    {duo(1, x["fight_h"], p("fight_p"))}
+    {duo(2, x["human_h"], p("human_p"), " so-duo-flip")}
+    {duo(3, x["boss_h"], p("boss_p") + f"<p class='so-mini'>{e(x['bosses_l'])}</p>" + chips(x["bosses"], "so-chips so-chips-boss"))}
+    {duo(4, x["region_h"], p("region_p") + regions + story, " so-duo-flip")}
   </div></section>
 
   <section class="so-gap"><div class="so-wrap">
-    <div class="so-bar"><h2>{ic(d, "stat_hp")}{e(x["crew_h"])}</h2><span>{len(CREW_ART)}</span></div>
-    {duo("5-crew", "", f"<p>{e(x['crew_p'])}</p>")}
+    <div class="so-bar"><h2>{ic(d, "coin")}{e(x["grow_h"])}</h2></div>
+    {duo(6, x["gear_h"], p("gear_p"))}
+    {duo(5, x["aura_h"], p("aura_p") + f"<p class='so-mini'>{e(x['skins_l'])}</p>" + chips(x["skins"]), " so-duo-flip")}
+  </div></section>
+
+  <section class="so-gap"><div class="so-wrap">
+    <div class="so-bar"><h2>{ic(d, "stat_hp")}{e(x["crew_h"])}</h2></div>
+    <p class="so-lead">{e(x["crew_p"])}</p>
     <ul class="so-crew">{crew}</ul>
-    {duo("7-raid", x["raid_h"], f"<p>{e(x['raid_p'])}</p><p class='so-mini'>{e(x['skins_l'])}: {e(x['skins'])}</p>")}
+    {duo(7, x["raid_h"], p("raid_p") + f"<p class='so-mini'>{e(x['tower_h'])}</p>" + p("tower_p"))}
+    {duo(8, x["turf_h"], p("turf_p"), " so-duo-flip")}
+    <p class="so-note">{e(t["n_shots_note"])}</p>
   </div></section>
 '''
     after = f'''
@@ -592,9 +600,6 @@ def build_nyang(lang):
     </div>
   </div></section>
 '''
-    feats = "".join(
-        f'\n      <li><img src="{r("img/nyang/shot-" + k + ".webp")}" width="390" height="780" loading="lazy" alt=""><span class="so-item-no">{i + 1:02d}</span><h3>{e(h)}</h3><p>{e(p)}</p></li>'
-        for i, (k, h, p) in enumerate(t["n_feats"]))
     out = page_head(lang, "nyangachi/", d, t["n_title"], t["n_desc"], "img/nyang/feature.webp", "#63BEFF", ld)
     out += head_html(lang, "nyangachi/", d) + f'''
 <main id="main">
@@ -607,7 +612,7 @@ def build_nyang(lang):
       <p>{state_html(t, g)} <a class="so-store" href="{appstore(lang)}">App Store ↗</a> <a class="so-store" href="{e(PLAY_NYANG_CT % "web")}">Google Play ↗</a> <a class="so-store so-store-light" href="{r("nyangachi/press/")}">{e(x["press"])}{e(x["press_note"])} →</a></p>
     </div>
   </div></section>
-
+{xmas}
   <section class="so-gap"><div class="so-wrap">
     <div class="so-bar"><h2>{ic(d, "can")}{e(t["n_feat_k"])}</h2><div class="so-pals" aria-hidden="true"><img src="{r("img/nyang/pal-sit.webp")}" width="180" height="200" alt=""></div></div>
     <div class="so-split">
@@ -617,19 +622,12 @@ def build_nyang(lang):
         <div><dt>{ic(d, "claw")}{e(t["l_genre"])}</dt><dd>{e(t["nyang_genre"])}</dd></div>
         <div><dt>{ic(d, "flag")}{e(t["l_status"])}</dt><dd>{e(t["n_news_p"])}</dd></div>
         <div><dt>{ic(d, "feather")}{e(t["l_contact"])}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div>
-        <div><dt>{ic(d, "bell")}{e(t["l_policy"])}</dt><dd><a href="privacy.html">{e(t["f_privacy"])}</a></dd></div>
+        <div><dt>{ic(d, "bell")}{e(t["l_policy"])}</dt><dd><a href="privacy.html">{e(t["f_privacy"])}</a> · <a href="terms.html">{e(t["f_terms"])}</a> · <a href="probability.html">{e(t["f_nprob"])}</a></dd></div>
       </dl>
     </div>
   </div></section>
 
-{more}
-  <section><div class="so-wrap">
-    <div class="so-bar"><h2>{ic(d, "coin")}{e(t["n_shots_h"])}</h2><span>{len(t["n_feats"])}</span></div>
-    <ol class="so-feats">{feats}
-    </ol>
-    <p class="so-note">{e(t["n_shots_note"])}</p>
-  </div></section>
-{after}
+{more}{after}
 </main>
 
 ''' + foot_html(lang, d) + "\n</body>\n</html>\n"
@@ -943,10 +941,19 @@ def build_nyang_coupon(lang):
     write(v[0] + page, out)
 
 
+def lastmod(path):
+    """그 파일을 마지막으로 바꾼 커밋 날짜. 아직 커밋하지 않은 고침이 있으면 오늘."""
+    import datetime
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", path], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    day = "" if dirty else subprocess.run(["git", "log", "-1", "--format=%cs", "--", path], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return day or datetime.date.today().isoformat()
+
+
 def build_sitemap():
-    pages = ["", "startup/", "nyangachi/", "nyangachi/privacy.html", "nyangachi/coupon.html", "faq.html", "press-kit.html", "privacy.html", "probability.html", "support.html"]
-    urls = sorted([SITE + v[0] + p for v in LANGS.values() for p in pages] + [SITE + "nyangachi/press/"])
-    body = "".join("  <url>\n    <loc>%s</loc>\n  </url>\n" % u for u in urls)
+    pages = ["", "startup/", "nyangachi/", "nyangachi/coupon.html", "nyangachi/privacy.html", "nyangachi/probability.html", "nyangachi/support.html", "nyangachi/terms.html",
+             "faq.html", "press-kit.html", "privacy.html", "probability.html", "support.html"]
+    paths = sorted([v[0] + p for v in LANGS.values() for p in pages] + ["nyangachi/press/"])
+    body = "".join("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n" % (SITE + p, lastmod(p + "index.html" if p.endswith("/") or not p else p)) for p in paths)
     write("sitemap.xml", "<?xml version='1.0' encoding='utf-8'?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n%s</urlset>" % body)
 
 
