@@ -62,8 +62,8 @@ T = {
         f_privacy="개인정보처리방침", f_support="문의", f_faq="자주 묻는 질문", f_press="보도자료실", f_prob="확률 안내",
         f_terms="이용약관", f_nprob="확률 안내",
         biz="스튜디오옥트(Studio Oct) · 대표 홍은총 · 사업자등록번호 844-57-01010<br>서울특별시 중구 동호로14길 19, 3층 368호(신당동, 고마운빌딩) · " + MAIL,
-        n_title="냥아치 키우기 — 서울 골목에서 태국·호주까지, 길고양이 방치형 RPG",
-        n_desc="냥아치 키우기는 귀여운 턱시도 길고양이가 동네 대장들을 패고 서울 골목에서 세계로 나가는 방치형 RPG예요. 대만, 일본, 미국을 거쳐 이번엔 태국과 호주까지, 지금은 여섯 나라를 돌아요. 앱스토어와 Google Play에서 무료로 받을 수 있어요.",
+        n_title="냥아치 키우기 — 서울 골목에서 브라질·인도네시아까지, 길고양이 방치형 RPG",
+        n_desc="냥아치 키우기는 귀여운 턱시도 길고양이가 동네 대장들을 패고 서울 골목에서 세계로 나가는 방치형 RPG예요. 대만, 일본, 미국, 태국, 호주를 거쳐 이번엔 브라질과 인도네시아까지, 지금은 여덟 나라를 돌아요. 앱스토어와 Google Play에서 무료로 받을 수 있어요.",
         n_tag="골목부터 세계까지",
         n_feat_k="게임 소개", n_feat_h="우리 동네는 내가 접수한다옹",
         music_on="음악 켜기", music_off="음악 끄기", n_shots_note="화면은 업데이트로 달라질 수 있어요.",
@@ -100,8 +100,8 @@ T = {
         f_privacy="Privacy policy", f_support="Support", f_faq="FAQ", f_press="Press kit", f_prob="Probabilities",
         f_terms="Terms of service", f_nprob="Probabilities",
         biz="Studio Oct (스튜디오옥트) · Representative: Eunchong Hong · Business registration no. 844-57-01010<br>3F #368, 19 Dongho-ro 14-gil, Jung-gu, Seoul, Republic of Korea · " + MAIL,
-        n_title="Kitty Kingpin: Idle Alley Cat — From Seoul to Thailand and Australia",
-        n_desc="Kitty Kingpin: Idle Alley Cat is an idle RPG where a cute tuxedo alley cat beats up neighborhood bosses from Seoul to the world: Korea, Taiwan, Japan, the USA, and now Thailand and Australia. Free on the App Store and Google Play.",
+        n_title="Kitty Kingpin: Idle Alley Cat — From Seoul to Brazil and Indonesia",
+        n_desc="Kitty Kingpin: Idle Alley Cat is an idle RPG where a cute tuxedo alley cat beats up neighborhood bosses from Seoul to the world: Korea, Taiwan, Japan, the USA, Thailand, Australia, and now Brazil and Indonesia. Free on the App Store and Google Play.",
         n_tag="From the back alleys to the whole world",
         n_feat_k="About the game", n_feat_h="This neighborhood is mine now!",
         music_on="Music on", music_off="Music off", n_shots_note="Screens may change with updates.",
@@ -137,8 +137,8 @@ T = {
         f_privacy="プライバシーポリシー", f_support="お問い合わせ", f_faq="よくある質問", f_press="プレスキット", f_prob="確率表記",
         f_terms="利用規約", f_nprob="提供割合",
         biz="Studio Oct（스튜디오옥트）· 代表：Eunchong Hong · 事業者登録番号 844-57-01010<br>3F #368, 19 Dongho-ro 14-gil, Jung-gu, Seoul, Republic of Korea · " + MAIL,
-        n_title="にゃんピラ育成 — ソウルの路地裏からタイ・オーストラリアへ！野良猫の放置RPG",
-        n_desc="にゃんピラ育成は、かわいいタキシード猫が各地のボスをぶっ飛ばし、ソウルから世界へ飛び出す放置RPGです。韓国、台湾、日本、アメリカを経て、今度はタイとオーストラリアまで。App StoreとGoogle Playで無料配信中です。",
+        n_title="にゃんピラ育成 — ソウルの路地裏からブラジル・インドネシアへ！野良猫の放置RPG",
+        n_desc="にゃんピラ育成は、かわいいタキシード猫が各地のボスをぶっ飛ばし、ソウルから世界へ飛び出す放置RPGです。韓国、台湾、日本、アメリカ、タイ、オーストラリアを経て、今度はブラジルとインドネシアまで。App StoreとGoogle Playで無料配信中です。",
         n_tag="路地裏から世界へ！",
         n_feat_k="ゲーム紹介", n_feat_h="この町はもらったニャ",
         music_on="音楽オン", music_off="音楽オフ", n_shots_note="画面はアップデートで変わる場合があります。",
@@ -174,8 +174,8 @@ T = {
         f_privacy="隱私權政策", f_support="聯絡我們", f_faq="常見問題", f_press="媒體資料", f_prob="機率公告",
         f_terms="使用條款", f_nprob="機率公告",
         biz="Studio Oct（스튜디오옥트）· 負責人：Eunchong Hong · 營業登記號碼 844-57-01010<br>3F #368, 19 Dongho-ro 14-gil, Jung-gu, Seoul, Republic of Korea · " + MAIL,
-        n_title="喵混混養成記 — 從首爾巷口走到泰國、澳洲的街貓放置型 RPG",
-        n_desc="喵混混養成記是一款直式放置型 RPG。可愛的賓士街貓痛扁各地老大，從首爾一路闖向世界：走遍韓國、台灣、日本、美國，這次還來到泰國和澳洲。現已在 App Store 與 Google Play 免費上架。",
+        n_title="喵混混養成記 — 從首爾巷口走到巴西、印尼的街貓放置型 RPG",
+        n_desc="喵混混養成記是一款直式放置型 RPG。可愛的賓士街貓痛扁各地老大，從首爾一路闖向世界：走遍韓國、台灣、日本、美國、泰國、澳洲，這次還來到巴西和印尼。現已在 App Store 與 Google Play 免費上架。",
         n_tag="從巷口到全世界",
         n_feat_k="遊戲介紹", n_feat_h="這條街歸我了喵",
         music_on="開啟音樂", music_off="關閉音樂", n_shots_note="畫面可能隨更新而有所不同。",
@@ -478,12 +478,12 @@ def nyang_play(lang, r, t, music=True):
 
 
 def build_home_nyang(lang, d, r, here):
-    """맨 위 페이지의 냥아치 칸들: 숫자 네 칸, 게임 화면 네 장, 소식 두 칸 + 쿠폰, 공식 채널, 동료 열세 마리 띠.
+    """맨 위 페이지의 냥아치 칸들: 숫자 네 칸, 게임 화면 네 장, 소식 두 칸 + 쿠폰, 공식 채널, 동료 띠(nyang_more.CREW_ART).
     글은 tools/home_nyang.py (소식은 거기서 갈아 끼운다)."""
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from home_nyang import SHOTS, NEWS, CHANNELS, H
-    from nyang_more import NX
+    from nyang_more import NX, CREW_ART
     from coupon_nyang import C as CP
     h, x, cp = H[lang], NX[lang], CP[lang]
     stats = "".join(f'<li><b>{n}</b><span>{e(l)}</span></li>' for n, l in x["stats"])
@@ -498,7 +498,7 @@ def build_home_nyang(lang, d, r, here):
     news += card("gift", "nyangachi/coupon.html", cp["title"], cp["intro"], "so-news-coupon")
     chans = "".join(f'<li><a href="{u}" rel="me noopener"><span class="so-chan-ic" aria-hidden="true">{e(g)}</span>{e(names[lang])}<i aria-hidden="true">›</i></a></li>'
                     for g, u, names in CHANNELS if u)
-    crew = "".join(f'<img src="{r("img/nyang/pal-crew%d.webp" % n)}" alt="" loading="lazy">' for n in range(1, 14))
+    crew = "".join(f'<img src="{r("img/nyang/pal-crew%d.webp" % n)}" alt="" loading="lazy">' for _, n in CREW_ART)
     return f'''
   <section class="so-gap so-home-nyang"><div class="so-wrap">
     <ul class="so-stats">{stats}</ul>
@@ -545,7 +545,7 @@ def build_nyang(lang):
     p = lambda k: f"<p>{e(x[k])}</p>"
     chips = lambda ns, cls="so-chips": f"<ul class='{cls}'>" + "".join(f"<li>{e(n)}</li>" for n in ns) + "</ul>"
     regions = "".join(f"<p class='so-mini'>{e(land)}</p>{chips(names)}" for land, names in zip(x["land"], x["regions"]))
-    # 나라를 건너가는 이야기: 대만(1.1.0) · 일본(1.2.5) · 미국(1.3.1) · 태국과 호주(1.4.0)
+    # 나라를 건너가는 이야기: 대만(1.1.0) · 일본(1.2.5) · 미국(1.3.1) · 태국과 호주(1.4.0), 브라질과 인도네시아(1.5.0)는 th 칸에 이어 씀
     story = "".join(f"<h3>{e(x[k + '_h'])}</h3>{p(k + '_p')}" for k in ("tw", "jp", "us", "th"))
     vids = "".join(f'<li><video controls playsinline preload="none" width="1080" height="1920" poster="{r("nyangachi/press/files/thumb/" + k + ".webp")}" src="{r("nyangachi/press/files/video/" + k + ".mp4")}"></video><span>{e(c)}</span></li>' for k, c in x["videos"])
     xmas = ""

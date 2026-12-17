@@ -10,20 +10,20 @@
 SHOTS = {
     "ko": [("1-fight", "골목 싸움", "가만히 둬도 알아서 싸우고, 누르면 냥펀치가 더 나가요."),
            ("2-boss", "지역 대장", "지역마다 이름 있는 대장을 패서 이겨야 그 구역을 접수해요."),
-           ("4-turf", "한국·대만 지도", "한국 여덟 지역을 지나 상자 속에서 잠든 채 대만까지 가요."),
-           ("5-crew", "동료", "한국 다섯, 대만 다섯, 일본 셋. 셋까지 데리고 다니며 함께 싸워요.")],
+           ("4-turf", "한국·대만 지도", "상자에서 자다 깼더니 대만. 지금은 브라질·인도네시아까지 여덟 나라예요."),
+           ("5-crew", "동료", "저마다 역할이 다른 동료 열 마리. 셋까지 데리고 다니며 함께 싸워요.")],
     "en": [("1-fight", "Alley fights", "Your cat fights on its own. Tap to throw extra cat punches."),
            ("2-boss", "Regional bosses", "Every area has a big-name boss. Beat them up to claim the turf."),
-           ("4-turf", "Korea & Taiwan map", "Cross eight regions of Korea, then nap in a box all the way to Taiwan."),
-           ("5-crew", "Crew", "Five from Korea, five from Taiwan, three from Japan. Take up to three into battle.")],
+           ("4-turf", "Korea & Taiwan map", "Nap in a box, wake up in Taiwan. Now eight countries, all the way to Brazil and Indonesia."),
+           ("5-crew", "Crew", "Ten crewmates, each with a clear role. Take up to three into battle.")],
     "ja": [("1-fight", "路地裏バトル", "放っておいても勝手に戦う。タップすれば猫パンチをさらにお見舞い！"),
            ("2-boss", "各地のボス", "エリアごとに名の知れたボスが待っている。ぶっ倒せばそこは自分の縄張り！"),
-           ("4-turf", "韓国・台湾マップ", "韓国の8つのエリアを巡ったら、箱の中で寝たまま台湾へ。"),
-           ("5-crew", "仲間", "韓国の5匹、台湾の5匹、日本の3匹。3匹まで連れて一緒に戦えます。")],
+           ("4-turf", "韓国・台湾マップ", "箱の中で寝て起きたら台湾へ。いまはブラジル・インドネシアまで8か国です。"),
+           ("5-crew", "仲間", "それぞれ役割が違う仲間10匹。3匹まで連れて一緒に戦えます。")],
     "zh-tw": [("1-fight", "巷口開打", "放著也會自動開打，點一下還能多揮幾記貓拳。"),
               ("2-boss", "地區老大", "每個地區都有個響噹噹的老大，打趴牠才能拿下那一區的地盤。"),
-              ("4-turf", "韓國與台灣地圖", "走完韓國八個地區後，在箱子裡睡著，一路被送到台灣。"),
-              ("5-crew", "夥伴", "韓國五位、台灣五位、日本三位，最多帶三位一起並肩作戰。")],
+              ("4-turf", "韓國與台灣地圖", "在紙箱裡睡了一覺，醒來竟到了台灣。現在一路來到巴西和印尼，共八個國家。"),
+              ("5-crew", "夥伴", "十位夥伴各有各的角色，最多帶三位一起並肩作戰。")],
 }
 
 # (아이콘 img/nyang/ic-*.png, 주소(언어판 안 상대), 제목, 한 줄)
