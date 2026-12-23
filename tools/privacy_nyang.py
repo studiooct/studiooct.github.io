@@ -33,7 +33,7 @@ P = {
             "게임에 Google 애드몹 보상형 광고(이용자가 눌러야 나오는 광고)가 있습니다. 광고를 위해 Google이 광고 식별자 등을 처리합니다.",
             "광고 효과와 앱 오류를 알기 위해 Google의 파이어베이스 분석과 크래시리틱스를 씁니다(7절).",
             "유료 아이템 결제는 App Store와 Google Play가 처리하며, Studio Oct는 카드 정보를 받지 않습니다. 결제가 환불되면 그 결제로 받은 것을 게임 안에서 회수합니다(6절).",
-            "삭제는 10절의 이메일로 요청할 수 있습니다.",
+            "삭제는 게임의 설정 → 계정 삭제(1.5.6 업데이트부터)나 10절의 이메일로 요청할 수 있습니다.",
             "무엇을 어떤 근거로 처리하는지는 바로 아래 「처리하는 정보와 근거」에 모았습니다.",
         ],
         sections=[
@@ -86,7 +86,7 @@ P = {
             ]),
             ("4. 플레이 기록 — 게임 개선·광고 효과 분석·부정 이용 확인용", [
                 "어느 단계에서 막히거나 그만두는지 알고 게임을 고치기 위해, 게임 안에서 일어난 일을 3절과 같은 익명 ID에 묶어 Studio Oct가 쓰는 Google Firebase 서버(서울)에 보냅니다. 기기에 모았다가 몇 분마다 묶어서 보내며, 보내지 못한 것은 기기에 두었다가 다음에 보냅니다.",
-                "보내는 정보: 접속과 종료(세션 길이), 스테이지 진행과 전투력, 능력치 단계, 가진 재화의 양, 보스전 결과(이김·짐, 걸린 시간, 도전 횟수), 튜토리얼 단계와 건너뛰기, 연 화면(탭), 뽑기 횟수, 동료 영입, 결제와 광고 시청이 일어났다는 사실(상품 이름·광고 자리), 광고 수익 기록(광고 자리, 통화, 금액), 광고성 알림 수신 동의 창에서 고른 결과(동의·거부), 환불된 결제를 회수한 결과(회수한 결제 수, 회수한 다이아·참치캔 수, 남은 미상환분, 상품 이름), 앱을 어디서 설치했는지(스토어인지 아닌지), 앱 인증·기기 확인 결과(7절), 게임 값이 비정상으로 바뀐 흔적, 결제·저장·알림에서 난 오류, 계정 연결과 저장 불러오기의 결과, 누른 단추와 뜬 창, 우편·쿠폰·친구 기능을 쓴 기록(넣은 쿠폰 코드 포함), 앱 버전, 기기 종류(iOS·Android), 게임 언어, 설치 뒤 며칠째인지, 서버가 붙인 시각.",
+                "보내는 정보: 접속과 종료(세션 길이), 스테이지 진행과 전투력, 능력치 단계, 가진 재화의 양, 보스전 결과(이김·짐, 걸린 시간, 도전 횟수), 튜토리얼 단계와 건너뛰기, 연 화면(탭), 뽑기 횟수, 동료 영입, 결제와 광고 시청이 일어났다는 사실(상품 이름·광고 자리), 광고 수익 기록(광고 자리, 통화, 금액), 광고성 알림 수신 동의 창에서 고른 결과(동의·거부), 환불된 결제를 회수한 결과(회수한 결제 수, 회수한 다이아·참치캔 수, 남은 미상환분, 상품 이름), 앱을 어디서 설치했는지(스토어인지 아닌지), 앱 인증·기기 확인 결과(7절), 게임 값이 비정상으로 바뀐 흔적, 결제·저장·알림에서 난 오류, 앱이 쓰는 메모리와 화면이 끊긴 횟수, 지난번에 앱이 꺼진 까닭(1.5.6 업데이트부터), 계정 연결과 저장 불러오기의 결과, 누른 단추와 뜬 창, 우편·쿠폰·친구 기능을 쓴 기록(넣은 쿠폰 코드 포함), 앱 버전, 기기 종류(iOS·Android), 게임 언어, 설치 뒤 며칠째인지, 서버가 붙인 시각.",
                 "기기 식별 번호: 같은 기기를 한 번만 세고, 부정 이용과 이용 제한 회피 여부를 확인하기 위해, 기기가 이 게임에 주는 번호(아이폰 identifierForVendor, 안드로이드 ANDROID_ID)를 원래 값을 알 수 없게 뒤섞은 값(해시)으로 바꿔 함께 보냅니다(1.2.3 버전부터). 광고 식별자가 아니며, 광고나 추적에 쓰지 않습니다. 앱을 지웠다 다시 설치하면 바뀔 수 있습니다.",
                 "애플 검색 광고 유입 정보: 설치가 애플 검색 광고를 거쳐 이루어졌는지, 그렇다면 그 광고의 캠페인·광고 그룹·검색어 번호와 그 광고가 나간 앱스토어 나라(기기 위치가 아닙니다). 애플이 기기에 준 확인용 값(토큰)을 애플 서버에 보내 답을 받으며(AdServices), 우리 광고가 설치로 이어졌는지 재는 데만 씁니다. 다른 회사의 SDK나 광고 식별자를 쓰지 않고, 추적 허용 여부와 관계없으며, 이름이나 연락처는 들어 있지 않습니다.",
                 "안드로이드 설치 유입 정보: 어떤 광고나 링크를 거쳐 설치했는지 Google Play가 알려 주는 정보(Install Referrer)를 설치 뒤 한 번 받아 플레이 기록에 남깁니다. Google 광고를 눌러 설치했다면 그 클릭의 번호가 들어 있을 수 있습니다. 우리 광고와 링크가 설치로 이어졌는지 재는 데 쓰며, 이름이나 연락처는 들어 있지 않습니다.",
@@ -207,7 +207,7 @@ P = {
                 ]),
             ]),
             ("10. 열람·정정·삭제·처리 중단 요청", [
-                M + "으로 열람, 정정, 삭제, 처리 중단을 요청할 수 있습니다. 제목에 「냥아치 키우기 개인정보 요청」, 본문에 요청 내용을 적어 주세요. 게임의 설정 → 약관·정책 → 데이터 삭제 요청을 누르면 이 안내가 열립니다. 순위표와 플레이 기록에는 이름이나 계정이 붙어 있지 않아서, 본인 기록을 찾으려고 닉네임과 스테이지 같은 최소한의 정보를 여쭐 수 있습니다. 요청은 접수한 날부터 10일 안에 처리 결과를 알려 드립니다. 결제 장부는 회원 번호로 찾습니다. 환불 회수와 미상환분에 대한 문의, 순위표 제외 같은 이용 제한에 대한 소명과 이의 신청도 같은 메일로 받습니다.",
+                M + "으로 열람, 정정, 삭제, 처리 중단을 요청할 수 있습니다. 제목에 「냥아치 키우기 개인정보 요청」, 본문에 요청 내용을 적어 주세요. 1.5.6 업데이트부터는 게임의 설정 → 계정 삭제에서 바로 삭제를 신청할 수 있습니다. 신청하면 게임이 멈추고, 7일 안에는 그 화면에서 취소할 수 있으며, 7일이 지나면 계정의 기록을 지웁니다. 이때 회원 번호와 신청·취소한 시각을 서버에 저장합니다. 결제 기록과 이용 제한 기록은 9절의 기간 동안 남깁니다. 순위표와 플레이 기록에는 이름이나 계정이 붙어 있지 않아서, 본인 기록을 찾으려고 닉네임과 스테이지 같은 최소한의 정보를 여쭐 수 있습니다. 요청은 접수한 날부터 10일 안에 처리 결과를 알려 드립니다. 결제 장부는 회원 번호로 찾습니다. 환불 회수와 미상환분에 대한 문의, 순위표 제외 같은 이용 제한에 대한 소명과 이의 신청도 같은 메일로 받습니다.",
                 "법정대리인이나 위임을 받은 사람이 대신 요청할 수도 있습니다. 위임을 받은 사람은 위임장을 함께 보내 주세요. 만 14세 미만 아동의 요청은 법정대리인이 합니다. 광고성 알림처럼 동의를 받아 처리하는 것은 게임 설정에서 언제든 동의를 거둘 수 있습니다. 법이 보관하게 한 기록처럼 요청을 들어 드릴 수 없는 때에는 그 까닭과 이의를 제기하는 방법을 알려 드립니다.",
                 "문의 메일: 보내신 이메일 주소와 본문, 첨부 파일은 Gmail에 보관하고 답변에 사용합니다. 처리가 끝난 날부터 3년이 지나면 삭제합니다.",
                 "개인정보 침해에 대한 상담과 신고는 개인정보침해신고센터(국번 없이 118), 개인정보분쟁조정위원회(1833-6972)에도 할 수 있습니다.",
@@ -242,7 +242,7 @@ P = {
             "The game shows Google AdMob rewarded ads, which play only when you tap to watch. Google processes information such as your advertising ID to serve these ads.",
             "We use Google's Firebase Analytics and Crashlytics to measure how well our ads work and to find app errors (section 7).",
             "In-app purchases are processed by the App Store and Google Play. Studio Oct does not receive your card details. If a payment is refunded, what you received from that payment is reclaimed in the game (section 6).",
-            "You can request deletion by email as described in section 10.",
+            "You can request deletion in the game under Settings → Delete Account (from update 1.5.6), or by email as described in section 10.",
             "The information we process and the legal basis for it are listed right below, under \"Information We Process and Legal Basis\".",
         ],
         sections=[
@@ -295,7 +295,7 @@ P = {
             ]),
             ("4. Gameplay Events — Used to Improve the Game, Measure Our Ads and Check for Improper Use", [
                 "To understand where players get stuck or stop playing and improve the game, the game sends gameplay events to a Google Firebase server used by Studio Oct in Seoul, South Korea. These events are linked to the same anonymous ID described in section 3. Events are collected on your device and sent in batches every few minutes. Events that cannot be sent remain on your device and are sent later.",
-                "Information sent: session start and end (session length), stage progress, combat power and stat levels, amounts of in-game currency, boss battle results (win or loss, time taken, number of attempts), tutorial steps and skips, screens (tabs) opened, number of draws, crew recruitment, the fact that a purchase or ad view occurred (item name or ad placement), ad revenue records (ad placement, currency and amount), your choice in the promotional notification consent window (agree or decline), the results of reclaiming refunded payments (number of payments reclaimed, number of gems and tuna cans reclaimed, remaining outstanding balance, and item name), where the app was installed from (a store or not), App Check and device check results (section 7), signs that game values were changed abnormally, errors in payments, saving and notifications, the results of account linking and loading saves, buttons tapped and windows shown, use of the Mailbox, coupon and friend features (including the coupon code you entered), app version, device type (iOS or Android), game language, number of days since installation, and server-generated timestamps.",
+                "Information sent: session start and end (session length), stage progress, combat power and stat levels, amounts of in-game currency, boss battle results (win or loss, time taken, number of attempts), tutorial steps and skips, screens (tabs) opened, number of draws, crew recruitment, the fact that a purchase or ad view occurred (item name or ad placement), ad revenue records (ad placement, currency and amount), your choice in the promotional notification consent window (agree or decline), the results of reclaiming refunded payments (number of payments reclaimed, number of gems and tuna cans reclaimed, remaining outstanding balance, and item name), where the app was installed from (a store or not), App Check and device check results (section 7), signs that game values were changed abnormally, errors in payments, saving and notifications, the memory the app uses, how often the screen stutters and why the app last closed (from update 1.5.6), the results of account linking and loading saves, buttons tapped and windows shown, use of the Mailbox, coupon and friend features (including the coupon code you entered), app version, device type (iOS or Android), game language, number of days since installation, and server-generated timestamps.",
                 "Device identifier: To avoid counting the same device more than once, and to check for improper use and for attempts to avoid a restriction on use, starting with version 1.2.3, the game also sends a hash of the device identifier provided to the game (identifierForVendor on iPhone, ANDROID_ID on Android). The original identifier cannot be recovered from the hash. This is not an advertising ID and is not used for advertising or tracking. The hash may change if you uninstall and reinstall the app.",
                 "Apple Search Ads attribution: whether the install came through an Apple Search Ads ad and, if so, that ad's campaign, ad group and keyword IDs and the App Store country or region where the ad ran (not your device's location). To receive this, the game sends a token that Apple gave the device to Apple's server and gets the answer (AdServices). It is used only to measure whether our ads led to installs. No third-party SDK or advertising ID is used, it does not depend on tracking permission, and it contains no name or contact details.",
                 "Android install referrer: On Android, Google Play tells the game which ad or link led to the install (Install Referrer). The game receives this once after installation and keeps it in the gameplay events. If you installed after tapping a Google ad, it may contain the ID of that click. It is used to measure whether our ads and links led to installs, and it contains no name or contact details.",
@@ -416,7 +416,7 @@ P = {
                 ]),
             ]),
             ("10. Requests for Access, Correction, Deletion, or Suspension of Processing", [
-                "You can request access, correction, deletion or suspension of processing at " + M + ". Please put \"Kitty Kingpin privacy request\" in the subject and describe your request in the body. In the game, Settings → Terms & policies → Request Data Deletion opens these instructions. Leaderboard records and gameplay events carry no name or account, so we may ask for minimal details such as your nickname and stage in order to find your records. We will tell you the outcome within 10 days of receiving your request. Payment ledgers are looked up by Member ID. Inquiries about benefits reclaimed after refunds and outstanding balances, and explanations and objections regarding restrictions on use such as leaderboard exclusion, are also accepted at the same email address.",
+                "You can request access, correction, deletion or suspension of processing at " + M + ". Please put \"Kitty Kingpin privacy request\" in the subject and describe your request in the body. From update 1.5.6 you can also request deletion directly in the game under Settings → Delete Account. The game stops when you make the request, you can cancel on that screen within 7 days, and after 7 days we delete the records of your account. For this we store your Member ID and the times of the request and any cancellation on our server. Payment records and records of restrictions on use are kept for the periods in Section 9. Leaderboard records and gameplay events carry no name or account, so we may ask for minimal details such as your nickname and stage in order to find your records. We will tell you the outcome within 10 days of receiving your request. Payment ledgers are looked up by Member ID. Inquiries about benefits reclaimed after refunds and outstanding balances, and explanations and objections regarding restrictions on use such as leaderboard exclusion, are also accepted at the same email address.",
                 "A legal representative, or a person you have authorized, may also make a request for you. An authorized person should send a letter of authorization with the request. Requests for a child under 14 are made by the child's legal representative. Where we process information based on your consent, such as for promotional notifications, you can withdraw your consent at any time in the game's Settings. If we cannot fulfill a request, for example because the law requires us to keep the record, we will tell you the reason and how to object.",
                 "Support email: Emails, messages, and attachments you send to us are stored in Gmail and used to respond to your inquiries. They are deleted three years after the matter is resolved.",
                 "In Korea, you may also contact the Personal Information Infringement Report Center (118) or the Personal Information Dispute Mediation Committee (1833-6972) for consultation or to file a complaint.",
@@ -451,7 +451,7 @@ P = {
             "ゲームにはGoogle AdMobのリワード広告（利用者がタップしたときだけ流れる広告）があります。広告のために、Googleが広告IDなどの情報を処理します。",
             "広告の効果とアプリのエラーを把握するため、Googleが提供するFirebase向けGoogleアナリティクスとCrashlyticsを使用します（第7節）。",
             "アプリ内課金はApp StoreとGoogle Playが処理し、Studio Octはカード情報を受け取りません。決済が返金された場合は、その決済で受け取ったものをゲーム内で回収します（第6節）。",
-            "削除は第10節のメールアドレスで依頼できます。",
+            "削除は、ゲームの設定 → アカウント削除（アップデート1.5.6から）または第10節のメールアドレスで依頼できます。",
             "処理する情報とその法的根拠は、すぐ下の「処理する情報と法的根拠」にまとめています。",
         ],
         sections=[
@@ -504,7 +504,7 @@ P = {
             ]),
             ("4. プレイ記録 — ゲームの改善、広告効果の分析、不正利用の確認を目的とした利用", [
                 "プレイヤーがどこでつまずいたり、どの時点でプレイを中断したりするかを把握し、ゲームを改善するため、ゲーム内で発生したイベントを、第3節と同じ匿名IDに関連付けて、Studio Octが利用するGoogle Firebaseサーバー（ソウル）に送信します。データは端末に一時保存され、数分ごとにまとめて送信されます。送信できなかったデータは端末に保持され、次回の送信時に送信されます。",
-                "送信する情報：アプリの起動・終了（セッション時間）、ステージの進行状況と戦闘力、ステータスの段階、保有するゲーム内通貨の量、ボス戦の結果（勝敗、所要時間、挑戦回数）、チュートリアルの進行段階とスキップの有無、閲覧した画面（タブ）、ガチャの回数、仲間の加入状況、課金または広告視聴が発生した事実（アイテム名・広告の表示位置）、広告収益の記録（広告の表示位置、通貨、金額）、広告・宣伝の通知の受信同意画面で選んだ結果（同意・拒否）、返金された決済を回収した結果（回収した決済の数、回収したダイヤ・ツナ缶の数、残っている未返済分、アイテム名）、アプリのインストール元（ストアかどうか）、App Check・端末の確認の結果（第7節）、ゲームの値が異常に変更された形跡、決済・保存・通知で発生したエラー、アカウントの連携とセーブデータの読み込みの結果、タップしたボタンと表示されたウィンドウ、メールボックス・クーポン・フレンド機能の利用記録（入力したクーポンコードを含む）、アプリのバージョン、端末の種類（iOS・Android）、ゲームの言語、インストール後の経過日数、サーバーによって付与された時刻。",
+                "送信する情報：アプリの起動・終了（セッション時間）、ステージの進行状況と戦闘力、ステータスの段階、保有するゲーム内通貨の量、ボス戦の結果（勝敗、所要時間、挑戦回数）、チュートリアルの進行段階とスキップの有無、閲覧した画面（タブ）、ガチャの回数、仲間の加入状況、課金または広告視聴が発生した事実（アイテム名・広告の表示位置）、広告収益の記録（広告の表示位置、通貨、金額）、広告・宣伝の通知の受信同意画面で選んだ結果（同意・拒否）、返金された決済を回収した結果（回収した決済の数、回収したダイヤ・ツナ缶の数、残っている未返済分、アイテム名）、アプリのインストール元（ストアかどうか）、App Check・端末の確認の結果（第7節）、ゲームの値が異常に変更された形跡、決済・保存・通知で発生したエラー、アプリが使うメモリ、画面が止まった回数、前回アプリが終了した理由（アップデート1.5.6から）、アカウントの連携とセーブデータの読み込みの結果、タップしたボタンと表示されたウィンドウ、メールボックス・クーポン・フレンド機能の利用記録（入力したクーポンコードを含む）、アプリのバージョン、端末の種類（iOS・Android）、ゲームの言語、インストール後の経過日数、サーバーによって付与された時刻。",
                 "端末識別子：同じ端末を重複して数えないよう、また不正利用や利用制限の回避がないかを確認するため、端末から本ゲームに提供される識別子（iPhoneではidentifierForVendor、AndroidではANDROID_ID）を、元の値を復元できないハッシュ値に変換し、ほかの情報とともに送信します（バージョン1.2.3から）。これは広告IDではなく、広告やトラッキングには使用しません。アプリを削除して再インストールすると、値が変わることがあります。",
                 "Apple Search Adsの流入情報：インストールがApple Search Adsの広告を経由したかどうか、経由した場合はその広告のキャンペーン・広告グループ・キーワードIDと、その広告が配信されたApp Storeの国・地域（端末の位置情報ではありません）。Appleが端末に発行した確認用の値（トークン）をAppleのサーバーに送信して回答を受け取り（AdServices）、当社の広告がインストールにつながったかを測ることにのみ使います。他社のSDKや広告IDは使わず、トラッキング許可の有無とは関係なく、名前や連絡先は含まれません。",
                 "Androidのインストール流入情報：どの広告やリンクを経由してインストールしたかをGoogle Playが知らせる情報（Install Referrer）を、インストール後に一度だけ受け取り、プレイ記録に残します。Googleの広告をタップしてインストールした場合は、そのクリックの番号が含まれることがあります。当社の広告やリンクがインストールにつながったかを測るために使い、名前や連絡先は含まれません。",
@@ -625,7 +625,7 @@ P = {
                 ]),
             ]),
             ("10. 開示・訂正・削除・処理停止の請求", [
-                M + " 宛てに、開示、訂正、削除、処理停止を請求できます。件名に「にゃんピラ育成 個人情報の請求」、本文に請求内容をご記入ください。ゲームの設定 → 規約・ポリシー → データ削除依頼を押すと、この案内が開きます。ランキング記録とプレイ記録には名前やアカウントが紐づいていないため、ご本人の記録を特定するために、ニックネームやステージなど最小限の情報をお尋ねする場合があります。請求を受け付けた日から10日以内に処理結果をお知らせします。決済台帳は会員番号で検索します。返金の回収と未返済分に関するお問い合わせ、ランキングからの除外などの利用制限に対する弁明や異議申立ても、同じメールアドレスで受け付けます。",
+                M + " 宛てに、開示、訂正、削除、処理停止を請求できます。件名に「にゃんピラ育成 個人情報の請求」、本文に請求内容をご記入ください。アップデート1.5.6からは、ゲームの設定 → アカウント削除で直接削除を申請できます。申請するとゲームが止まり、7日以内ならその画面で取り消せます。7日が過ぎるとアカウントの記録を削除します。このとき、会員番号と申請・取消しの時刻をサーバーに保存します。決済の記録と利用制限の記録は、第9節の期間保管します。ランキング記録とプレイ記録には名前やアカウントが紐づいていないため、ご本人の記録を特定するために、ニックネームやステージなど最小限の情報をお尋ねする場合があります。請求を受け付けた日から10日以内に処理結果をお知らせします。決済台帳は会員番号で検索します。返金の回収と未返済分に関するお問い合わせ、ランキングからの除外などの利用制限に対する弁明や異議申立ても、同じメールアドレスで受け付けます。",
                 "法定代理人や委任を受けた方が代わりに請求することもできます。委任を受けた方は、委任状を添えてお送りください。満14歳未満の児童に関する請求は、法定代理人が行います。広告・宣伝の通知のように同意を得て処理するものは、ゲームの設定でいつでも同意を撤回できます。法律で保管が義務付けられている記録のように請求に応じられない場合は、その理由と異議を申し立てる方法をお知らせします。",
                 "お問い合わせメール：お送りいただいたメールアドレス、本文、添付ファイルはGmailに保管し、回答に使用します。対応完了日から3年後に削除します。",
                 "韓国では、個人情報侵害申告センター（局番なし118）、個人情報紛争調停委員会（1833-6972）にも相談・申告できます。",
@@ -660,7 +660,7 @@ P = {
             "遊戲內有 Google AdMob 獎勵型廣告，僅在您點選後才會播放。為提供廣告服務，Google 會處理廣告 ID 等資料。",
             "為了解廣告成效及應用程式錯誤，我們使用 Google 的 Firebase 分析及 Crashlytics（第 7 節）。",
             "應用程式內購買交易由 App Store 及 Google Play 處理，Studio Oct 不會取得您的付款卡片資料。付款遭退款時，將在遊戲內收回透過該筆付款取得的內容（第 6 節）。",
-            "您可以透過第 10 節所列的電子郵件地址提出刪除要求。",
+            "您可以在遊戲的設定 → 刪除帳號（自 1.5.6 版更新起），或透過第 10 節所列的電子郵件地址提出刪除要求。",
             "處理的資訊及其法律依據，彙整於緊接在下方的「處理的資訊及法律依據」。",
         ],
         sections=[
@@ -713,7 +713,7 @@ P = {
             ]),
             ("4. 遊玩記錄 — 用於改善遊戲品質、分析廣告成效及確認有無不當使用", [
                 "為了解玩家在哪些地方遇到困難或停止遊玩，並據此改善遊戲，遊戲會將遊玩過程中產生的事件與第 3 節所述的相同匿名 ID 綁定，並傳送至 Studio Oct 使用的 Google Firebase 伺服器（首爾）。事件資料會先暫存在裝置中，每隔幾分鐘批次傳送一次；未能成功傳送的資料會繼續保留在裝置中，並於下次傳送。",
-                "傳送的資料包括：進入與結束遊戲（單次遊玩時間）、關卡進度與戰鬥力、能力值的等級、持有的遊戲貨幣數量、首領戰結果（勝負、所花時間、挑戰次數）、新手教學的進行步驟及略過情形、開啟的畫面（分頁）、抽取次數、招募夥伴的記錄、購買或觀看廣告的相關事件（項目名稱、廣告位置）、廣告收益記錄（廣告位置、幣別、金額）、在廣告通知接收同意視窗中所選的結果（同意、拒絕）、收回已退款付款的結果（收回的付款筆數、收回的鑽石及鮪魚罐頭數量、剩餘的未償還差額、項目名稱）、應用程式的安裝來源（是否為應用程式商店）、應用程式驗證及裝置確認結果（第 7 節）、遊戲數值遭異常變更的跡象、付款／儲存／通知的錯誤、帳戶連結及讀取存檔的結果、點選的按鈕及顯示的視窗、信箱／序號／好友功能的使用記錄（包括輸入的序號）、應用程式版本、裝置類型（iOS、Android）、遊戲語言、安裝後經過的天數，以及由伺服器附加的時間戳記。",
+                "傳送的資料包括：進入與結束遊戲（單次遊玩時間）、關卡進度與戰鬥力、能力值的等級、持有的遊戲貨幣數量、首領戰結果（勝負、所花時間、挑戰次數）、新手教學的進行步驟及略過情形、開啟的畫面（分頁）、抽取次數、招募夥伴的記錄、購買或觀看廣告的相關事件（項目名稱、廣告位置）、廣告收益記錄（廣告位置、幣別、金額）、在廣告通知接收同意視窗中所選的結果（同意、拒絕）、收回已退款付款的結果（收回的付款筆數、收回的鑽石及鮪魚罐頭數量、剩餘的未償還差額、項目名稱）、應用程式的安裝來源（是否為應用程式商店）、應用程式驗證及裝置確認結果（第 7 節）、遊戲數值遭異常變更的跡象、付款／儲存／通知的錯誤、應用程式使用的記憶體、畫面停頓次數及上次關閉的原因（自 1.5.6 版更新起）、帳戶連結及讀取存檔的結果、點選的按鈕及顯示的視窗、信箱／序號／好友功能的使用記錄（包括輸入的序號）、應用程式版本、裝置類型（iOS、Android）、遊戲語言、安裝後經過的天數，以及由伺服器附加的時間戳記。",
                 "裝置識別碼：為避免重複計算同一台裝置，並確認有無不當使用及規避使用限制之情形，遊戲會將裝置提供給本遊戲的識別碼（iPhone 為 identifierForVendor，Android 為 ANDROID_ID）轉換成無法還原原始值的雜湊值，並與其他資料一併傳送（自 1.2.3 版起）。此識別碼並非廣告 ID，也不會用於廣告或追蹤。刪除並重新安裝應用程式後，雜湊值可能會改變。",
                 "Apple 搜尋廣告來源資訊：安裝是否透過 Apple 搜尋廣告而來；若是，則包括該廣告的廣告活動、廣告群組、搜尋關鍵字編號，以及該廣告投放的 App Store 國家／地區（並非裝置位置）。遊戲會將 Apple 發給裝置的確認用權杖傳送至 Apple 伺服器並接收回覆（AdServices），僅用於衡量我們的廣告是否帶來安裝。不使用第三方 SDK 或廣告 ID，與是否允許追蹤無關，也不包含姓名或聯絡方式。",
                 "Android 安裝來源資訊：Google Play 會告知遊戲是透過哪個廣告或連結安裝（Install Referrer）。遊戲於安裝後接收一次，並記入遊玩記錄。若您點選 Google 廣告後安裝，其中可能包含該次點選的編號。此資訊用於衡量我們的廣告及連結是否帶來安裝，不包含姓名或聯絡方式。",
@@ -834,7 +834,7 @@ P = {
                 ]),
             ]),
             ("10. 請求閱覽、更正、刪除及停止處理個人資料", [
-                "您可以來信 " + M + " 請求閱覽、更正、刪除或停止處理。請在主旨填寫「喵混混養成記 個人資料請求」，並在內文說明請求內容。在遊戲中依序點選設定 → 條款與政策 → 申請刪除資料，即可開啟本說明。排行榜記錄及遊玩記錄未附有姓名或帳戶，因此為了找到您的記錄，我們可能會詢問暱稱、關卡等最低限度的資訊。我們會在收到請求後 10 天內告知處理結果。付款帳本以會員編號查詢。有關退款收回及未償還差額的詢問，以及對排除於排行榜之外等使用限制的陳述說明及異議申請，也請寄至同一電子郵件地址。",
+                "您可以來信 " + M + " 請求閱覽、更正、刪除或停止處理。請在主旨填寫「喵混混養成記 個人資料請求」，並在內文說明請求內容。自 1.5.6 版更新起，您也可以在遊戲的設定 → 刪除帳號直接申請刪除。申請後遊戲會停止，7 天內可在該畫面取消，超過 7 天後我們會刪除帳號的記錄。此時會將會員編號及申請、取消的時間儲存於伺服器。付款記錄及使用限制記錄會依第 9 節的期間保存。排行榜記錄及遊玩記錄未附有姓名或帳戶，因此為了找到您的記錄，我們可能會詢問暱稱、關卡等最低限度的資訊。我們會在收到請求後 10 天內告知處理結果。付款帳本以會員編號查詢。有關退款收回及未償還差額的詢問，以及對排除於排行榜之外等使用限制的陳述說明及異議申請，也請寄至同一電子郵件地址。",
                 "法定代理人或受您委託的人也可以代為提出請求。受託人請一併附上委託書。未滿 14 歲兒童的請求由法定代理人提出。如廣告通知等經同意而處理的項目，您可以隨時在遊戲設定中撤回同意。若有法律規定須保存的記錄等無法依請求處理的情形，我們會告知理由及提出異議的方法。",
                 "客服電子郵件：您寄送的電子郵件地址、信件內容及附件會儲存在 Gmail 中，並用於回覆您的來信。上述資料將於處理完成之日起滿 3 年後刪除。",
                 "在韓國，您也可以向個人資料侵害申訴中心（118）及個人資料糾紛調解委員會（1833-6972）洽詢或提出申訴。",
