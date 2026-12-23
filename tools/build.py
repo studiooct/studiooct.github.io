@@ -718,17 +718,28 @@ def build_nyang_privacy(lang):
     d = 2 if v[0] else 1
     page = "nyangachi/privacy.html"
     out = page_head(lang, page, d, c["title"] + " — Studio Oct", c["summary"][0], "img/nyang/feature.webp", "#FFFDF8")
-    body = "".join("\n    <h2>%s</h2>%s" % (e(h), "".join("\n    <p>%s</p>" % p for p in ps)) for h, ps in c["sections"])
+
+    def block(x):  # 글 한 단락(str), ("h3", 소제목), ("ul", [항목])
+        if isinstance(x, str):
+            return "\n    <p>%s</p>" % x
+        if x[0] == "h3":
+            return "\n    <h3>%s</h3>" % e(x[1])
+        return "\n    <ul>%s\n    </ul>" % "".join("\n      <li>%s</li>" % li for li in x[1])
+    body = "".join("\n    <h2%s>%s</h2>%s" % (' id="%s"' % s[2] if len(s) > 2 else "", e(s[0]), "".join(map(block, s[1]))) for s in c["sections"])
     tr = '\n    <p class="so-doc-note">%s</p>' % (c["translated"] % rel(d, page)) if c["translated"] else ""
+    # 개정 안내 줄은 게임 저장소 tools/legal/change_pages.py 가 넣고 지운다(--clear). 다시 만들 때 그대로 둔다.
+    path = os.path.join(ROOT, v[0] + page)
+    keep = re.search(r"<!-- change-notice -->.*?<!-- /change-notice -->", open(path, encoding="utf-8").read(), flags=re.S) if os.path.exists(path) else None
+    notice = keep.group(0) if keep else ""
     out += head_html(lang, page, d) + f'''
 <main id="main"><div class="so-wrap so-doc">
     <p class="so-doc-back"><a href="{rel(d, v[0] + "nyangachi/")}">← {e(t["nyang"])}</a></p>
     <h1>{e(c["title"])}</h1>
-    <p class="so-doc-date">{e(c["date"])}</p>{tr}{"".join('<p class="so-doc-note so-doc-change">%s</p>' % e(x) for x in c.get("change", []))}
+    <p class="so-doc-date">{e(c["date"])}</p>{notice}{tr}{"".join('<p class="so-doc-note so-doc-change">%s</p>' % e(x) for x in c.get("change", []))}
     <p>{c["intro"]}</p>
     <p class="so-doc-note">{c["other"] % rel(d, v[0] + "privacy.html")}</p>
     <h2>{e(c["sum_h"])}</h2>
-    <ul>{"".join("<li>%s</li>" % e(x) for x in c["summary"])}</ul>{body}
+    <ul>{"".join("<li>%s</li>" % e(x, False) for x in c["summary"])}</ul>{body}
 </div></main>
 
 ''' + foot_html(lang, d) + "\n</body>\n</html>\n"
