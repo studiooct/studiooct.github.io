@@ -10,6 +10,7 @@
   작성지침 대조(게임 저장소 docs/legal/PRIVACY_GUIDELINE_GAP_2026-12-22.md A1~A8): 처리하는 정보와 근거(번호 없음), 4·5·7절에서 보내는 정보,
   6-3절 자동으로 하는 조치, 7절 쿠폰 페이지의 브라우저 저장, 8절 국외 이전 근거, 9절 보유 기간과 안전 조치, 10절 권리,
   서버 자료 조사(12-22)에서 나온 것: 순위 자료 속 능력치 단계와 기기 해시, 안내 우편을 연 때, 결제에 싣는 회원 번호 해시, 접속 확인 시각, 운영자 컴퓨터의 사본.
+2026-12-25 시행판: 게임 1.5.6에서 생긴 두 가지(10절 게임 안 계정 삭제, 4절 앱 메모리 · 화면 끊김 · 지난번에 꺼진 까닭).
 2026-12-09 시행판까지는 페이지를 손으로 고쳤다. 12-22에 그 페이지에서 이 글을 다시 뽑아 맞췄다(빌드 결과 = 그 페이지).
 2026-11-13 판: 애드몹(배너·보상형), 인앱 결제, iCloud 저장(아이폰), 플레이 기록(Firestore logs/{uid}/ev, docs/ANALYTICS.md)을 더했다. 기능이 바뀌면 이 글부터 고친다.
 """
@@ -20,8 +21,9 @@ M = '<a href="mailto:%s">%s</a>' % (MAIL, MAIL)
 P = {
     "ko": dict(
         title="「냥아치 키우기」 개인정보처리방침",
-        date="시행일: 2026년 12월 24일 (공고일: 2026년 12월 17일)",
+        date="시행일: 2026년 12월 25일",
         change=[
+            "바뀐 내용(2026년 12월 25일 시행): 게임 1.5.6 업데이트에 맞춰, 게임 안에서 계정 삭제를 신청하는 방법을 10절에 더했고, 4절의 플레이 기록에 앱이 쓰는 메모리와 화면이 끊긴 횟수, 지난번에 앱이 꺼진 까닭을 더했습니다.",
             "바뀐 내용(2026년 12월 17일 공고, 12월 24일 시행): 4절의 기기 식별 번호를 쓰는 목적에 부정 이용과 이용 제한 회피 여부 확인을 더했습니다. 6-3절에 이용약관 제10조 위반을 확인할 때 보는 정보, Google Play 게임즈 플레이어 ID를 뒤섞은 값의 보관, 이용 제한 기록의 보관 기간을 더했습니다. 이 공고와 별도로, 2절의 Google Play 게임즈 플레이어 ID 설명을 실제 처리에 맞게 고치고, 7절과 8절에 웹 쿠폰 페이지의 사람 확인(Google reCAPTCHA Enterprise)을 더했습니다. 6-3절의 제10조 위반을 확인할 때 보는 정보에는 재화 기록, 앱을 설치한 곳, 앱 인증·기기 확인 결과를 더했습니다. 플레이어 ID 설명에는 게임 센터와 계정 연결을 더했습니다. 이와 함께 서버에 보관하는 게임 진행 기록, 재화 기록, 플레이어 ID에 대한 설명을 실제 처리에 맞게 고치고 더했습니다(2절·3절·6절·8절·9절). 또 처리 근거, 국외 이전 근거, 안전 조치, 보유 기간, 자동으로 하는 조치, 권리 행사, 쿠폰 페이지의 브라우저 저장에 대한 설명을 더하고, 순위표·결제·플레이 기록·광고·분석으로 보내는 정보의 설명을 실제 처리에 맞게 고쳤습니다.",
         ],
         intro="「냥아치 키우기」는 스튜디오옥트(Studio Oct)가 만들고 운영하는 게임입니다. 이 방침은 게임이 어떤 정보를 어디에 저장하고 누구에게 보내는지, 이용자가 그것을 어떻게 지울 수 있는지 설명합니다. 문의는 " + M + "으로 보내 주세요.",
@@ -222,6 +224,7 @@ P = {
                 "2026년 11월 13일 시행 방침에는 3절의 쿠폰 사용 기록, 친구 기능 정보, 순위 프로필 항목과 4절의 애플 검색 광고 유입 정보가 없었고, 5절에 화면 아래 배너 광고가 있었습니다.",
                 "2026년 11월 25일 시행 방침에는 6절의 서버 결제 장부·환불 회수·이용 제한 정보, 3절의 무한 캣타워 순위표·광고성 알림 수신 동의·순위표 제외·개인 우편, 2절의 게임 센터, 4절의 광고 수익 기록, 7절의 파이어베이스 분석·크래시리틱스·앱 인증, 9절의 보유 기간과 파기가 없었고, 4절의 플레이 기록은 자동으로 지우는 기간이 없다고 적혀 있었습니다.",
                 "2026년 12월 9일 시행 방침에는 6-3절의 이용약관 제10조 위반 확인에 보는 정보·Google Play 게임즈 플레이어 ID를 뒤섞은 값·이용 제한 기록의 보관 기간이 없었고, 4절의 기기 식별 번호는 같은 기기를 한 번만 세기 위해 보낸다고 적혀 있었습니다. 7절과 8절에는 웹 쿠폰 페이지의 사람 확인이 없었고, 2절에는 Google Play 게임즈 플레이어 ID를 자체 서버로 보내지 않는다고 적혀 있었습니다. 2절과 3절에는 게임 진행 기록과 재화 기록의 서버 저장, 게임 센터 플레이어 ID를 뒤섞은 값의 보관이 없었습니다. iCloud에 저장한 데이터를 자체 서버로 보내지 않는다(2절), 익명 ID는 Google 계정, Apple 계정, Play 게임즈와 관계없다(3절), 서버는 미상환분을 따로 저장하지 않는다(6-2절)고 적혀 있었습니다. 처리 근거, 국외 이전 근거, 안전 조치, 자동으로 하는 조치, 쿠폰 페이지의 브라우저 저장에 대한 설명은 없었습니다.",
+                "2026년 12월 24일 시행 방침에는 10절의 게임 안 계정 삭제와 4절의 앱이 쓰는 메모리·화면이 끊긴 횟수·지난번에 앱이 꺼진 까닭이 없었습니다.",
             ]),
         ],
         notice="「냥아치 키우기」의 개인정보처리방침은 <a href=\"%s\">여기</a>에서 볼 수 있습니다.",
@@ -229,8 +232,9 @@ P = {
     ),
     "en": dict(
         title="Kitty Kingpin: Idle Alley Cat (냥아치 키우기) Privacy Policy",
-        date="Effective date: December 24, 2026 (announced December 17, 2026)",
+        date="Effective date: December 25, 2026",
         change=[
+            "What changed (effective December 25, 2026): To match game update 1.5.6, section 10 now explains how to request account deletion inside the game, and section 4 adds the memory the app uses, how often the screen stutters and why the app last closed.",
             "What changed (announced December 17, 2026; effective December 24, 2026): In section 4, we added checking for improper use and for attempts to avoid a restriction on use to the purposes of the device identifier. In section 6-3, we added the information we review when checking for a violation of Article 10 of the Terms of Service, keeping a scrambled Google Play Games player ID, and how long restriction records are kept. Separately from that announcement, we corrected the description of the Google Play Games player ID in section 2 to match how it is handled, and added the human check on the web coupon page (Google reCAPTCHA Enterprise) to sections 7 and 8. In section 6-3, we added currency records, where the app was installed from, and App Check and device check results to the information we review when checking for a violation of Article 10. We also added Game Center and account linking to the description of the player ID. Along with this, we corrected and added to the descriptions of the game progress, currency records and player IDs kept on the server to match how they are handled (sections 2, 3, 6, 8 and 9). We also added descriptions of the legal basis for processing and for international transfers, safety measures, retention periods, automated measures, how to exercise your rights and browser storage on the coupon page, and corrected the descriptions of the information sent for the leaderboards and payments, as gameplay events, and for ads and analytics to match how it is handled.",
         ],
         intro="Kitty Kingpin: Idle Alley Cat (Korean title: 냥아치 키우기) is a game made and operated by Studio Oct. This policy explains what information the game stores, where it is stored and who it is sent to, and how you can delete it. Contact us at " + M + ".",
@@ -431,6 +435,7 @@ P = {
                 "The policy effective November 13, 2026 did not include the coupon usage records, friend feature information or leaderboard profile items in section 3, or the Apple Search Ads attribution information in section 4. Section 5 described a bottom-of-screen banner ad.",
                 "The policy effective November 25, 2026 did not include the server payment ledger, reclaiming benefits from refunded payments or restriction information in section 6; the Infinite Cat Tower leaderboard, consent to promotional notifications, leaderboard exclusion or personal in-game mail in section 3; Game Center in section 2; ad revenue records in section 4; Firebase Analytics, Crashlytics or App Check in section 7; or the retention periods and destruction in section 9. It also stated that the gameplay events in section 4 had no automatic deletion period.",
                 "The policy effective December 9, 2026 did not include, in section 6-3, the information reviewed when checking for a violation of Article 10 of the Terms of Service, the scrambled Google Play Games player ID, or the retention periods for restriction records. It also stated that the device identifier in section 4 was sent to avoid counting the same device more than once. Sections 7 and 8 did not include the human check on the web coupon page, and section 2 stated that Studio Oct did not send the Google Play Games player ID to its own servers. Sections 2 and 3 also did not include saving game progress and currency records on the server or keeping a hash of the Game Center player ID. The policy stated that Studio Oct did not send the data saved in iCloud to its own servers (section 2), that the anonymous ID was not linked to your Google account, Apple Account or Google Play Games account (section 3), and that Studio Oct's server did not store the outstanding balance separately (section 6-2). It had no description of the legal basis for processing and for international transfers, safety measures, automated measures or browser storage on the coupon page.",
+                "The policy effective December 24, 2026 did not include account deletion inside the game in section 10, or the memory the app uses, how often the screen stutters and why the app last closed in section 4.",
             ]),
         ],
         notice="The privacy policy for Kitty Kingpin: Idle Alley Cat (냥아치 키우기) is <a href=\"%s\">here</a>.",
@@ -438,8 +443,9 @@ P = {
     ),
     "ja": dict(
         title="「にゃんピラ育成」（냥아치 키우기）プライバシーポリシー",
-        date="施行日：2026年12月24日（公表日：2026年12月17日）",
+        date="施行日：2026年12月25日",
         change=[
+            "変更内容（2026年12月25日施行）：ゲームのアップデート1.5.6に合わせて、ゲーム内でアカウント削除を申請する方法を第10節に追加し、第4節のプレイ記録に、アプリが使うメモリ、画面が止まった回数、前回アプリが終了した理由を追加しました。",
             "変更内容（2026年12月17日公表、12月24日施行）：第4節の端末識別子を使う目的に、不正利用や利用制限の回避がないかの確認を追加しました。第6-3節に、利用規約第10条への違反を確認するときに見る情報、Google Play ゲームのプレーヤーIDを変換した値の保管、利用制限の記録の保管期間を追加しました。なお、この公表とは別に、第2節のGoogle Play ゲームのプレーヤーIDの説明を実際の取り扱いに合わせて修正し、第7節と第8節にWebクーポンページの人間確認（Google reCAPTCHA Enterprise）を追加しました。第6-3節の、第10条への違反を確認するときに見る情報には、ゲーム内通貨の記録、アプリのインストール元、App Check・端末の確認の結果を追加しました。プレーヤーIDの説明には、Game Centerとアカウントの連携を追加しました。あわせて、サーバーに保管するゲームの進行データ、ゲーム内通貨の記録、プレーヤーIDについての説明を、実際の取り扱いに合わせて修正・追加しました（第2節・第3節・第6節・第8節・第9節）。また、処理の根拠、国外移転の根拠、安全管理措置、保有期間、自動で行う措置、権利の行使、クーポンページのブラウザ保存についての説明を追加し、ランキング・決済・プレイ記録・広告・分析で送信する情報の説明を実際の取り扱いに合わせて修正しました。",
         ],
         intro="「にゃんピラ育成」（韓国語タイトル：냥아치 키우기）は、Studio Octが開発・運営するゲームです。本ポリシーでは、ゲームがどの情報をどこに保存し誰に送信するか、利用者がそれをどのように削除できるかを説明します。お問い合わせは " + M + " までお送りください。",
@@ -640,6 +646,7 @@ P = {
                 "2026年11月13日施行のポリシーには、第3節のクーポン利用記録、フレンド機能の情報、ランキングのプロフィール項目と第4節のApple Search Adsの流入情報は含まれておらず、第5節には画面下のバナー広告が記載されていました。",
                 "2026年11月25日施行のポリシーには、第6節のサーバーの決済台帳・返金された決済の回収・利用制限に使う情報、第3節の無限キャットタワーのランキング・広告・宣伝の通知の受信同意・ランキングからの除外・個人宛てのゲーム内メール、第2節のGame Center、第4節の広告収益の記録、第7節のFirebase向けGoogleアナリティクス・Crashlytics・App Check、第9節の保有期間と破棄は含まれておらず、第4節のプレイ記録には自動的に削除する期間がないと記載されていました。",
                 "2026年12月9日施行のポリシーには、第6-3節の利用規約第10条への違反の確認に使う情報・Google Play ゲームのプレーヤーIDを変換した値・利用制限の記録の保管期間は含まれておらず、第4節の端末識別子は同じ端末を重複して数えないために送信すると記載されていました。また、第7節・第8節にWebクーポンページの人間確認は含まれておらず、第2節にはGoogle Play ゲームのプレーヤーIDを自社サーバーに送信しないと記載されていました。さらに、第2節と第3節には、ゲームの進行データとゲーム内通貨の記録のサーバーへの保存、Game CenterのプレーヤーIDのハッシュ値の保管は含まれていませんでした。iCloudに保存したデータを自社サーバーに送信しない（第2節）、匿名IDはGoogleアカウント、Apple Account、Play ゲームとは関係ない（第3節）、サーバーは未返済分を個別に保存しない（第6-2節）と記載されていました。処理の根拠、国外移転の根拠、安全管理措置、自動で行う措置、クーポンページのブラウザ保存についての説明はありませんでした。",
+                "2026年12月24日施行のポリシーには、第10節のゲーム内でのアカウント削除と、第4節のアプリが使うメモリ・画面が止まった回数・前回アプリが終了した理由は含まれていませんでした。",
             ]),
         ],
         notice="「にゃんピラ育成」（냥아치 키우기）のプライバシーポリシーは<a href=\"%s\">こちら</a>でご覧いただけます。",
@@ -647,8 +654,9 @@ P = {
     ),
     "zh-tw": dict(
         title="《喵混混養成記》（냥아치 키우기）隱私權政策",
-        date="生效日期：2026年12月24日（公告日期：2026年12月17日）",
+        date="生效日期：2026年12月25日",
         change=[
+            "變更內容（2026年12月25日生效）：配合遊戲 1.5.6 版更新，第 10 節新增在遊戲內申請刪除帳號的方式，第 4 節的遊玩記錄新增應用程式使用的記憶體、畫面停頓次數及上次關閉的原因。",
             "變更內容（2026年12月17日公告，12月24日生效）：第 4 節的裝置識別碼使用目的新增確認有無不當使用及規避使用限制之情形。第 6-3 節新增確認是否違反使用條款第 10 條時查看的資訊、Google Play 遊戲玩家 ID 轉換值的保存，以及使用限制記錄的保存期間。另於上述公告之外，修正第 2 節 Google Play 遊戲玩家 ID 的說明以符合實際處理方式，並於第 7 節及第 8 節新增網頁序號頁面的真人驗證（Google reCAPTCHA Enterprise）。第 6-3 節中，確認是否違反第 10 條時查看的資訊新增遊戲貨幣記錄、應用程式的安裝來源，以及應用程式驗證與裝置確認的結果。玩家 ID 的說明新增 Game Center 及帳戶連結。同時依實際處理方式修正並新增伺服器所保存的遊戲進度、遊戲貨幣記錄及玩家 ID 的說明（第 2 節、第 3 節、第 6 節、第 8 節及第 9 節）。此外，新增處理依據、跨境傳輸依據、安全措施、保存期間、自動採取的措施、權利行使及序號頁面瀏覽器儲存的說明，並依實際處理方式修正以排行榜、付款、遊玩記錄、廣告及分析傳送之資訊的說明。",
         ],
         intro="《喵混混養成記》（韓文名稱：냥아치 키우기）是由 Studio Oct 製作並營運的遊戲。本政策說明遊戲會將哪些資料儲存在何處、傳送給誰，以及使用者如何刪除這些資料。如有疑問，請來信 " + M + "。",
@@ -849,6 +857,7 @@ P = {
                 "生效日為 2026年11月13日的版本未涵蓋第 3 節的序號使用記錄、好友功能資訊、排行榜個人檔案項目及第 4 節所述的 Apple 搜尋廣告來源資訊，且第 5 節載有畫面下方的橫幅廣告。",
                 "生效日為 2026年11月25日的版本未涵蓋第 6 節的伺服器付款帳本、退款收回及使用限制相關資訊，第 3 節的無限貓跳台排行榜、廣告通知接收同意、排行榜排除及個人信件，第 2 節的 Game Center，第 4 節的廣告收益記錄，第 7 節的 Firebase 分析、Crashlytics 及 App Check，以及第 9 節的保存期間及銷毀；且第 4 節記載遊玩記錄未設定自動刪除期限。",
                 "生效日為 2026年12月9日的版本未涵蓋第 6-3 節確認是否違反使用條款第 10 條時查看的資訊、Google Play 遊戲玩家 ID 轉換值及使用限制記錄的保存期間；且第 4 節記載傳送裝置識別碼是為了避免重複計算同一台裝置。此外，第 7 節及第 8 節未涵蓋網頁序號頁面的真人驗證，第 2 節則記載 Studio Oct 不會將 Google Play 遊戲玩家 ID 傳送至自己的伺服器。第 2 節及第 3 節亦未涵蓋於伺服器儲存遊戲進度及遊戲貨幣記錄，以及保存 Game Center 玩家 ID 雜湊值。當時記載 Studio Oct 不會將儲存於 iCloud 的資料傳送至自己的伺服器（第 2 節）、匿名 ID 與 Google 帳戶、Apple 帳號或 Play 遊戲無關（第 3 節），以及伺服器不會另外儲存未償還差額（第 6-2 節）。當時並無處理依據、跨境傳輸依據、安全措施、自動採取的措施及序號頁面瀏覽器儲存的說明。",
+                "生效日為 2026年12月24日的版本未涵蓋第 10 節的遊戲內刪除帳號方式，以及第 4 節的應用程式使用的記憶體、畫面停頓次數與上次關閉的原因。",
             ]),
         ],
         notice="《喵混混養成記》（냥아치 키우기）的隱私權政策請見<a href=\"%s\">這裡</a>。",
