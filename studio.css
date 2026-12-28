@@ -63,7 +63,9 @@ h1 { font-size: clamp(33px, 5vw, 66px); line-height: 1.16; letter-spacing: -.035
 .b-sd .film { background: #e77059; } .b-sd .film video { width: 100%; max-width: 1600px; margin: auto; }
 .nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
 .nums div { display: flex; flex-direction: column-reverse; } .nums dd { font: 700 clamp(44px, 5.6vw, 76px)/1 "Avenir Next", Avenir, "Segoe UI", sans-serif; } .nums dt { font-size: 17px; margin-top: 6px; color: #d9d2cc; }
-.b-sd .go a { background: #fff; color: var(--ink); border-color: #fff; }
+.b-sd .go a { background: #fff; color: var(--ink); border-color: #fff; } .b-sd .go .more { background: none; color: inherit; border-color: currentColor; }
+.b-sd .go .buy { flex-basis: 100%; justify-content: center; min-height: 68px; font-size: 22px; background: #eebc49; border-color: #eebc49; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 28px; font-weight: 600; } .price b { font: 700 52px/1 "Avenir Next", Avenir, "Segoe UI", sans-serif; } .price s { font-size: 22px; color: #d9d2cc; } .price [hidden] { display: none; } .price + .go { margin-top: 18px; }
 .loops { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); } .loops video { width: 100%; }
 
 .studio .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(28px, 6vw, 96px); padding-block: clamp(60px, 8vw, 120px); }

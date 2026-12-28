@@ -65,8 +65,8 @@
   <section class="band b-sd" id="sddolls">
     <div class="film"><video muted loop playsinline preload="none" width="1600" height="900" poster="../sddolls/page/title.jpg" src="../sddolls/page/title.mp4" aria-label="SD Dolls"></video></div>
     <div class="wrap">
-      <div><p class="kind">SD Dolls · Unity · Coming soon</p><h3>Chibi characters that dress up, fight and work</h3><p class="say">Use one of the 12 finished characters, or mix faces, hair and outfits to make your own. They fit RPGs as well as shop and farm games.</p>
-        <p class="go"><a href="../sddolls/">See SD Dolls</a></p></div>
+      <div><p class="kind">SD Dolls · Unity · Out now on itch.io</p><h3>Chibi characters that dress up, fight and work</h3><p class="say">Use one of the 12 finished characters, or mix faces, hair and outfits to make your own. They fit RPGs as well as shop and farm games.</p>
+        <p class="price"><b data-now>$59.99</b><s data-was hidden>$59.99</s><span data-sale hidden>30% off until January 11</span></p><p class="go"><a class="buy" href="https://studiooct.itch.io/sd-dolls">Buy on itch.io</a><a class="more" href="../sddolls/">See SD Dolls</a></p></div>
       <dl class="nums"><div><dt>characters</dt><dd>12</dd></div><div><dt>motions</dt><dd>129</dd></div><div><dt>weapons</dt><dd>12</dd></div><div><dt>activities like cooking and fishing</dt><dd>27</dd></div></dl>
     </div>
     <div class="loops"><video muted loop playsinline preload="none" width="480" height="360" poster="../sddolls/page/jobs_02.jpg" src="../sddolls/page/jobs_02.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" width="480" height="360" poster="../sddolls/page/jobs_10.jpg" src="../sddolls/page/jobs_10.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" width="480" height="360" poster="../sddolls/page/jobs_12.jpg" src="../sddolls/page/jobs_12.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" width="480" height="360" poster="../sddolls/page/jobs_14.jpg" src="../sddolls/page/jobs_14.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" width="480" height="360" poster="../sddolls/page/jobs_15.jpg" src="../sddolls/page/jobs_15.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" width="480" height="360" poster="../sddolls/page/jobs_18.jpg" src="../sddolls/page/jobs_18.mp4" aria-hidden="true"></video></div>
@@ -89,6 +89,13 @@
   <button type="button" class="still" data-stop="Pause motion" data-play="Play motion">Pause motion</button>
   <p>Studio Oct (스튜디오옥트) · Representative: Eunchong Hong · Business registration no. 844-57-01010<br>3F #368, 19 Dongho-ro 14-gil, Jung-gu, Seoul, Republic of Korea · support@studiooct.com</p><p>© 2026 Studio Oct</p>
 </div></footer>
+<script>{
+  // SD Dolls 출시 할인: itch.io 할인이 끝나는 2027-01-11 23:59(서울)까지만 할인가를 보인다
+  if (Date.now() < Date.UTC(2027, 0, 11, 14, 59)) {
+    for (const x of document.querySelectorAll("[data-now]")) x.textContent = "$41.99";
+    for (const x of document.querySelectorAll("[data-was],[data-sale]")) x.hidden = false;
+  }
+}</script>
 <script>{
 // 보이는 영상만 튼다. 움직임을 줄이도록 해 둔 기기에서는 처음부터 멈춰 있다.
 const vids = [...document.querySelectorAll("video")], btn = document.querySelector(".still"), seen = new Set();

@@ -17,13 +17,13 @@
 <style>
 :root{--red:#E77059;--ink:#26221f;--blue:#496FA8;--green:#7CA589;--gold:#EEBC49}
 *{box-sizing:border-box;margin:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{font:18px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
 img,video{display:block;width:100%;height:auto}
-.top{background:var(--red)}
-.top video{max-width:1600px;margin:auto}
-nav{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;overflow-x:auto}
-nav div{display:flex;gap:28px;max-width:1200px;margin:auto;padding:0 24px}
+.top{display:grid;grid-template-columns:min(calc(68vh*16/9),100% - 400px) minmax(0,1fr);background:var(--gold)}
+nav{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:20px;padding-inline:max(24px,calc((100% - 1152px)/2));background:var(--ink);color:#fff}
+nav div{display:flex;flex:1;gap:26px;overflow-x:auto;scrollbar-width:none}
+nav .now{margin:7px 0;padding:9px 22px;border-radius:8px;background:var(--gold);color:var(--ink);font-size:17px;font-weight:700}
 nav a{flex:none;padding:12px 0;font-size:16px;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline}
 section,.intro{padding:72px 24px}
@@ -33,6 +33,10 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;font-weight:700;text-wrap:b
 h3{font-size:22px;line-height:1.3;margin-top:52px}
 .text{margin-top:14px;font-size:20px}
 .text span{display:block;max-width:62ch}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-weight:600;font-size:18px}.price b{font-size:58px;line-height:1;font-weight:700}.price s{font-size:24px;font-weight:500}.price [data-sale]{flex-basis:100%}.price [hidden]{display:none}
+.get{display:block;margin-top:20px;padding:20px 24px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;font-size:24px;line-height:1.2;text-align:center;text-decoration:none}.get:hover{background:#443c37}
+.offer{align-self:center;width:100%;max-width:520px;padding:28px 36px}.offer ul{margin-top:20px;padding:0;list-style:none;font-size:16px}.offer li+li{margin-top:4px}
+.band{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px 44px;padding-block:40px;background:var(--red)}.band>*{margin:0}.band{padding-inline:max(24px,calc((100% - 1152px)/2))}.band h2{font-size:32px}.band .price b{font-size:44px}.band .get{margin:0;padding:18px 40px}
 .count{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:44px;padding:0;list-style:none}
 .count b{display:block;font-size:clamp(34px,4.6vw,56px);line-height:1.05}
 .cards{display:grid;gap:20px 14px;margin-top:32px;padding:0;list-style:none;font-size:16px;line-height:1.35}
@@ -52,18 +56,20 @@ footer{background:var(--ink);color:#fff;padding:56px 24px}
 footer>*{max-width:1152px;margin:auto}footer p+p{margin-top:28px}footer img{width:150px;height:auto;display:block}
 a{color:inherit;text-underline-offset:3px}
 a:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(max-width:980px){.people,.extra,.arms,.jobs,.moves{grid-template-columns:repeat(4,1fr)}.hairs{grid-template-columns:repeat(6,1fr)}.looks{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:640px){section,.intro{padding:48px 18px}nav div{padding:0 18px}.count{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.people,.extra,.looks,.jobs,.arms{grid-template-columns:1fr 1fr}.hairs,.moves{grid-template-columns:repeat(3,1fr)}th,td{display:block;width:auto}th{border:0;padding-bottom:0}td{padding-top:2px}}
+@media(max-width:1180px){.top{grid-template-columns:1fr}.offer{max-width:none;padding:28px 24px}}
+@media(max-width:980px){.band{grid-template-columns:1fr auto}.band h2{grid-column:1/-1}.people,.extra,.arms,.jobs,.moves{grid-template-columns:repeat(4,1fr)}.hairs{grid-template-columns:repeat(6,1fr)}.looks{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){section,.intro{padding:48px 18px}nav{padding-inline:18px;gap:14px}nav .now{padding:8px 14px}.band{grid-template-columns:1fr}.offer{padding:24px 18px}.band{padding-inline:18px;gap:16px}.count{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.people,.extra,.looks,.jobs,.arms{grid-template-columns:1fr 1fr}.hairs,.moves{grid-template-columns:repeat(3,1fr)}th,td{display:block;width:auto}th{border:0;padding-bottom:0}td{padding-top:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top"><video src="page/title.mp4" poster="page/title.jpg" width="1600" height="900" muted loop playsinline aria-label="The 12 SD Dolls characters waving and cheering in front of the name"></video></header>
-<nav aria-label="Sections"><div><a href="#characters">Characters</a><a href="#mix">Mix and match</a><a href="#motions">Motions</a><a href="#weapons">Weapons</a><a href="#work">Work places</a><a href="#details">Details</a><a href="#start">Getting started</a><a href="#questions">Questions</a></div></nav>
+<header class="top"><video src="page/title.mp4" poster="page/title.jpg" width="1600" height="900" muted loop playsinline aria-label="The 12 SD Dolls characters waving and cheering in front of the name"></video>
+<div class="offer"><p class="price"><b data-now>$59.99</b><s data-was hidden>$59.99</s><span data-sale hidden>30% off until January 11</span></p><a class="get" href="https://studiooct.itch.io/sd-dolls">Buy on itch.io</a><ul><li>Pay once and use it in any number of your own games</li><li>Files for Unity 2022.3 and Unity 6 are both included</li><li>Also coming to the Unity Asset Store</li></ul></div></header>
+<nav aria-label="Sections"><div><a href="#characters">Characters</a><a href="#mix">Mix and match</a><a href="#motions">Motions</a><a href="#weapons">Weapons</a><a href="#work">Work places</a><a href="#details">Details</a><a href="#start">Getting started</a><a href="#questions">Questions</a></div><a class="now" href="https://studiooct.itch.io/sd-dolls">Buy <span data-now>$59.99</span></a></nav>
 <main>
 <div class="intro">
 <h1>Chibi characters that are ready for your game</h1>
-<p class="text"><span>SD Dolls is a character pack for Unity. Drop one of the 12 finished characters into a scene, or mix faces, hair and outfits to make your own. They fight, cook, farm, fish and sit down for tea. Coming soon to the Unity Asset Store.</span></p>
+<p class="text"><span>SD Dolls is a character pack for Unity. Drop one of the 12 finished characters into a scene, or mix faces, hair and outfits to make your own. They fight, cook, farm, fish and sit down for tea.</span></p>
 <ul class="count"><li><b>12</b>characters</li><li><b>422</b>animation clips</li><li><b>12</b>weapons</li><li><b>27</b>work places</li><li><b>18</b>hairstyles</li></ul>
 </div>
 <section class="dark" id="film"><h2>See everything move</h2><p class="text"><span>50 seconds, recorded in Unity. With sound.</span></p><video class="wide" src="page/film.mp4" poster="Social_1200x630.png" width="1920" height="1080" controls playsinline preload="none"></video></section>
@@ -204,6 +210,8 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset
 </ul>
 </section>
 
+<section class="band"><h2>Get the full set</h2><p class="price"><b data-now>$59.99</b><s data-was hidden>$59.99</s><span data-sale hidden>30% off until January 11</span></p><a class="get" href="https://studiooct.itch.io/sd-dolls">Buy on itch.io</a></section>
+
 <section class="dark" id="work"><h2>27 places to work, rest and explore</h2><p class="text"><span>For shop, farm and life games. Each prefab is one job: the furniture, the tools for the hands and the matching motion. One line of code sends a character to work.</span></p>
 <ul class="cards jobs">
 <li><video src="page/jobs_01.mp4" poster="page/jobs_01.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Stir a pot"></video>Stir a pot</li>
@@ -267,10 +275,17 @@ work.Begin(body);                    // go and cook</code></pre></section>
 <dt>Is there anything I should know before I buy?</dt><dd>In URP, leave Depth Priming off, because it hides the outlines. Long skirts and jackets sink slightly into the floor when a character lies down.</dd>
 <dt>Which programs do I need?</dt><dd>Only Unity. You do not need Blender or any other 3D program.</dd>
 </dl></section>
+
+<section class="band"><h2>Start with SD Dolls</h2><p class="price"><b data-now>$59.99</b><s data-was hidden>$59.99</s><span data-sale hidden>30% off until January 11</span></p><a class="get" href="https://studiooct.itch.io/sd-dolls">Buy on itch.io</a></section>
 </main>
 <footer><p>Something else? Write to <a href="mailto:support@studiooct.com">support@studiooct.com</a>. For business, <a href="mailto:business@studiooct.com">business@studiooct.com</a>.</p><p><a href="https://studiooct.com/"><img src="page/studio-oct.svg" width="858" height="412" alt="Studio Oct"></a></p></footer>
 <script>
 {
+  // launch price: ends with the itch.io sale on January 11, 2027, 23:59 in Seoul
+  if (Date.now() < Date.UTC(2027, 0, 11, 14, 59)) {
+    for (const e of document.querySelectorAll('[data-now]')) e.textContent = '$41.99';
+    for (const e of document.querySelectorAll('[data-was],[data-sale]')) e.hidden = false;
+  }
   // loops play only while they are on screen, and not at all when the visitor asks for less motion
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seen = new IntersectionObserver(list => { for (const e of list) e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }, { rootMargin: '120px' });

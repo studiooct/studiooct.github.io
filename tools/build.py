@@ -397,6 +397,8 @@ def build_home(lang):
     d = 1 if v[0] else 0
     r = lambda p: rel(d, p)
     here = lambda p: rel(d, v[0] + p)
+    sd_buy = f'<a class="buy" href="https://studiooct.itch.io/sd-dolls">{e(s["sd_buy"])}</a>' if "sd_buy" in s else ""
+    sd_price = f'<p class="price"><b data-now>$59.99</b><s data-was hidden>$59.99</s><span data-sale hidden>{e(s["sd_sale"])}</span></p>' if "sd_buy" in s else ""
     ld = '''<link rel="stylesheet" href="%s">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"%s#studio","name":"Studio Oct","alternateName":"스튜디오옥트","url":"%s","logo":"%simg/brand/app-icon-1024.png","email":"%s"}
@@ -446,7 +448,7 @@ def build_home(lang):
     <div class="film">{loop("sddolls/page/title", 1600, 900, ' aria-label="SD Dolls"')}</div>
     <div class="wrap">
       <div><p class="kind">SD Dolls · Unity · {e(s["sd_state"])}</p><h3>{e(s["sd_h"])}</h3><p class="say">{e(s["sd_p"])}</p>
-        <p class="go"><a href="{r("sddolls/")}">{e(s["sd_more"])}</a></p></div>
+        {sd_price}<p class="go">{sd_buy}<a{' class="more"' if sd_buy else ""} href="{r("sddolls/")}">{e(s["sd_more"])}</a></p></div>
       <dl class="nums">{nums}</dl>
     </div>
     <div class="loops">{loops}</div>
@@ -467,6 +469,13 @@ def build_home(lang):
   <button type="button" class="still" data-stop="{e(s["stop"])}" data-play="{e(s["play"])}">{e(s["stop"])}</button>
   <p>{t["biz"].replace(MAIL, SUPPORT)}</p><p>© 2026 Studio Oct</p>
 </div></footer>
+<script>{{
+  // SD Dolls 출시 할인: itch.io 할인이 끝나는 2027-01-11 23:59(서울)까지만 할인가를 보인다
+  if (Date.now() < Date.UTC(2027, 0, 11, 14, 59)) {{
+    for (const x of document.querySelectorAll("[data-now]")) x.textContent = "$41.99";
+    for (const x of document.querySelectorAll("[data-was],[data-sale]")) x.hidden = false;
+  }}
+}}</script>
 <script>{{
 // 보이는 영상만 튼다. 움직임을 줄이도록 해 둔 기기에서는 처음부터 멈춰 있다.
 const vids = [...document.querySelectorAll("video")], btn = document.querySelector(".still"), seen = new Set();
