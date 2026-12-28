@@ -425,7 +425,7 @@ def build_home(lang):
     <div class="works">
       <a class="w-nyang" href="#nyangachi"><span class="art"><img src="{r("img/nyang/face.webp")}" width="450" height="500" alt=""></span><span class="name"><b class="f-nyang">{e(t["nyang_nav"])}</b>{e(s["game"])}</span></a>
       <a class="w-startup" href="#startup"><span class="art cat">{cat}</span><span class="name"><b class="f-startup">{e(t["startup"])}</b>{e(s["game"])}</span></a>
-      <a class="w-sd" href="#sddolls"><span class="art">{loop("sddolls/page/people_09", 400, 534, ' class="full" aria-hidden="true"')}</span><span class="name"><b class="f-sd">SD Dolls</b>{e(s["asset"])}</span></a>
+      <a class="w-sd" href="#sddolls"><span class="art">{loop("sddolls/page/people_07", 400, 534, ' class="full" aria-hidden="true"')}</span><span class="name"><b class="f-sd">SD Dolls</b>{e(s["asset"])}</span></a>
     </div>
   </section>
 
