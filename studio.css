@@ -1,7 +1,7 @@
 /* 스튜디오 첫 화면만 쓰는 모양. 글은 tools/home_studio.py, 만드는 곳은 tools/build.py build_home.
    틀은 흰 바탕에 검은 글자뿐이고, 색은 작품 칸이 저마다 가져온다. 게임별 페이지는 site.css. */
 @font-face { font-family: "Galmuri11"; src: url(fonts/Galmuri11-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-:root { color-scheme: light; --ink: #171412; --soft: #625c57; --line: #dedad6; }
+:root { color-scheme: light; --ink: #171717; --soft: #625c57; --line: #dedad6; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: var(--ink); overflow-x: clip; word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%;
@@ -15,9 +15,9 @@ a { color: inherit; text-underline-offset: 4px; }
 .wrap { max-width: 1280px; margin: auto; padding: 0 max(20px, 4vw); }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 9; background: #fff; padding: 8px 12px; }
 
-.head .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 0 28px; min-height: 76px; font-size: 16px; }
+.head .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 0 28px; min-height: 100px; font-size: 16px; }
 .head a { text-decoration: none; padding: 10px 0; } .head a:hover { text-decoration: underline; }
-.brand { font-size: 23px; font-weight: 800; letter-spacing: -.02em; margin-right: auto; }
+.brand { margin-right: auto; } .brand img { width: 125px; }
 .head nav { display: flex; gap: 24px; font-weight: 600; }
 .head .langs { gap: 14px; font-weight: 400; font-size: 14px; color: var(--soft); } .langs [aria-current] { color: var(--ink); font-weight: 700; }
 
@@ -74,10 +74,10 @@ h1 { font-size: clamp(33px, 5vw, 66px); line-height: 1.16; letter-spacing: -.035
 
 .foot { background: var(--ink); color: #d9d2cc; font-size: 15px; } .foot .wrap { padding-block: 44px 52px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 2px 22px; padding: 10px 0; } .foot nav b { color: #fff; flex: 0 0 170px; padding: 5px 0; } .foot a { padding: 5px 0; text-decoration: none; } .foot a:hover { text-decoration: underline; }
-.foot p { margin-top: 18px; font-size: 14px; } .still { background: none; border-color: #857b74; font-size: 15px; min-height: 44px; margin-top: 22px; cursor: pointer; }
+.foot .mark { width: 150px; margin-bottom: 26px; } .foot p { margin-top: 18px; font-size: 14px; } .still { background: none; border-color: #857b74; font-size: 15px; min-height: 44px; margin-top: 22px; cursor: pointer; }
 
 @media (max-width: 760px) {
-  .head .wrap { padding-block: 8px 10px; } .head nav { gap: 18px; font-size: 15px; } .head .langs { margin-left: auto; font-size: 13px; gap: 10px; } .brand { flex: 1 0 100%; font-size: 21px; padding: 6px 0; }
+  .head .wrap { padding-block: 8px 10px; } .head nav { gap: 18px; font-size: 15px; } .head .langs { margin-left: auto; font-size: 13px; gap: 10px; } .brand { flex: 1 0 100%; } .brand img { width: 112px; }
   .works { grid-template-columns: minmax(0, 1fr); } .works a { height: 270px; }
   .works .name { right: 45%; } .works b { font-size: 26px; }
   .w-nyang .art img { height: 88%; left: auto; right: -40px; transform: none; } .cat img { width: 220px; left: auto; right: 12px; bottom: 6%; transform: none; }

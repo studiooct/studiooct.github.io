@@ -297,10 +297,10 @@ def head_html(lang, page, depth):
         for k, v in LANGS.items())
     return (
         '<header class="so-head"><div class="so-wrap so-head-row">\n'
-        '  <a class="so-brand" href="%s">Studio Oct</a>\n'
+        '  <a class="so-brand" href="%s"><img src="%s" width="24" height="24" alt="">Studio Oct</a>\n'
         '  <nav class="so-nav" aria-label="menu"><a href="%s#games">%s</a><a href="%s#studio">%s</a></nav>\n'
         '  <nav class="so-langs" aria-label="%s">%s</nav>\n'
-        '</div></header>' % (home, home, e(t["nav_games"]), home, e(t["nav_studio"]), e(t["lang_label"]), langs))
+        '</div></header>' % (home, rel(depth, "img/brand/icon.svg"), home, e(t["nav_games"]), home, e(t["nav_studio"]), e(t["lang_label"]), langs))
 
 
 def foot_html(lang, depth):
@@ -399,11 +399,12 @@ def build_home(lang):
     here = lambda p: rel(d, v[0] + p)
     ld = '''<link rel="stylesheet" href="%s">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","@id":"%s#studio","name":"Studio Oct","alternateName":"스튜디오옥트","url":"%s","email":"%s"}
+{"@context":"https://schema.org","@type":"Organization","@id":"%s#studio","name":"Studio Oct","alternateName":"스튜디오옥트","url":"%s","logo":"%simg/brand/app-icon-1024.png","email":"%s"}
 </script>
-''' % (r("studio.css"), SITE, SITE, SUPPORT)
+''' % (r("studio.css"), SITE, SITE, SITE, SUPPORT)
     out = page_head(lang, "", d, s["title"], s["desc"], "img/studio-og.jpg", "#FFFFFF", ld)
     out = re.sub(r'<link rel="stylesheet" href="[^"]*site\.css">\n', "", out)
+    out = re.sub(r'<link rel="icon"[^>]*>', '<link rel="icon" href="%s" sizes="any">\n<link rel="icon" type="image/svg+xml" href="%s">\n<link rel="apple-touch-icon" href="%s">' % (r("favicon.ico"), r("img/brand/app-icon.svg"), r("img/brand/app-icon-1024.png")), out)
     out = out.replace('<body class="so-page">\n<a class="so-skip"', '<body>\n<a class="skip"')
     langs = "".join('<a href="%s" hreflang="%s" lang="%s" title="%s"%s>%s</a>' % (
         r(x[0]), x[2], x[1], x[4], ' aria-current="page"' if k == lang else "", T[k]["lang_short"]) for k, x in LANGS.items())
@@ -415,7 +416,7 @@ def build_home(lang):
     loops = "".join(loop("sddolls/page/" + n, 480, 360, ' aria-hidden="true"') for n in ("jobs_02", "jobs_10", "jobs_12", "jobs_14", "jobs_15", "jobs_18"))
     foot = re.search(r"  <nav.*</nav>\n", foot_html(lang, d), re.S).group(0).replace("mailto:" + MAIL, "mailto:" + SUPPORT)
     out += f'''<header class="head"><div class="wrap">
-  <a class="brand" href="./">Studio Oct</a>
+  <a class="brand" href="./"><img src="{r("img/brand/logo.svg")}" width="858" height="412" alt="Studio Oct"></a>
   <nav aria-label="menu"><a href="#games">{e(s["games"])}</a><a href="#assets">{e(s["assets"])}</a><a href="#studio">{e(s["studio"])}</a></nav>
   <nav class="langs" aria-label="{e(t["lang_label"])}">{langs}</nav>
 </div></header>
@@ -461,6 +462,7 @@ def build_home(lang):
 </main>
 
 <footer class="foot"><div class="wrap">
+  <img class="mark" src="{r("img/brand/logo-white.svg")}" width="858" height="412" alt="Studio Oct" loading="lazy">
 {foot}  <nav aria-label="SD Dolls"><b>SD Dolls</b><a href="{r("sddolls/")}">{e(t["f_about"])}</a><a href="mailto:{SUPPORT}">{e(t["f_support"])}</a></nav>
   <button type="button" class="still" data-stop="{e(s["stop"])}" data-play="{e(s["play"])}">{e(s["stop"])}</button>
   <p>{t["biz"].replace(MAIL, SUPPORT)}</p><p>© 2026 Studio Oct</p>
