@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://studiooct.com/"
 STARTUP_SRC = os.path.join(ROOT, "tools", "startup_src")  # 예전 첫 화면(스타트업 키우기 소개) 원본. 옛 저장소 커밋 8f8677a 의 {언어}index.html 을 2026-11-19 저장소 교체 때 옮겨 둠
 PLAY_STARTUP = "https://play.google.com/store/apps/details?id=com.ceogame.app&utm_source=homepage&utm_medium=referral&utm_campaign=studio_home_{c}&utm_content={where}"
-MAIL = "contact.studiooct@gmail.com"
+MAIL = "support@studiooct.com"
 
 # 언어: (주소 앞부분, html lang, hreflang, og:locale, 이름, 스타트업 화면 그림 폴더)
 LANGS = {
