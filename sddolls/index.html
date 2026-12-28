@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SD Dolls: chibi characters for Unity</title>
+<meta name="description" content="14 ready-to-use chibi characters with 422 animation clips on one Humanoid rig, for Unity 2022.3 LTS and Unity 6.">
+<meta property="og:title" content="SD Dolls: chibi characters for Unity">
+<link rel="canonical" href="https://studiooct.github.io/sddolls/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio Oct">
+<meta property="og:url" content="https://studiooct.github.io/sddolls/">
+<meta property="og:description" content="14 ready-to-use chibi characters with 422 animation clips on one Humanoid rig, for Unity 2022.3 LTS and Unity 6.">
+<meta property="og:image" content="https://studiooct.github.io/sddolls/Social_1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="Icon_160x160.png">
+<style>
+:root{--red:#E77059;--ink:#26221f;--blue:#496FA8;--green:#7CA589;--gold:#EEBC49}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:18px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+img,video{display:block;width:100%;height:auto}
+.top{background:var(--red)}
+.top video{max-width:1600px;margin:auto}
+nav{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;overflow-x:auto}
+nav div{display:flex;gap:28px;max-width:1200px;margin:auto;padding:0 24px}
+nav a{flex:none;padding:12px 0;font-size:16px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+section,.intro{padding:72px 24px}
+section>*,.intro>*{max-width:1152px;margin-inline:auto}
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.12;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;font-weight:700;text-wrap:balance}
+h3{font-size:22px;line-height:1.3;margin-top:52px}
+.text{margin-top:14px;font-size:20px}
+.text span{display:block;max-width:62ch}
+.count{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:44px;padding:0;list-style:none}
+.count b{display:block;font-size:clamp(34px,4.6vw,56px);line-height:1.05}
+.cards{display:grid;gap:20px 14px;margin-top:32px;padding:0;list-style:none;font-size:16px;line-height:1.35}
+.cards img,.cards video{margin-bottom:8px}
+.people{grid-template-columns:repeat(7,1fr)}.moves{grid-template-columns:repeat(8,1fr)}.arms{grid-template-columns:repeat(6,1fr)}.jobs{grid-template-columns:repeat(6,1fr)}.hairs{grid-template-columns:repeat(9,1fr)}.looks{grid-template-columns:repeat(8,1fr)}
+.wide{margin-top:32px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px 32px;margin-top:40px}
+.two h3{margin-top:18px}.two p{margin-top:6px;max-width:52ch}
+.dark{background:var(--ink);color:#fff}.gold{background:var(--gold)}
+table{width:100%;border-collapse:collapse;margin-top:28px}
+td,th{padding:13px 16px 13px 0;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent);text-align:left;vertical-align:top}
+th{font-weight:600;width:12em}
+ol{padding-left:1.3em;margin-top:24px}ol li{padding:6px 0 6px 6px}
+pre{overflow-x:auto;background:var(--ink);color:#fff;padding:22px 24px;margin-top:24px;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}
+dl{margin-top:20px}dt{font-weight:600;font-size:20px;margin-top:26px}dd{margin:6px 0 0;max-width:68ch}
+footer{background:var(--ink);color:#fff;padding:56px 24px}
+footer>*{max-width:1152px;margin:auto}footer p+p{margin-top:8px}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:980px){.people,.arms,.jobs,.moves{grid-template-columns:repeat(4,1fr)}.hairs{grid-template-columns:repeat(6,1fr)}.looks{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){section,.intro{padding:48px 18px}nav div{padding:0 18px}.count{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.people,.looks,.jobs,.arms{grid-template-columns:1fr 1fr}.hairs,.moves{grid-template-columns:repeat(3,1fr)}th,td{display:block;width:auto}th{border:0;padding-bottom:0}td{padding-top:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><video src="page/title.mp4" poster="page/title.jpg" width="1600" height="900" muted loop playsinline aria-label="The 14 SD Dolls characters waving and cheering in front of the name"></video></header>
+<nav aria-label="Sections"><div><a href="#characters">Characters</a><a href="#mix">Mix and match</a><a href="#motions">Motions</a><a href="#weapons">Weapons</a><a href="#work">Work places</a><a href="#details">Details</a><a href="#start">Getting started</a><a href="#questions">Questions</a></div></nav>
+<main>
+<div class="intro">
+<h1>Chibi characters that are ready for your game</h1>
+<p class="text"><span>SD Dolls is a character pack for Unity. Drop one of the 14 finished characters into a scene, or mix faces, hair and outfits to make your own. They fight, cook, farm, fish and sit down for tea. Coming soon to the Unity Asset Store.</span></p>
+<ul class="count"><li><b>14</b>characters</li><li><b>422</b>animation clips</li><li><b>12</b>weapons</li><li><b>27</b>work places</li><li><b>18</b>hairstyles</li></ul>
+</div>
+<section class="dark" id="film"><h2>See everything move</h2><p class="text"><span>50 seconds, recorded in Unity. With sound.</span></p><video class="wide" src="page/film.mp4" poster="Social_1200x630.png" width="1920" height="1080" controls playsinline preload="none"></video></section>
+
+<section id="characters"><h2>14 characters, dressed and ready</h2><p class="text"><span>Nine women and five men. Each one is a prefab with a face, hair and outfit: drag it into the scene and press Play.</span></p>
+<ul class="cards people">
+<li><video src="page/people_01.mp4" poster="page/people_01.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Sweatshirt"></video>Sweatshirt</li>
+<li><video src="page/people_02.mp4" poster="page/people_02.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Formal suit"></video>Formal suit</li>
+<li><video src="page/people_03.mp4" poster="page/people_03.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Angel dress"></video>Angel dress</li>
+<li><video src="page/people_04.mp4" poster="page/people_04.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Hanbok"></video>Hanbok</li>
+<li><video src="page/people_05.mp4" poster="page/people_05.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Cropped tee and wide jeans"></video>Cropped tee and wide jeans</li>
+<li><video src="page/people_06.mp4" poster="page/people_06.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Overcoat and hoodie"></video>Overcoat and hoodie</li>
+<li><video src="page/people_07.mp4" poster="page/people_07.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Long coat"></video>Long coat</li>
+<li><video src="page/people_08.mp4" poster="page/people_08.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Cardigan"></video>Cardigan</li>
+<li><video src="page/people_09.mp4" poster="page/people_09.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Crop jacket"></video>Crop jacket</li>
+<li><video src="page/people_10.mp4" poster="page/people_10.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Wool jacket"></video>Wool jacket</li>
+<li><video src="page/people_11.mp4" poster="page/people_11.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Trench coat"></video>Trench coat</li>
+<li><video src="page/people_12.mp4" poster="page/people_12.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Women's suit"></video>Women's suit</li>
+<li><video src="page/people_13.mp4" poster="page/people_13.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="V-neck knit"></video>V-neck knit</li>
+<li><video src="page/people_14.mp4" poster="page/people_14.jpg" width="400" height="534" muted loop playsinline preload="none" aria-label="Blazer and ripped jeans"></video>Blazer and ripped jeans</li>
+</ul>
+</section>
+
+<section class="dark" id="mix"><h2>Mix them to make your own</h2><p class="text"><span>Faces, hair and outfits are separate parts. Swap them in the Inspector, or from a script while the game runs.</span></p>
+<div class="wide"><video src="page/mix.mp4" width="1120" height="630" muted loop playsinline preload="metadata" aria-label="One character changing face, hair and outfit"></video></div>
+<h3>8 faces, each made for both bodies</h3>
+<ul class="cards looks">
+<li><img src="page/looks_01.jpg" width="480" height="480" loading="lazy" alt="Opal">Opal</li>
+<li><img src="page/looks_02.jpg" width="480" height="480" loading="lazy" alt="Fox Eye">Fox Eye</li>
+<li><img src="page/looks_03.jpg" width="480" height="480" loading="lazy" alt="Gothic">Gothic</li>
+<li><img src="page/looks_04.jpg" width="480" height="480" loading="lazy" alt="Moonlit">Moonlit</li>
+<li><img src="page/looks_05.jpg" width="480" height="480" loading="lazy" alt="Sharp">Sharp</li>
+<li><img src="page/looks_06.jpg" width="480" height="480" loading="lazy" alt="Golden Amber">Golden Amber</li>
+<li><img src="page/looks_07.jpg" width="480" height="480" loading="lazy" alt="Sapphire">Sapphire</li>
+<li><img src="page/looks_08.jpg" width="480" height="480" loading="lazy" alt="Aurora">Aurora</li>
+</ul>
+<h3>18 hairstyles</h3>
+<ul class="cards hairs">
+<li><img src="page/hairs_01.jpg" width="400" height="400" loading="lazy" alt="Half-up bob">Half-up bob</li>
+<li><img src="page/hairs_02.jpg" width="400" height="400" loading="lazy" alt="Long">Long</li>
+<li><img src="page/hairs_03.jpg" width="400" height="400" loading="lazy" alt="Long straight">Long straight</li>
+<li><img src="page/hairs_04.jpg" width="400" height="400" loading="lazy" alt="Wavy">Wavy</li>
+<li><img src="page/hairs_05.jpg" width="400" height="400" loading="lazy" alt="Braided bun">Braided bun</li>
+<li><img src="page/hairs_06.jpg" width="400" height="400" loading="lazy" alt="High ponytail">High ponytail</li>
+<li><img src="page/hairs_07.jpg" width="400" height="400" loading="lazy" alt="Twin tails">Twin tails</li>
+<li><img src="page/hairs_08.jpg" width="400" height="400" loading="lazy" alt="Blunt bob">Blunt bob</li>
+<li><img src="page/hairs_09.jpg" width="400" height="400" loading="lazy" alt="Parted bob">Parted bob</li>
+<li><img src="page/hairs_10.jpg" width="400" height="400" loading="lazy" alt="Crown braid">Crown braid</li>
+<li><img src="page/hairs_11.jpg" width="400" height="400" loading="lazy" alt="Two-block">Two-block</li>
+<li><img src="page/hairs_12.jpg" width="400" height="400" loading="lazy" alt="Pomade">Pomade</li>
+<li><img src="page/hairs_13.jpg" width="400" height="400" loading="lazy" alt="Dandy">Dandy</li>
+<li><img src="page/hairs_14.jpg" width="400" height="400" loading="lazy" alt="Comma part">Comma part</li>
+<li><img src="page/hairs_15.jpg" width="400" height="400" loading="lazy" alt="Classic">Classic</li>
+<li><img src="page/hairs_16.jpg" width="400" height="400" loading="lazy" alt="Side swept">Side swept</li>
+<li><img src="page/hairs_17.jpg" width="400" height="400" loading="lazy" alt="Wolf cut">Wolf cut</li>
+<li><img src="page/hairs_18.jpg" width="400" height="400" loading="lazy" alt="Undercut">Undercut</li>
+</ul>
+</section>
+
+<section id="body"><h2>Small things that make them feel alive</h2>
+<div class="two">
+<div><img src="05_expressions.jpg" width="2400" height="1350" loading="lazy" alt="Eight close-ups with different expressions"><h3>Faces that react</h3><p>Every face blinks, looks around and has basic expressions. Moonlit and Aurora have sixteen full expressions. The motions carry their own: eyes shut when hit, a smile when cheering.</p></div>
+<div><video src="page/run.mp4" width="1120" height="630" muted loop playsinline preload="metadata" aria-label="Three characters running with moving hair and skirts"></video><h3>Hair and skirts that move</h3><p>Skirts, coat tails and capes use Unity Cloth. Hair uses SpringBone. Both are set up already, and one value sets how much they sway.</p></div>
+<div><img src="08_body.jpg" width="2400" height="1350" loading="lazy" alt="Two characters next to sliders for height, build and head size"><h3>Sliders for the body</h3><p>Change height, build, head size and neck length. Clothes and motions follow.</p></div>
+<div><img src="02_motions.jpg" width="2400" height="1350" loading="lazy" alt="Many characters playing different motions at once"><h3>One rig for everyone</h3><p>All characters share one Humanoid skeleton, so every motion plays on every character.</p></div>
+</div></section>
+
+<section class="dark" id="motions"><h2>422 clips, from a sword slash to a nap</h2><p class="text"><span>129 kinds of motion. The common ones come in a set for each weapon, so a character with a greataxe also walks and dodges like it.</span></p>
+<div class="wide"><video src="page/fight.mp4" width="1120" height="630" muted loop playsinline preload="metadata" aria-label="Characters attacking with six different weapons"></video></div>
+<ul class="cards moves">
+<li><video src="page/moves_01.mp4" poster="page/moves_01.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Walk"></video>Walk</li>
+<li><video src="page/moves_02.mp4" poster="page/moves_02.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Run"></video>Run</li>
+<li><video src="page/moves_03.mp4" poster="page/moves_03.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Sneak"></video>Sneak</li>
+<li><video src="page/moves_04.mp4" poster="page/moves_04.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Crawl"></video>Crawl</li>
+<li><video src="page/moves_05.mp4" poster="page/moves_05.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Jump"></video>Jump</li>
+<li><video src="page/moves_06.mp4" poster="page/moves_06.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Dodge"></video>Dodge</li>
+<li><video src="page/moves_07.mp4" poster="page/moves_07.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Roll"></video>Roll</li>
+<li><video src="page/moves_08.mp4" poster="page/moves_08.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Slide"></video>Slide</li>
+<li><video src="page/moves_09.mp4" poster="page/moves_09.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Punch"></video>Punch</li>
+<li><video src="page/moves_10.mp4" poster="page/moves_10.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Kick"></video>Kick</li>
+<li><video src="page/moves_11.mp4" poster="page/moves_11.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Throw"></video>Throw</li>
+<li><video src="page/moves_12.mp4" poster="page/moves_12.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Get hit"></video>Get hit</li>
+<li><video src="page/moves_13.mp4" poster="page/moves_13.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Knocked back"></video>Knocked back</li>
+<li><video src="page/moves_14.mp4" poster="page/moves_14.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Dizzy"></video>Dizzy</li>
+<li><video src="page/moves_15.mp4" poster="page/moves_15.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Fall down"></video>Fall down</li>
+<li><video src="page/moves_16.mp4" poster="page/moves_16.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Get up"></video>Get up</li>
+<li><video src="page/moves_17.mp4" poster="page/moves_17.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Wave"></video>Wave</li>
+<li><video src="page/moves_18.mp4" poster="page/moves_18.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Cheer"></video>Cheer</li>
+<li><video src="page/moves_19.mp4" poster="page/moves_19.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Dance"></video>Dance</li>
+<li><video src="page/moves_20.mp4" poster="page/moves_20.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Thumbs up"></video>Thumbs up</li>
+<li><video src="page/moves_21.mp4" poster="page/moves_21.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Talk"></video>Talk</li>
+<li><video src="page/moves_22.mp4" poster="page/moves_22.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Push-ups"></video>Push-ups</li>
+<li><video src="page/moves_23.mp4" poster="page/moves_23.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Sit-ups"></video>Sit-ups</li>
+<li><video src="page/moves_24.mp4" poster="page/moves_24.jpg" width="400" height="400" muted loop playsinline preload="none" aria-label="Sit on the floor"></video>Sit on the floor</li>
+</ul>
+<h3>Everything in the pack</h3>
+<table><tr><th scope="row">Moving</th><td>Walk, run, strafe, sneak, crawl, jump, dodge, roll, slide, climb, swim</td></tr>
+<tr><th scope="row">Fighting</th><td>Chop, slice, stab, spin, slam, jump attack, dash, punch, kick, block, cast, draw and release a bow</td></tr>
+<tr><th scope="row">Reacting</th><td>Get hit, knocked back, dizzy, fall down, get up</td></tr>
+<tr><th scope="row">Everyday</th><td>Idle, wave, talk, cheer, dance, thumbs up, shake head, pick up, throw, push-ups, sit-ups, sit on the floor, lie down</td></tr>
+<tr><th scope="row">Shop work</th><td>Stir, pan, chop, till, order, carry, wipe, sweep, greet</td></tr>
+<tr><th scope="row">Gathering</th><td>Cut wood, mine, dig, smith, saw, till, plant, water, harvest, and six fishing motions</td></tr>
+<tr><th scope="row">Guests</th><td>Sit, talk, call the staff, eat, drink, look at a phone, talk on the phone</td></tr>
+<tr><th scope="row">Adventure</th><td>Carry a torch, open a chest, drink a potion</td></tr>
+</table></section>
+
+<section id="weapons"><h2>12 weapons with hands that hold them</h2><p class="text"><span>Each weapon prefab knows which hand it goes in and which motions belong to it. Bows come with arrows that leave the string.</span></p>
+<ul class="cards arms">
+<li><video src="page/arms_01.mp4" poster="page/arms_01.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Sword"></video>Sword</li>
+<li><video src="page/arms_02.mp4" poster="page/arms_02.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Shield"></video>Shield</li>
+<li><video src="page/arms_03.mp4" poster="page/arms_03.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Sunshield"></video>Sunshield</li>
+<li><video src="page/arms_04.mp4" poster="page/arms_04.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Greatsword"></video>Greatsword</li>
+<li><video src="page/arms_05.mp4" poster="page/arms_05.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Greataxe"></video>Greataxe</li>
+<li><video src="page/arms_06.mp4" poster="page/arms_06.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Spear"></video>Spear</li>
+<li><video src="page/arms_07.mp4" poster="page/arms_07.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Sunspear"></video>Sunspear</li>
+<li><video src="page/arms_08.mp4" poster="page/arms_08.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Staff"></video>Staff</li>
+<li><video src="page/arms_09.mp4" poster="page/arms_09.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Moonstaff"></video>Moonstaff</li>
+<li><video src="page/arms_10.mp4" poster="page/arms_10.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Bow"></video>Bow</li>
+<li><video src="page/arms_11.mp4" poster="page/arms_11.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Wingbow"></video>Wingbow</li>
+<li><video src="page/arms_12.mp4" poster="page/arms_12.jpg" width="440" height="440" muted loop playsinline preload="none" aria-label="Greatbow"></video>Greatbow</li>
+</ul>
+</section>
+
+<section class="dark" id="work"><h2>27 places to work, rest and explore</h2><p class="text"><span>For shop, farm and life games. Each prefab is one job: the furniture, the tools for the hands and the matching motion. One line of code sends a character to work.</span></p>
+<ul class="cards jobs">
+<li><video src="page/jobs_01.mp4" poster="page/jobs_01.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Stir a pot"></video>Stir a pot</li>
+<li><video src="page/jobs_02.mp4" poster="page/jobs_02.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Cook in a pan"></video>Cook in a pan</li>
+<li><video src="page/jobs_03.mp4" poster="page/jobs_03.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Chop"></video>Chop</li>
+<li><video src="page/jobs_04.mp4" poster="page/jobs_04.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Work the till"></video>Work the till</li>
+<li><video src="page/jobs_05.mp4" poster="page/jobs_05.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Take an order"></video>Take an order</li>
+<li><video src="page/jobs_06.mp4" poster="page/jobs_06.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Carry a tray"></video>Carry a tray</li>
+<li><video src="page/jobs_07.mp4" poster="page/jobs_07.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Wipe a table"></video>Wipe a table</li>
+<li><video src="page/jobs_08.mp4" poster="page/jobs_08.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Sweep"></video>Sweep</li>
+<li><video src="page/jobs_09.mp4" poster="page/jobs_09.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Cut wood"></video>Cut wood</li>
+<li><video src="page/jobs_10.mp4" poster="page/jobs_10.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Mine"></video>Mine</li>
+<li><video src="page/jobs_11.mp4" poster="page/jobs_11.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Dig"></video>Dig</li>
+<li><video src="page/jobs_12.mp4" poster="page/jobs_12.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Smith"></video>Smith</li>
+<li><video src="page/jobs_13.mp4" poster="page/jobs_13.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Saw"></video>Saw</li>
+<li><video src="page/jobs_14.mp4" poster="page/jobs_14.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Fish"></video>Fish</li>
+<li><video src="page/jobs_15.mp4" poster="page/jobs_15.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Till the soil"></video>Till the soil</li>
+<li><video src="page/jobs_16.mp4" poster="page/jobs_16.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Plant"></video>Plant</li>
+<li><video src="page/jobs_17.mp4" poster="page/jobs_17.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Water"></video>Water</li>
+<li><video src="page/jobs_18.mp4" poster="page/jobs_18.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Harvest"></video>Harvest</li>
+<li><video src="page/jobs_19.mp4" poster="page/jobs_19.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Sit and talk"></video>Sit and talk</li>
+<li><video src="page/jobs_20.mp4" poster="page/jobs_20.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Eat"></video>Eat</li>
+<li><video src="page/jobs_21.mp4" poster="page/jobs_21.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Drink at a table"></video>Drink at a table</li>
+<li><video src="page/jobs_22.mp4" poster="page/jobs_22.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Drink standing"></video>Drink standing</li>
+<li><video src="page/jobs_23.mp4" poster="page/jobs_23.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Use a phone"></video>Use a phone</li>
+<li><video src="page/jobs_24.mp4" poster="page/jobs_24.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Hold a torch"></video>Hold a torch</li>
+<li><video src="page/jobs_25.mp4" poster="page/jobs_25.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Open a chest"></video>Open a chest</li>
+<li><video src="page/jobs_26.mp4" poster="page/jobs_26.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Drink a potion"></video>Drink a potion</li>
+<li><video src="page/jobs_27.mp4" poster="page/jobs_27.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="Swim"></video>Swim</li>
+</ul>
+</section>
+
+<section id="details"><h2>Details</h2>
+<table><tr><th scope="row">Unity</th><td>2022.3 LTS and Unity 6</td></tr>
+<tr><th scope="row">Render pipelines</th><td>Built-in and URP. HDRP is not supported.</td></tr>
+<tr><th scope="row">Rig</th><td>One Humanoid skeleton for the female and the male body</td></tr>
+<tr><th scope="row">Triangles</th><td>About 35,000 to 40,000 per character up close. The lighter files switch by distance to 25,000 and 14,000 with a Unity LOD Group.</td></tr>
+<tr><th scope="row">Animation</th><td>422 clips and 13 Animator Controllers. Walking and running stay in place, so your game moves the character.</td></tr>
+<tr><th scope="row">Look</th><td>Unity Toon Shader, with colours, shading and outlines set up</td></tr>
+<tr><th scope="row">Clothes and hair</th><td>Unity Cloth for skirts, coat tails and capes. SpringBone for hair.</td></tr>
+<tr><th scope="row">Packages it needs</th><td>Unity Toon Shader, Animation Rigging and SpringBone. Unity offers the first two when you import. SpringBone is included.</td></tr>
+<tr><th scope="row">Under the clothes</th><td>The base bodies wear underwear</td></tr>
+<tr><th scope="row">Use of AI</th><td>Design sheets were generated with Google Gemini. Models and code were made with the help of Anthropic's Claude and checked in Unity. Motions are adapted from a CC0 motion pack and were not generated by AI.</td></tr>
+</table></section>
+
+<section class="gold" id="start"><h2>Getting started</h2>
+<ol><li>Import the package. When Unity offers to install the packages it needs, choose Install/Upgrade.</li><li>Press Install in the window that asks about SpringBone.</li><li>Open the demo scene and press Play to try every face, hair, outfit, weapon and motion.</li><li>Drag a character from the Characters folder into your own scene.</li></ol>
+<p class="text"><span>From a script:</span></p>
+<pre><code>using SDDolls;
+
+dress.hair = otherHair;              // change the hair
+dress.Dress();
+dress.Set("happy", .7f);             // smile
+SDWeapon.Give(body, swordPrefab);    // take a sword
+work.Begin(body);                    // go and cook</code></pre></section>
+
+<section id="questions"><h2>Questions</h2>
+<dl><dt>Can I use other Humanoid motions?</dt><dd>Yes. The characters use Unity's Humanoid rig. Motions made for tall characters may push an arm slightly into the body or the large head.</dd>
+<dt>Can I mix outfits, hair and faces?</dt><dd>Yes. Each character has one component with a slot for each part, and you can change the slots from a script while the game runs. Outfits are made for either the female or the male body.</dd>
+<dt>Do the 422 clips include repeats?</dt><dd>There are 129 kinds of motion. Common ones such as walking, running and dodging come in a set for each weapon, so the arms hold that weapon properly.</dd>
+<dt>Is there anything I should know before I buy?</dt><dd>In URP, leave Depth Priming off, because it hides the outlines. Long skirts and jackets sink slightly into the floor when a character lies down.</dd>
+<dt>Which programs do I need?</dt><dd>Only Unity. You do not need Blender or any other 3D program.</dd>
+</dl></section>
+</main>
+<footer><p>Something else? Write to <a href="mailto:support@studiooct.com">support@studiooct.com</a>. For business, <a href="mailto:business@studiooct.com">business@studiooct.com</a>.</p><p>Studio Oct</p></footer>
+<script>
+{
+  // loops play only while they are on screen, and not at all when the visitor asks for less motion
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = new IntersectionObserver(list => { for (const e of list) e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }, { rootMargin: '120px' });
+  for (const v of document.querySelectorAll('video[loop]')) still ? v.controls = true : seen.observe(v);
+}
+</script>
+</body>
+</html>
