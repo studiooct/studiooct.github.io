@@ -1,0 +1,90 @@
+/* 스튜디오 첫 화면만 쓰는 모양. 글은 tools/home_studio.py, 만드는 곳은 tools/build.py build_home.
+   틀은 흰 바탕에 검은 글자뿐이고, 색은 작품 칸이 저마다 가져온다. 게임별 페이지는 site.css. */
+@font-face { font-family: "Galmuri11"; src: url(fonts/Galmuri11-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root { color-scheme: light; --ink: #171412; --soft: #625c57; --line: #dedad6; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); overflow-x: clip; word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%;
+  font: 17px/1.65 "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Noto Sans JP", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+:lang(ja) body, :lang(zh-Hant) body { word-break: normal; line-break: strict; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 1280px; margin: auto; padding: 0 max(20px, 4vw); }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 9; background: #fff; padding: 8px 12px; }
+
+.head .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 0 28px; min-height: 76px; font-size: 16px; }
+.head a { text-decoration: none; padding: 10px 0; } .head a:hover { text-decoration: underline; }
+.brand { font-size: 23px; font-weight: 800; letter-spacing: -.02em; margin-right: auto; }
+.head nav { display: flex; gap: 24px; font-weight: 600; }
+.head .langs { gap: 14px; font-weight: 400; font-size: 14px; color: var(--soft); } .langs [aria-current] { color: var(--ink); font-weight: 700; }
+
+.hero .wrap { padding-block: clamp(20px, 3.4vw, 52px) clamp(26px, 3.2vw, 46px); }
+h1 { font-size: clamp(33px, 5vw, 66px); line-height: 1.16; letter-spacing: -.035em; font-weight: 800; }
+:lang(en) h1 { line-height: 1.04; }
+.hero p { margin-top: 16px; font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); }
+
+/* 작품 세 칸: 화면 끝에서 끝까지 */
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.works a { position: relative; display: block; height: clamp(360px, 40vw, 580px); overflow: hidden; text-decoration: none; }
+.works .art { position: absolute; inset: 0; transition: transform .35s ease; } .works a:hover .art { transform: scale(1.03); }
+.works .art > * { position: absolute; }
+.works .art .full { inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.works .name { position: absolute; left: clamp(18px, 2.2vw, 32px); right: 14px; top: clamp(16px, 2vw, 28px); display: grid; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.works b { font-size: clamp(23px, 2.3vw, 34px); line-height: 1.2; }
+.w-nyang { background: #63c2fd; } .w-startup { background: #bfdcc5; color: #1d4a36; } .w-sd { background: #e77059; color: #fff; }
+.w-nyang .art img { width: auto; max-width: none; height: 80%; left: 50%; bottom: 0; transform: translateX(-50%); }
+.cat img { image-rendering: pixelated; width: min(84%, 420px); left: 50%; bottom: 9%; transform: translateX(-50%); }
+.cat .b { animation: flip .8s steps(1) infinite; } @keyframes flip { 50% { visibility: hidden; } }
+.f-nyang { font-family: "Jua", "M PLUS Rounded 1c", "Pretendard", sans-serif; font-weight: 400; } :lang(ja) .f-nyang, :lang(zh-Hant) .f-nyang { font-weight: 800; }
+.f-startup { font-family: "Galmuri11", "Pretendard", sans-serif; font-weight: 700; }
+.f-sd { font-family: "Avenir Next", Avenir, "Segoe UI", "Pretendard", sans-serif; font-weight: 700; }
+
+.title .wrap { padding-block: clamp(60px, 8vw, 120px) clamp(24px, 3vw, 40px); }
+.title h2 { font-size: clamp(30px, 3.8vw, 50px); line-height: 1.15; letter-spacing: -.03em; font-weight: 800; }
+.title p { margin-top: 10px; color: var(--soft); font-size: 18px; }
+
+/* 작품 하나씩 */
+.band { overflow: hidden; }
+.band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 6vw, 96px); padding-block: clamp(40px, 5vw, 72px); }
+.band h3 { font-size: clamp(32px, 4vw, 54px); line-height: 1.15; margin: 6px 0 14px; text-wrap: balance; }
+.band .say { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; max-width: 30em; }
+.kind { font-weight: 700; font-size: 16px; }
+.phone { width: min(300px, 74vw); margin: auto; border-radius: 30px; border: 7px solid var(--ink); background: var(--ink); overflow: hidden; } .phone video { width: 100%; }
+.flip .phone { order: 2; }
+.go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.go a, .still { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border-radius: 8px; background: var(--ink); color: #fff; font: inherit; font-weight: 700; font-size: 16px; line-height: 1.3; text-decoration: none; border: 2px solid var(--ink); }
+.go a:hover { background: #3b3430; } .go .more { background: none; color: inherit; border-color: currentColor; } .go .more:hover { background: rgba(255, 255, 255, .3); }
+.b-nyang { background: #63beff; } .b-startup { background: #bfdcc5; color: #1d4a36; }
+
+.b-sd { background: #26221f; color: #fff; }
+.b-sd .film { background: #e77059; } .b-sd .film video { width: 100%; max-width: 1600px; margin: auto; }
+.nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+.nums div { display: flex; flex-direction: column-reverse; } .nums dd { font: 700 clamp(44px, 5.6vw, 76px)/1 "Avenir Next", Avenir, "Segoe UI", sans-serif; } .nums dt { font-size: 17px; margin-top: 6px; color: #d9d2cc; }
+.b-sd .go a { background: #fff; color: var(--ink); border-color: #fff; }
+.loops { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); } .loops video { width: 100%; }
+
+.studio .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(28px, 6vw, 96px); padding-block: clamp(60px, 8vw, 120px); }
+.studio h2 { font-size: clamp(30px, 3.8vw, 50px); line-height: 1.15; letter-spacing: -.03em; font-weight: 800; margin-bottom: 18px; }
+.studio .say { font-size: 19px; }
+.mail li { padding: 20px 0; border-top: 1px solid var(--line); } .mail li:last-child { border-bottom: 1px solid var(--line); }
+.mail b { font-size: 16px; } .mail a { display: block; font-size: clamp(20px, 2.1vw, 27px); font-weight: 700; line-height: 1.4; } .mail span { color: var(--soft); font-size: 16px; }
+
+.foot { background: var(--ink); color: #d9d2cc; font-size: 15px; } .foot .wrap { padding-block: 44px 52px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 2px 22px; padding: 10px 0; } .foot nav b { color: #fff; flex: 0 0 170px; padding: 5px 0; } .foot a { padding: 5px 0; text-decoration: none; } .foot a:hover { text-decoration: underline; }
+.foot p { margin-top: 18px; font-size: 14px; } .still { background: none; border-color: #857b74; font-size: 15px; min-height: 44px; margin-top: 22px; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .head .wrap { padding-block: 8px 10px; } .head nav { gap: 18px; font-size: 15px; } .head .langs { margin-left: auto; font-size: 13px; gap: 10px; } .brand { flex: 1 0 100%; font-size: 21px; padding: 6px 0; }
+  .works { grid-template-columns: minmax(0, 1fr); } .works a { height: 270px; }
+  .works .name { right: 45%; } .works b { font-size: 26px; }
+  .w-nyang .art img { height: 88%; left: auto; right: -40px; transform: none; } .cat img { width: 220px; left: auto; right: 12px; bottom: 6%; transform: none; }
+  .w-sd .art .full { left: auto; right: -6px; width: 215px; }
+  .w-sd .art .full, .w-nyang .art img { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
+  .band .wrap, .studio .wrap { grid-template-columns: minmax(0, 1fr); } .flip .phone { order: 0; } .phone { width: min(240px, 66vw); }
+  .loops { grid-template-columns: repeat(3, minmax(0, 1fr)); } .foot nav b { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cat .b { animation: none; } .works .art { transition: none; } }
+.stopped .cat .b { animation: none; }

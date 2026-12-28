@@ -391,68 +391,92 @@ def state_html(t, g):
 
 
 def build_home(lang):
-    t = T[lang]
-    v = LANGS[lang]
+    """스튜디오 첫 화면. 틀은 차분하게(studio.css), 색과 귀여움은 작품 칸 안에만. 글은 home_studio.py."""
+    from home_studio import S, SUPPORT, BUSINESS
+    t, s, v = T[lang], S[lang], LANGS[lang]
     d = 1 if v[0] else 0
     r = lambda p: rel(d, p)
     here = lambda p: rel(d, v[0] + p)
-    ld = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","@id":"https://studiooct.github.io/#studio","name":"Studio Oct","alternateName":"스튜디오옥트","url":"https://studiooct.github.io/","email":"%s","sameAs":["https://x.com/Studio_Oct"]}
+    ld = '''<link rel="stylesheet" href="%s">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","@id":"%s#studio","name":"Studio Oct","alternateName":"스튜디오옥트","url":"%s","email":"%s"}
 </script>
-''' % MAIL
-    items = ""
-    others = [g for g in GAMES if g["id"] != "nyang"]  # 냥아치는 맨 위 배너로
-    nyg = next(g for g in GAMES if g["id"] == "nyang")
-    for i, g in enumerate(others):
-        name = t["startup_full"] if g["id"] == "startup" else t[g["id"]]
-        links = ""
-        if g["store"]:
-            links += '<a href="%s">%s ↗</a>' % (play_startup(lang, "home") if g["store"][1] == "play" else appstore(lang), g["store"][0])
-        links += '<a href="%s">%s →</a>' % (here(g["path"]), e(t["more"]))
-        items += f'''
-      <li class="so-item">
-        <a class="so-cover{g["cover_class"]}" href="{here(g["path"])}" tabindex="-1" aria-hidden="true"><img src="{r(g["cover"])}" width="{g["cover_size"][0]}" height="{g["cover_size"][1]}" alt=""></a>
-        <span class="so-item-no">{i + 1:02d}</span>
-        <h3><a href="{here(g["path"])}">{e(name)}</a></h3>
-        <p class="so-item-meta">{e(t[g["id"] + "_genre"])}<br>{g["platform"]} · {state_html(t, g)}</p>
-        <p class="so-item-desc">{e(t[g["id"] + "_lead"])}</p>
-        <p class="so-links">{links}</p>
-      </li>'''
-    home_more = build_home_nyang(lang, d, r, here)
-    out = page_head(lang, "", d, t["home_title"], t["home_desc"], "img/nyang/feature.webp", "#63BEFF", ld)
-    out += head_html(lang, "", d) + f'''
+''' % (r("studio.css"), SITE, SITE, SUPPORT)
+    out = page_head(lang, "", d, s["title"], s["desc"], "img/studio-og.jpg", "#FFFFFF", ld)
+    out = re.sub(r'<link rel="stylesheet" href="[^"]*site\.css">\n', "", out)
+    out = out.replace('<body class="so-page">\n<a class="so-skip"', '<body>\n<a class="skip"')
+    langs = "".join('<a href="%s" hreflang="%s" lang="%s" title="%s"%s>%s</a>' % (
+        r(x[0]), x[2], x[1], x[4], ' aria-current="page"' if k == lang else "", T[k]["lang_short"]) for k, x in LANGS.items())
+    loop = lambda src, w, h, extra="": (f'<video muted loop playsinline preload="none" width="{w}" height="{h}" poster="{r(src + ".jpg")}" src="{r(src + ".mp4")}"{extra}></video>')
+    pn = "" if lang == "ko" else "-" + lang
+    sn = lang.split("-")[0]
+    cat = f'<img src="{r("img/lp/hire-cat-a.png")}" width="342" height="342" alt=""><img class="b" src="{r("img/lp/hire-cat-b.png")}" width="342" height="342" alt="">'
+    nums = "".join(f"<div><dt>{e(l)}</dt><dd>{n}</dd></div>" for n, l in s["nums"])
+    loops = "".join(loop("sddolls/page/" + n, 480, 360, ' aria-hidden="true"') for n in ("jobs_02", "jobs_10", "jobs_12", "jobs_14", "jobs_15", "jobs_18"))
+    foot = re.search(r"  <nav.*</nav>\n", foot_html(lang, d), re.S).group(0).replace("mailto:" + MAIL, "mailto:" + SUPPORT)
+    out += f'''<header class="head"><div class="wrap">
+  <a class="brand" href="./">Studio Oct</a>
+  <nav aria-label="menu"><a href="#games">{e(s["games"])}</a><a href="#assets">{e(s["assets"])}</a><a href="#studio">{e(s["studio"])}</a></nav>
+  <nav class="langs" aria-label="{e(t["lang_label"])}">{langs}</nav>
+</div></header>
 <main id="main">
-  <section id="games" class="so-ghero so-home-banner"><div class="so-wrap so-ghero-row">
-    {nyang_play(lang, r, t)}
-    <div>
-      <h1>{e(t["nyang"])}</h1>
-      <p class="so-tag">{e(t["n_tag"])}</p>
-      <p class="so-sub">{e(t["nyang_lead"])}</p>
-      <p>{state_html(t, nyg)} <a class="so-store" href="{appstore(lang)}">App Store ↗</a> <a class="so-store" href="{e(PLAY_NYANG_CT % "web")}">Google Play ↗</a> <a class="so-store so-store-light" href="{here(nyg["path"])}">{e(t["more"])} →</a></p>
+  <section class="hero"><div class="wrap"><h1>{s["h1"]}</h1><p>{e(s["lead"])}</p></div>
+    <div class="works">
+      <a class="w-nyang" href="#nyangachi"><span class="art"><img src="{r("img/nyang/face.webp")}" width="450" height="500" alt=""></span><span class="name"><b class="f-nyang">{e(t["nyang_nav"])}</b>{e(s["game"])}</span></a>
+      <a class="w-startup" href="#startup"><span class="art cat">{cat}</span><span class="name"><b class="f-startup">{e(t["startup"])}</b>{e(s["game"])}</span></a>
+      <a class="w-sd" href="#sddolls"><span class="art">{loop("sddolls/page/people_09", 400, 534, ' class="full" aria-hidden="true"')}</span><span class="name"><b class="f-sd">SD Dolls</b>{e(s["asset"])}</span></a>
     </div>
+  </section>
+
+  <section class="title" id="games"><div class="wrap"><h2>{e(s["games"])}</h2><p>{e(s["games_p"])}</p></div></section>
+  <section class="band b-nyang" id="nyangachi"><div class="wrap">
+    <div class="phone"><video muted loop playsinline preload="none" width="390" height="838" poster="{r(f"img/nyang/play-poster{pn}.webp")}" src="{r(f"img/nyang/play{pn}.mp4")}" aria-label="{e(t["nyang"])}"></video></div>
+    <div><p class="kind">{e(t["nyang_genre"])} · iOS, Android</p><h3 class="f-nyang">{e(t["nyang"])}</h3><p class="say">{e(t["nyang_lead"])}</p>
+      <p class="go"><a href="{appstore(lang)}">App Store</a><a href="{e(PLAY_NYANG_CT % "web")}">Google Play</a><a class="more" href="{here("nyangachi/")}">{e(t["more"])}</a></p></div>
   </div></section>
-{home_more}
-  <section id="more-games"><div class="so-wrap">
-    <div class="so-bar"><h2>{ic(d, "coin")}{e(t["other_h"])}</h2><div class="so-pals" aria-hidden="true"><img class="so-px" src="{r("img/lp/hire-cat-a.png")}" width="114" height="114" alt=""></div></div>
-    <ol class="so-shelf so-shelf-small">{items}
-    </ol>
+  <section class="band flip b-startup" id="startup"><div class="wrap">
+    <div class="phone"><video muted loop playsinline preload="none" width="540" height="960" poster="{r(f"img/lp/{sn}-poster.webp")}" src="{r(f"video/s1-{sn}.mp4")}" aria-label="{e(t["startup"])}"></video></div>
+    <div><p class="kind">{e(t["startup_genre"])} · Android</p><h3 class="f-startup">{e(t["startup"])}</h3><p class="say">{e(t["startup_lead"])}</p>
+      <p class="go"><a href="{play_startup(lang, "home")}">Google Play</a><a class="more" href="{here("startup/")}">{e(t["more"])}</a></p></div>
   </div></section>
 
-  <section id="studio"><div class="so-wrap">
-    <div class="so-bar"><h2>{ic(d, "bell")}{e(t["studio_h"])}</h2></div>
-    <div class="so-split">
-      <p>{e(t["studio_p"])}</p>
-      <dl class="so-rows so-note-card">
-        <div><dt>{ic(d, "stat_cute")}{e(t["l_name"])}</dt><dd>{e(t["v_name"])}</dd></div>
-        <div><dt>{ic(d, "flag")}{e(t["l_base"])}</dt><dd>{e(t["v_base"])}</dd></div>
-        <div><dt>{ic(d, "feather")}{e(t["l_contact"])}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div>
-        <div><dt>{ic(d, "box")}X</dt><dd><a href="https://x.com/Studio_Oct">@Studio_Oct</a></dd></div>
-      </dl>
+  <section class="title" id="assets"><div class="wrap"><h2>{e(s["assets_h"])}</h2><p>{e(s["assets_p"])}</p></div></section>
+  <section class="band b-sd" id="sddolls">
+    <div class="film">{loop("sddolls/page/title", 1600, 900, ' aria-label="SD Dolls"')}</div>
+    <div class="wrap">
+      <div><p class="kind">SD Dolls · Unity · {e(s["sd_state"])}</p><h3>{e(s["sd_h"])}</h3><p class="say">{e(s["sd_p"])}</p>
+        <p class="go"><a href="{r("sddolls/")}">{e(s["sd_more"])}</a></p></div>
+      <dl class="nums">{nums}</dl>
     </div>
+    <div class="loops">{loops}</div>
+  </section>
+
+  <section class="studio" id="studio"><div class="wrap">
+    <div><h2>{e(s["studio"])}</h2><p class="say">{e(s["studio_p"])}</p></div>
+    <ul class="mail">
+      <li><b>{e(s["c1"])}</b><a href="mailto:{SUPPORT}">{SUPPORT}</a><span>{e(s["c1p"])}</span></li>
+      <li><b>{e(s["c2"])}</b><a href="mailto:{BUSINESS}">{BUSINESS}</a><span>{e(s["c2p"])}</span></li>
+    </ul>
   </div></section>
 </main>
 
-''' + foot_html(lang, d) + "\n</body>\n</html>\n"
+<footer class="foot"><div class="wrap">
+{foot}  <nav aria-label="SD Dolls"><b>SD Dolls</b><a href="{r("sddolls/")}">{e(t["f_about"])}</a><a href="mailto:{SUPPORT}">{e(t["f_support"])}</a></nav>
+  <button type="button" class="still" data-stop="{e(s["stop"])}" data-play="{e(s["play"])}">{e(s["stop"])}</button>
+  <p>{t["biz"].replace(MAIL, SUPPORT)}</p><p>© 2026 Studio Oct</p>
+</div></footer>
+<script>{{
+// 보이는 영상만 튼다. 움직임을 줄이도록 해 둔 기기에서는 처음부터 멈춰 있다.
+const vids = [...document.querySelectorAll("video")], btn = document.querySelector(".still"), seen = new Set();
+let still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const go = v => !still && seen.has(v) ? v.play().catch(() => {{}}) : v.pause();
+const eye = new IntersectionObserver(l => l.forEach(x => {{ x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); go(x.target); }}), {{ rootMargin: "120px" }});
+const set = () => {{ btn.textContent = still ? btn.dataset.play : btn.dataset.stop; document.body.classList.toggle("stopped", still); vids.forEach(go); }};
+btn.onclick = () => {{ still = !still; set(); }}; vids.forEach(v => eye.observe(v)); set();
+}}</script>
+</body>
+</html>
+'''
     write(v[0] + "index.html", out)
 
 
@@ -477,19 +501,13 @@ def nyang_play(lang, r, t, music=True):
     return art
 
 
-def build_home_nyang(lang, d, r, here):
-    """맨 위 페이지의 냥아치 칸들: 숫자 네 칸, 게임 화면 네 장, 소식 두 칸 + 쿠폰, 공식 채널, 동료 띠(nyang_more.CREW_ART).
-    글은 tools/home_nyang.py (소식은 거기서 갈아 끼운다)."""
+def nyang_news(lang, d, r, here):
+    """냥아치 페이지의 소식 두 칸 + 쿠폰, 공식 채널. 글은 tools/home_nyang.py (소식은 거기서 갈아 끼운다)."""
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from home_nyang import SHOTS, NEWS, CHANNELS, H
-    from nyang_more import NX, CREW_ART
+    from home_nyang import NEWS, CHANNELS, H
     from coupon_nyang import C as CP
-    h, x, cp = H[lang], NX[lang], CP[lang]
-    stats = "".join(f'<li><b>{n}</b><span>{e(l)}</span></li>' for n, l in x["stats"])
-    shots = "".join(
-        f'<li><img src="{r("img/nyang/store/%s/%s.webp" % (lang, k))}" width="360" height="780" loading="lazy" alt=""><b>{e(tt)}</b><span>{e(p)}</span></li>'
-        for k, tt, p in SHOTS[lang])
+    h, cp = H[lang], CP[lang]
     def card(icon, href, tt, p, cls=""):
         inner = f'<img src="{r("img/nyang/ic-%s.png" % icon)}" width="88" height="88" alt=""><div><b>{e(tt)}</b><span>{e(p)}</span></div>'
         return (f'<li class="{cls}"><a href="{here(href)}">{inner}<i aria-hidden="true">›</i></a></li>' if href
@@ -498,17 +516,12 @@ def build_home_nyang(lang, d, r, here):
     news += card("gift", "nyangachi/coupon.html", cp["title"], cp["intro"], "so-news-coupon")
     chans = "".join(f'<li><a href="{u}" rel="me noopener"><span class="so-chan-ic" aria-hidden="true">{e(g)}</span>{e(names[lang])}<i aria-hidden="true">›</i></a></li>'
                     for g, u, names in CHANNELS if u)
-    crew = "".join(f'<img src="{r("img/nyang/pal-crew%d.webp" % n)}" alt="" loading="lazy">' for _, n in CREW_ART)
     return f'''
   <section class="so-gap so-home-nyang"><div class="so-wrap">
-    <ul class="so-stats">{stats}</ul>
-    <div class="so-bar"><h2>{ic(d, "can")}{e(h["shots_h"])}</h2></div>
-    <ul class="so-shots">{shots}</ul>
     <div class="so-bar"><h2>{ic(d, "bell")}{e(h["news_h"])}</h2></div>
     <ul class="so-news">{news}</ul>
     <div class="so-bar"><h2>{ic(d, "feather")}{e(h["ch_h"])}</h2></div>
     <ul class="so-chan">{chans}</ul>
-    <div class="so-crewstrip" aria-hidden="true">{crew}</div>
   </div></section>
 '''
 
@@ -626,7 +639,7 @@ def build_nyang(lang):
       </dl>
     </div>
   </div></section>
-
+{nyang_news(lang, d, r, here)}
 {more}{after}
 </main>
 

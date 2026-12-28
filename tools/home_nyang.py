@@ -1,30 +1,10 @@
-"""맨 위 페이지(index.html) 냥아치 칸들의 글(네 언어). 2026-11-18 대표님 승인 시안(IljjangNyang art/concepts/homepage-mock-1118.png).
+"""냥아치 페이지(nyangachi/index.html)의 소식과 공식 채널 글(네 언어).
 
 소식(NEWS)은 갈아 끼우기 쉬운 칸이다. 새 소식이 생기면 NEWS 맨 앞에 한 줄 더하고 오래된 것을 지운다(두 칸만 보인다).
   예: 다음 빌드가 스토어에 나온 뒤 "환영 보따리" 소식으로 바꾼다. 빌드가 켜지기 전엔 넣지 않는다.
 공식 채널(CHANNELS)은 주소가 None 이면 단추를 그리지 않는다.
-숫자 네 칸은 nyang_more.NX 의 stats 를 같이 쓴다. 쿠폰 칸 글은 coupon_nyang.C 의 title·intro 를 같이 쓴다.
+쿠폰 칸 글은 coupon_nyang.C 의 title·intro 를 같이 쓴다.
 """
-
-# (화면 그림 이름, 제목, 한 줄). 그림은 img/nyang/store/{언어}/{이름}.webp
-SHOTS = {
-    "ko": [("1-fight", "골목 싸움", "가만히 둬도 알아서 싸우고, 누르면 냥펀치가 더 나가요."),
-           ("2-boss", "지역 대장", "지역마다 이름 있는 대장을 패서 이겨야 그 구역을 접수해요."),
-           ("4-turf", "한국·대만 지도", "상자에서 자다 깼더니 대만. 지금은 브라질·인도네시아까지 여덟 나라예요."),
-           ("5-crew", "동료", "저마다 역할이 다른 동료 열 마리. 셋까지 데리고 다니며 함께 싸워요.")],
-    "en": [("1-fight", "Alley fights", "Your cat fights on its own. Tap to throw extra cat punches."),
-           ("2-boss", "Regional bosses", "Every area has a big-name boss. Beat them up to claim the turf."),
-           ("4-turf", "Korea & Taiwan map", "Nap in a box, wake up in Taiwan. Now eight countries, all the way to Brazil and Indonesia."),
-           ("5-crew", "Crew", "Ten crewmates, each with a clear role. Take up to three into battle.")],
-    "ja": [("1-fight", "路地裏バトル", "放っておいても勝手に戦う。タップすれば猫パンチをさらにお見舞い！"),
-           ("2-boss", "各地のボス", "エリアごとに名の知れたボスが待っている。ぶっ倒せばそこは自分の縄張り！"),
-           ("4-turf", "韓国・台湾マップ", "箱の中で寝て起きたら台湾へ。いまはブラジル・インドネシアまで8か国です。"),
-           ("5-crew", "仲間", "それぞれ役割が違う仲間10匹。3匹まで連れて一緒に戦えます。")],
-    "zh-tw": [("1-fight", "巷口開打", "放著也會自動開打，點一下還能多揮幾記貓拳。"),
-              ("2-boss", "地區老大", "每個地區都有個響噹噹的老大，打趴牠才能拿下那一區的地盤。"),
-              ("4-turf", "韓國與台灣地圖", "在紙箱裡睡了一覺，醒來竟到了台灣。現在一路來到巴西和印尼，共八個國家。"),
-              ("5-crew", "夥伴", "十位夥伴各有各的角色，最多帶三位一起並肩作戰。")],
-}
 
 # (아이콘 img/nyang/ic-*.png, 주소(언어판 안 상대), 제목, 한 줄)
 NEWS = {
@@ -61,8 +41,8 @@ CHANNELS = [  # (아이콘 글자, 주소, {언어: 이름})
 ]
 
 H = {
-    "ko": dict(shots_h="이런 게임이에요", news_h="소식", ch_h="공식 채널"),
-    "en": dict(shots_h="What's the game like?", news_h="News", ch_h="Official channels"),
-    "ja": dict(shots_h="どんなゲーム？", news_h="お知らせ", ch_h="公式チャンネル"),
-    "zh-tw": dict(shots_h="遊戲特色", news_h="最新消息", ch_h="官方頻道"),
+    "ko": dict(news_h="소식", ch_h="공식 채널"),
+    "en": dict(news_h="News", ch_h="Official channels"),
+    "ja": dict(news_h="お知らせ", ch_h="公式チャンネル"),
+    "zh-tw": dict(news_h="最新消息", ch_h="官方頻道"),
 }
