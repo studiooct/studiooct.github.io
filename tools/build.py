@@ -18,7 +18,7 @@ import re
 import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://studiooct.github.io/"
+SITE = "https://studiooct.com/"
 STARTUP_SRC = os.path.join(ROOT, "tools", "startup_src")  # 예전 첫 화면(스타트업 키우기 소개) 원본. 옛 저장소 커밋 8f8677a 의 {언어}index.html 을 2026-11-19 저장소 교체 때 옮겨 둠
 PLAY_STARTUP = "https://play.google.com/store/apps/details?id=com.ceogame.app&utm_source=homepage&utm_medium=referral&utm_campaign=studio_home_{c}&utm_content={where}"
 MAIL = "contact.studiooct@gmail.com"
@@ -534,7 +534,7 @@ def build_nyang(lang):
     here = lambda p: rel(d, v[0] + p)
     g = GAMES[1]
     ld = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":%s,"url":"%s","operatingSystem":"iOS, Android","gamePlatform":["iOS","Android"],"applicationCategory":"GameApplication","installUrl":"%s","author":{"@type":"Organization","name":"Studio Oct","url":"https://studiooct.github.io/"},"publisher":{"@type":"Organization","name":"Studio Oct","url":"https://studiooct.github.io/"},"description":%s}
+{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":%s,"url":"%s","operatingSystem":"iOS, Android","gamePlatform":["iOS","Android"],"applicationCategory":"GameApplication","installUrl":"%s","author":{"@type":"Organization","name":"Studio Oct","url":"https://studiooct.com/"},"publisher":{"@type":"Organization","name":"Studio Oct","url":"https://studiooct.com/"},"description":%s}
 </script>
 ''' % (jstr(t["nyang"]), SITE + v[0] + "nyangachi/", appstore(lang), jstr(t["n_desc"]))
     if lang == "ko":
@@ -976,7 +976,7 @@ def lastmod(path):
 def build_sitemap():
     pages = ["", "startup/", "nyangachi/", "nyangachi/coupon.html", "nyangachi/privacy.html", "nyangachi/probability.html", "nyangachi/support.html", "nyangachi/terms.html",
              "faq.html", "press-kit.html", "privacy.html", "probability.html", "support.html"]
-    paths = sorted([v[0] + p for v in LANGS.values() for p in pages] + ["nyangachi/press/"])
+    paths = sorted([v[0] + p for v in LANGS.values() for p in pages] + ["nyangachi/press/", "sddolls/"])
     body = "".join("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n" % (SITE + p, lastmod(p + "index.html" if p.endswith("/") or not p else p)) for p in paths)
     write("sitemap.xml", "<?xml version='1.0' encoding='utf-8'?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n%s</urlset>" % body)
 

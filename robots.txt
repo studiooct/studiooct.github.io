@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studiooct.github.io/sitemap.xml
+Sitemap: https://studiooct.com/sitemap.xml
