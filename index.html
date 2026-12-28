@@ -66,7 +66,7 @@
     <div class="film"><video muted loop playsinline preload="none" width="1600" height="900" poster="sddolls/page/title.jpg" src="sddolls/page/title.mp4" aria-label="SD Dolls"></video></div>
     <div class="wrap">
       <div><p class="kind">SD Dolls · Unity · itch.io에서 판매 중</p><h3>꾸미고, 싸우고, 일하는 SD 캐릭터</h3><p class="say">완성된 캐릭터 12명을 바로 쓰거나 얼굴, 머리, 옷을 섞어 새 캐릭터를 만들 수 있어요. RPG에도, 가게를 꾸리는 게임에도 어울려요.</p>
-        <p class="price"><b data-now>$59.99</b><s data-was hidden>$59.99</s><span data-sale hidden>1월 11일까지 30% 할인</span></p><p class="go"><a class="buy" href="https://studiooct.itch.io/sd-dolls">itch.io에서 구매하기</a><a class="more" href="sddolls/">SD Dolls 자세히 보기 (영어)</a></p></div>
+        <p class="go"><a href="sddolls/">SD Dolls 자세히 보기 (영어)</a><a class="more" href="https://studiooct.itch.io/sd-dolls">itch.io에서 구매하기</a></p></div>
       <dl class="nums"><div><dt>캐릭터</dt><dd>12</dd></div><div><dt>동작</dt><dd>129</dd></div><div><dt>무기</dt><dd>12</dd></div><div><dt>요리, 낚시 같은 활동</dt><dd>27</dd></div></dl>
     </div>
     <div class="loops"><video muted loop playsinline preload="none" width="480" height="360" poster="sddolls/page/jobs_02.jpg" src="sddolls/page/jobs_02.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" width="480" height="360" poster="sddolls/page/jobs_10.jpg" src="sddolls/page/jobs_10.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" width="480" height="360" poster="sddolls/page/jobs_12.jpg" src="sddolls/page/jobs_12.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" width="480" height="360" poster="sddolls/page/jobs_14.jpg" src="sddolls/page/jobs_14.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" width="480" height="360" poster="sddolls/page/jobs_15.jpg" src="sddolls/page/jobs_15.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" width="480" height="360" poster="sddolls/page/jobs_18.jpg" src="sddolls/page/jobs_18.mp4" aria-hidden="true"></video></div>
@@ -89,13 +89,6 @@
   <button type="button" class="still" data-stop="움직임 멈추기" data-play="다시 움직이기">움직임 멈추기</button>
   <p>스튜디오옥트(Studio Oct) · 대표 홍은총 · 사업자등록번호 844-57-01010<br>서울특별시 중구 동호로14길 19, 3층 368호(신당동, 고마운빌딩) · support@studiooct.com</p><p>© 2026 Studio Oct</p>
 </div></footer>
-<script>{
-  // SD Dolls 출시 할인: itch.io 할인이 끝나는 2027-01-11 23:59(서울)까지만 할인가를 보인다
-  if (Date.now() < Date.UTC(2027, 0, 11, 14, 59)) {
-    for (const x of document.querySelectorAll("[data-now]")) x.textContent = "$41.99";
-    for (const x of document.querySelectorAll("[data-was],[data-sale]")) x.hidden = false;
-  }
-}</script>
 <script>{
 // 보이는 영상만 튼다. 움직임을 줄이도록 해 둔 기기에서는 처음부터 멈춰 있다.
 const vids = [...document.querySelectorAll("video")], btn = document.querySelector(".still"), seen = new Set();
